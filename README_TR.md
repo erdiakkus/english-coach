@@ -12,7 +12,7 @@ Tarayıcıda çalışan, kurulum gerektirmeyen İngilizce çalışma uygulaması
 | Okuma (reading) | Kısa metin, sözlükçe, sesli okuma, sorular |
 | Yazma (writing) | Editör, otomatik kontrol (büyük harf, noktalama, "I"), kendi kontrol listesi, Claude'a tek tuşla kopyala |
 | Ödev (homework) | Her gün otomatik: kelime tekrarı, hata tekrarı, dinleme, konuşma, yazma |
-| Sınavlar | Seviye tespit (4 bölüm), her ünite sonunda sınav (%80 geçer), aşama sınavları (genel + konuşma + yazma) |
+| Sınavlar | Seviye tespit (5 bölüm, B2'ye kadar), her ünite sonunda sınav (%80 geçer), aşama sınavları (genel + konuşma + yazma) |
 | İlerleme | Beceri doğrulukları, seri, puan, Claude projesi için "Progress Snapshot" |
 | Profiller | Aynı cihazda birden fazla öğrenci, her birinin ilerlemesi ayrı |
 

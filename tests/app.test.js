@@ -12,13 +12,14 @@ test('boot renders home in Turkish with placement card', async function () {
   assert.equal(d.EC.state().lang, 'tr');
 });
 
-test('placement: all correct starts at unit 3.1 and skips earlier units', async function () {
+test('placement: all correct starts at unit 4.1 (B2) and skips earlier units', async function () {
   const d = await boot();
   d.click(d.t('placementCta'));
   const n = d.finishQuiz(true);
-  assert.equal(n, 20);
+  assert.equal(n, 25);
   const S = d.EC.state();
-  assert.equal(S.placed.start, '3.1');
+  assert.equal(S.placed.start, '4.1');
+  assert.ok(S.units['3.12'].skipped);
   assert.ok(S.units['1.4'].skipped);
   assert.match(d.text(), new RegExp(d.t('placementDone')));
 });

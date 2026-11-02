@@ -138,6 +138,12 @@
   /* mode 'new': every item becomes a new profile.
      mode 'replace': kind profile or v1 overwrites targetId; kind all overwrites profiles with the same id and adds the rest.
      Returns the ids written. */
+  /* Records that these profiles were just saved to a backup file. */
+  function markBackedUp(ls, ids) {
+    var x = index(ls), at = now();
+    x.profiles.forEach(function (p) { if (ids.indexOf(p.id) >= 0) p.backupAt = at; });
+    saveIndex(ls, x);
+  }
   function importBackup(ls, parsed, mode, targetId) {
     var ids = [];
     addPacks(ls, parsed.packs);
@@ -152,6 +158,7 @@
         ids.push(createProfile(ls, { name: p.name, emoji: p.emoji, color: p.color, created: p.created }, it.state).id);
       }
     });
+    markBackedUp(ls, ids);
     return ids;
   }
 
@@ -160,7 +167,7 @@
     index: index, meta: meta, loadProfile: loadProfile, saveProfile: saveProfile, createProfile: createProfile,
     updateProfile: updateProfile, setActive: setActive, deleteProfile: deleteProfile,
     packs: packs, addPacks: addPacks, migrateV1: migrateV1,
-    exportProfile: exportProfile, exportAll: exportAll, parseBackup: parseBackup, importBackup: importBackup, stateProblem: stateProblem
+    exportProfile: exportProfile, exportAll: exportAll, markBackedUp: markBackedUp, parseBackup: parseBackup, importBackup: importBackup, stateProblem: stateProblem
   };
   if (typeof window !== 'undefined') window.ECStore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

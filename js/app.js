@@ -47,7 +47,7 @@
       editProfile: 'Profili düzenle', newProfile: 'Yeni profil', profileName: 'Profil adı', icon: 'Simge', colour: 'Renk', create: 'Oluştur',
       deleteProfile: 'Profili sil', deleteAsk: 'Bu profilin tüm ilerlemesi kalıcı olarak silinir. Onaylamak için profil adını aynen yaz:',
       deleteGo: 'Kalıcı olarak sil', deleted: 'Profil silindi.', nameNeeded: 'Bir ad yaz.', switchProfile: 'Profil değiştir', edit: 'Düzenle',
-      unitsShort: 'ünite', localNote: 'Veriler sadece bu cihazda ve bu tarayıcıda saklanır. Hesap veya şifre yoktur. Tarayıcı verisini silersen ilerleme gider, cihaz değiştirmeden önce yedek al.',
+      unitsShort: 'ünite', notStarted: 'Henüz başlamadı', allUnitsDone: 'Tüm üniteler bitti', backupDue: 'Son yedeğin üzerinden bir haftadan fazla geçti. İlerlemeni kaybetmemek için bir yedek indir.', backupNever: 'Bu profilin hiç yedeği yok. İlerlemeni kaybetmemek için bir yedek indir.', backupNow: 'Şimdi yedekle', later: 'Sonra', localNote: 'Veriler sadece bu cihazda ve bu tarayıcıda saklanır. Hesap veya şifre yoktur. Tarayıcı verisini silersen ilerleme gider, cihaz değiştirmeden önce yedek al.',
       backupOne: 'Bu profili yedekle (indir)', backupAll: 'Tüm profilleri yedekle (indir)', importFound: 'Dosyadaki profiller:',
       addAsNew: 'Yeni profil olarak ekle', addAllNew: 'Hepsini yeni profil olarak ekle', replaceExisting: 'Mevcut bir profilin yerine koy',
       replaceSame: 'Aynı profilleri güncelle, diğerlerini ekle', replaceWarn: 'Seçilen profilin şu anki ilerlemesi silinir ve yedektekiyle değişir.',
@@ -97,7 +97,7 @@
       editProfile: 'Edit profile', newProfile: 'New profile', profileName: 'Profile name', icon: 'Icon', colour: 'Colour', create: 'Create',
       deleteProfile: 'Delete profile', deleteAsk: 'All progress in this profile will be deleted for good. To confirm, type the profile name exactly:',
       deleteGo: 'Delete permanently', deleted: 'Profile deleted.', nameNeeded: 'Enter a name.', switchProfile: 'Switch profile', edit: 'Edit',
-      unitsShort: 'units', localNote: 'Your data is stored only on this device and in this browser. There is no account or password. Clearing browser data deletes your progress, so back up before changing device.',
+      unitsShort: 'units', notStarted: 'Not started yet', allUnitsDone: 'All units done', backupDue: 'Your last backup is more than a week old. Download a backup so you do not lose your progress.', backupNever: 'This profile has never been backed up. Download a backup so you do not lose your progress.', backupNow: 'Back up now', later: 'Later', localNote: 'Your data is stored only on this device and in this browser. There is no account or password. Clearing browser data deletes your progress, so back up before changing device.',
       backupOne: 'Back up this profile (download)', backupAll: 'Back up all profiles (download)', importFound: 'Profiles in this file:',
       addAsNew: 'Add as new profile', addAllNew: 'Add all as new profiles', replaceExisting: 'Replace an existing profile',
       replaceSame: 'Replace matching profiles, add the rest', replaceWarn: 'The current progress of the chosen profile will be overwritten by the backup.',
@@ -718,6 +718,10 @@
     }
     plan.appendChild(h('button', { class: 'btn secondary', onclick: function () { go('homework'); } }, '📋 ' + t('homework')));
     cards.push(plan);
+    var bk = backupReminder();
+    if (bk) cards.push(h('div', { class: 'card' }, h('p', {}, '💾 ' + t(bk)),
+      h('button', { class: 'btn small', onclick: function () { backupActive(); render(); } }, t('backupNow')),
+      h('button', { class: 'btn small secondary', onclick: function () { snoozed[PID] = true; render(); } }, t('later'))));
     layout('home', h('h1', {}, t('hello') + (S.name ? ', ' + S.name : '')), cards);
   };
 
@@ -925,12 +929,12 @@
   }
 
   /* ---------- exams ---------- */
-  var BAND_START = { '-1': '0.1', '0': '1.1', '1': '2.1', '2': '2.7', '3': '3.1' };
+  var BAND_START = { '-1': '0.1', '0': '1.1', '1': '2.1', '2': '2.7', '3': '3.1', '4': '4.1' };
   function startPlacement() {
     var band = 0;
     function runBand() {
       runQuiz({
-        title: t('placementTitle') + ' ' + (band + 1) + '/4', kind: null, silent: true, questions: C.placement[band].slice(),
+        title: t('placementTitle') + ' ' + (band + 1) + '/' + C.placement.length, kind: null, silent: true, questions: C.placement[band].slice(),
         onExit: function () { go('home'); },
         next: function (res) {
           var passBand = res.correct >= 4;
@@ -951,7 +955,7 @@
       else if (x && x.skipped) { delete x.skipped; }
     });
     S.placed = { band: bandPassed, start: startId, d: today() };
-    pushHist({ d: today(), t: 'placement', id: '', title: t('placementCard'), score: (bandPassed + 1) * 25, pass: true });
+    pushHist({ d: today(), t: 'placement', id: '', title: t('placementCard'), score: Math.round((bandPassed + 1) * 100 / C.placement.length), pass: true });
     markDay(); save();
     var avail = playable(unitById(startId));
     layout('exams', h('h1', {}, t('placementDone')),
@@ -1063,7 +1067,16 @@
   function profileStats(id) {
     var st = id === PID ? S : Store.loadProfile(LS, id, defaultState());
     var us = C.units.filter(playable);
-    return { done: us.filter(function (u) { return st.units[u.id] && st.units[u.id].done; }).length, total: us.length, streak: st.streak.n };
+    return { done: us.filter(function (u) { return st.units[u.id] && st.units[u.id].done; }).length, total: us.length, streak: st.streak.n, level: levelOf(st) };
+  }
+  /* Stage and next unit of any profile state, for the picker cards. */
+  function levelOf(st) {
+    if (!st.placed && !Object.keys(st.units).length) return t('notStarted');
+    for (var i = 0; i < C.units.length; i++) {
+      var u = C.units[i], x = st.units[u.id];
+      if (!(x && (x.done || x.skipped))) return u.stage + ', ' + t('unit') + ' ' + u.id;
+    }
+    return t('allUnitsDone');
   }
   function avatar(m, size) { return h('span', { class: 'avatar' + (size ? ' ' + size : ''), style: 'background:' + m.color, 'aria-hidden': 'true' }, m.emoji); }
   function switchTo(id) { save(); openProfile(id); go('home'); }
@@ -1086,6 +1099,7 @@
       return h('div', { class: 'pcard' + (m.id === PID ? ' cur' : '') },
         h('button', { class: 'pmain', 'data-pid': m.id, onclick: function () { switchTo(m.id); } },
           avatar(m, 'lg'), h('span', { class: 'pname' }, m.name),
+          h('span', { class: 'small plevel' }, '🎯 ' + st.level),
           h('span', { class: 'small muted' }, '📘 ' + st.done + '/' + st.total + ' ' + t('unitsShort') + '   🔥 ' + st.streak),
           h('span', { class: 'small muted' }, t('lastUsed') + ': ', h('span', { class: 'nowrap' }, fmtWhen(m.lastUsed)))),
         h('button', { class: 'pedit', 'aria-label': t('edit') + ': ' + m.name, onclick: function () { go('profileEdit', { id: m.id }); } }, '✎'));
@@ -1141,6 +1155,17 @@
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' }));
     a.download = name; a.click();
+  }
+  function backupActive() { save(); download('english-coach-' + slug(profileName()) + '-' + today() + '.json', Store.exportProfile(LS, PID)); Store.markBackedUp(LS, [PID]); }
+  function backupEveryone() { save(); download('english-coach-all-profiles-' + today() + '.json', Store.exportAll(LS)); Store.markBackedUp(LS, Store.index(LS).profiles.map(function (p) { return p.id; })); }
+  /* Home reminder: the profile has progress and its last backup (or its creation, if never backed up) is over a week old. 'Later' hides it until the app is reopened. */
+  var BACKUP_DAYS = 7, snoozed = {};
+  function backupReminder() {
+    var m = Store.meta(LS, PID);
+    if (!m || snoozed[PID] || !(S.xp > 0)) return '';
+    var since = Date.parse(m.backupAt || m.created || '');
+    if (since && Date.now() - since < BACKUP_DAYS * 864e5) return '';
+    return m.backupAt ? 'backupDue' : 'backupNever';
   }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'profile'; }
   var pendingImport = null;
@@ -1212,8 +1237,8 @@
         h('button', { class: 'btn secondary', onclick: function () { say('Hello! This is your English voice.', parseFloat(rate.value)); } }, '🔊 ' + t('testVoice')),
         h('button', { class: 'btn', onclick: function () { setName(nameIn.value); S.lang = langSel.value; S.rate = parseFloat(rate.value); S.voice = voiceSel.value; save(); toast(t('saved')); go('home'); } }, t('saveWriting'))),
       h('div', { class: 'card' },
-        h('button', { class: 'btn secondary', onclick: function () { save(); download('english-coach-' + slug(profileName()) + '-' + today() + '.json', Store.exportProfile(LS, PID)); } }, '⬇ ' + t('backupOne')),
-        h('button', { class: 'btn secondary', onclick: function () { save(); download('english-coach-all-profiles-' + today() + '.json', Store.exportAll(LS)); } }, '⬇ ' + t('backupAll')),
+        h('button', { class: 'btn secondary', onclick: backupActive }, '⬇ ' + t('backupOne')),
+        h('button', { class: 'btn secondary', onclick: backupEveryone }, '⬇ ' + t('backupAll')),
         h('button', { class: 'btn secondary', onclick: function () { fileIn.click(); } }, '⬆ ' + t('restore')), fileIn,
         h('button', { class: 'btn secondary', onclick: function () { packIn.click(); } }, '➕ ' + t('pack')), packIn,
         h('button', { class: 'btn secondary', onclick: function () { if (confirm(t('resetAsk'))) { var keep = { name: profileName(), lang: S.lang, rate: S.rate, voice: S.voice }; S = Object.assign(defaultState(), keep); save(); go('home'); } } }, '🗑 ' + t('reset'))));

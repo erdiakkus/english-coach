@@ -3732,7 +3732,7 @@
     }
   });
 
-  /* ---------- Placement test (4 bands x 5 items) ---------- */
+  /* ---------- Placement test (5 bands x 5 items; passing band 4 starts B2) ---------- */
   var PLACEMENT = [
     [
       mc("'Adın ne?' İngilizce nasıl sorulur?", ['What is your name?', 'Where are you?', 'How old are you?', 'Who is you?'], 'What is your name?', 'placement'),
@@ -3761,6 +3761,13 @@
       fill('When I arrived, they ___ dinner. (have)', ['were having'], 'placement'),
       mc('The woman ___ lives next door is a teacher.', ['who', 'which', 'whose', 'where'], 'who', 'placement'),
       mc('If I ___ more time, I would learn Spanish.', ['had', 'have', 'will have', 'would have'], 'had', 'placement')
+    ],
+    [
+      fill('"I am tired." She said that she ___ tired. (be)', ['was'], 'placement'),
+      fill('This bridge ___ in 1990. (build)', ['was built'], 'placement'),
+      mc('If I had known about the problem, I ___ you.', ['would have helped', 'would help', 'will help', 'had helped'], 'would have helped', 'placement'),
+      mc('The music is too loud. Can you turn it ___, please?', ['down', 'over', 'out', 'at'], 'down', 'placement'),
+      mc('Which sentence is the most suitable for a formal email?', ['I would be grateful if you could reply by Friday.', 'Reply by Friday, OK?', 'Can you get back to me Friday?', 'Pls reply Friday.'], 'I would be grateful if you could reply by Friday.', 'placement')
     ]
   ];
 
