@@ -27,6 +27,16 @@ Tarayıcıda çalışan, kurulum gerektirmeyen İngilizce çalışma uygulaması
 - Şifre ve hesap yoktur. Profiller gizlilik için değil, aynı cihazı paylaşan kişilerin ilerlemesini ayırmak içindir.
 - Progress Snapshot metninde "Learner:" satırı profil adını gösterir.
 
+## Çocuk köşesi
+
+Ana sayfadaki **🧸 Çocuk köşesi** düğmesi küçük çocuklar için resimli kelime bölümünü açar. Okuma bilmek gerekmez: her şey sesli.
+
+- 11 konu (hayvanlar, renkler, sayılar, meyveler, yiyecekler, vücut, aile, ev, giysiler, taşıtlar, hava ve doğa), konu başına 8 ila 12 kelime.
+- Resme dokununca kelime İngiliz aksanıyla okunur, altında Türkçesi yazar.
+- **Oyna: dinle ve bul**: kelime söylenir, çocuk üç resimden doğru olanı seçer. 8 tur, yanlışta resim soluklaşır ve kelime tekrar söylenir. Sonunda 1 ila 3 yıldız; konu kartında en iyi sonuç kalır.
+- Çocuğa ayrı profil açıp düzenleme ekranında **Çocuk profili** kutusunu işaretlersen, o profil açılınca doğrudan Çocuk köşesi gelir. Profil seçicide toplam yıldız görünür. Çocuk köşesi yetişkin ilerlemesini (XP, seri, üniteler) etkilemez.
+- Resimler cihazın emoji resimleridir, internet gerekmez; telefona göre biraz farklı görünebilir.
+
 ### Eski sürümden geçiş
 Eski sürümdeki ilerleme (anahtar `english_coach_v1`) ilk açılışta otomatik olarak ilk profile kopyalanır. Profil adı eski kayıttaki addan alınır, ad yoksa "Profile 1" olur. Eski kayıt silinmez, yedek olarak tarayıcıda kalır.
 

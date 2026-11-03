@@ -70,6 +70,9 @@ async function openFirst(page) { await page.locator('.pmain').first().click(); }
       await page.evaluate(function () { window.EC.go('unit', { id: '0.2' }); }); await shot('3-unit');
       await page.locator('.step').nth(2).click(); await shot('4-quiz');
       await page.evaluate(function () { window.EC.go('progress'); }); await shot('5-progress');
+      await page.evaluate(function () { window.EC.go('kids'); }); await shot('7-kids');
+      await page.evaluate(function () { window.EC.go('kidsTopic', { id: 'animals' }); }); await shot('8-kids-topic');
+      await page.evaluate(function () { window.EC.go('kidsGame', { id: 'fruit' }); }); await shot('9-kids-game');
       check(vp.tag + ': no page errors', errors.length === 0, errors.join('; '));
       await ctx.close();
     }
@@ -83,12 +86,16 @@ async function openFirst(page) { await page.locator('.pmain').first().click(); }
       const wide = [];
       let m = await noHScroll(page); if (m.sw > m.cw) wide.push('picker ' + m.sw);
       await openFirst(page);
-      for (const v of ['home', 'path', 'homework', 'exams', 'progress', 'settings']) {
+      for (const v of ['home', 'path', 'homework', 'exams', 'progress', 'settings', 'kids']) {
         await page.evaluate(function (n) { window.EC.go(n); }, v);
         m = await noHScroll(page); views.push(v); if (m.sw > m.cw) wide.push(v + ' ' + m.sw);
       }
       await page.evaluate(function () { window.EC.go('profileEdit', { id: window.EC.profileId() }); });
       m = await noHScroll(page); views.push('profileEdit'); if (m.sw > m.cw) wide.push('profileEdit ' + m.sw);
+      for (const k of [['kidsTopic', 'transport'], ['kidsGame', 'family']]) {
+        await page.evaluate(function (x) { window.EC.go(x[0], { id: x[1] }); }, k);
+        m = await noHScroll(page); views.push(k[0]); if (m.sw > m.cw) wide.push(k[0] + ' ' + m.sw);
+      }
       /* every question of the 0.1 practice, listening, speaking and reading sets, plus the writing editor */
       for (const step of [2, 3, 4]) {
         await page.evaluate(function () { window.EC.go('unit', { id: '0.1' }); });

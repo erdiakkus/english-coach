@@ -127,6 +127,20 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
 .pcard.padd{border:2px dashed var(--line)}
 .pedit{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.2rem}
 .plevel{font-weight:600}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:12px 0}
+.ktile,.kcard{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 8px;color:inherit;font:inherit;text-align:center}
+.ktile:active,.kcard:active,.kopt:active{transform:scale(.96)}
+.kpic{font-size:3.4rem;line-height:1.15}
+.kname{font-weight:700;font-size:1.15rem}
+.kstars{letter-spacing:2px}
+.kprog{text-align:center;font-weight:700;margin-top:8px}
+.kplay{font-size:1.15rem}
+.kopts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.kopt{font-size:3.4rem;line-height:1;aspect-ratio:1;background:var(--card);border:3px solid var(--line);border-radius:20px;color:inherit;padding:0}
+.kopt.good{border-color:var(--good);background:var(--good-soft)} .kopt.bad{border-color:var(--bad);background:var(--bad-soft);opacity:.45}
+.kbig{font-size:2.6rem;letter-spacing:4px}
+label.chk{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600}
+label.chk input{width:24px;height:24px;flex:none}
 .pname{font-weight:700;font-size:1.1rem;overflow-wrap:anywhere}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-size:1.3rem;background:var(--soft);color:var(--accent);flex:none}
 .avatar.lg{width:72px;height:72px;font-size:2.4rem;margin-bottom:6px}

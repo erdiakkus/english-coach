@@ -47,7 +47,7 @@
       editProfile: 'Profili düzenle', newProfile: 'Yeni profil', profileName: 'Profil adı', icon: 'Simge', colour: 'Renk', create: 'Oluştur',
       deleteProfile: 'Profili sil', deleteAsk: 'Bu profilin tüm ilerlemesi kalıcı olarak silinir. Onaylamak için profil adını aynen yaz:',
       deleteGo: 'Kalıcı olarak sil', deleted: 'Profil silindi.', nameNeeded: 'Bir ad yaz.', switchProfile: 'Profil değiştir', edit: 'Düzenle',
-      unitsShort: 'ünite', notStarted: 'Henüz başlamadı', allUnitsDone: 'Tüm üniteler bitti', backupDue: 'Son yedeğin üzerinden bir haftadan fazla geçti. İlerlemeni kaybetmemek için bir yedek indir.', backupNever: 'Bu profilin hiç yedeği yok. İlerlemeni kaybetmemek için bir yedek indir.', backupNow: 'Şimdi yedekle', later: 'Sonra', localNote: 'Veriler sadece bu cihazda ve bu tarayıcıda saklanır. Hesap veya şifre yoktur. Tarayıcı verisini silersen ilerleme gider, cihaz değiştirmeden önce yedek al.',
+      unitsShort: 'ünite', kidsCorner: 'Çocuk köşesi', kidsIntro: 'Küçük çocuklar için resimli kelimeler. Bir konu seç, resimlere dokun ve dinle.', kidsTap: 'Resme dokun, kelimeyi dinle. Sonra oyunu oyna.', kidsPlay: 'Oyna: dinle ve bul', kidsListen: 'Tekrar dinle', kidsWell: 'Aferin!', kidsAgain: 'Yeniden oyna', kidsProfile: 'Çocuk profili (açılınca Çocuk köşesi gelsin)', notStarted: 'Henüz başlamadı', allUnitsDone: 'Tüm üniteler bitti', backupDue: 'Son yedeğin üzerinden bir haftadan fazla geçti. İlerlemeni kaybetmemek için bir yedek indir.', backupNever: 'Bu profilin hiç yedeği yok. İlerlemeni kaybetmemek için bir yedek indir.', backupNow: 'Şimdi yedekle', later: 'Sonra', localNote: 'Veriler sadece bu cihazda ve bu tarayıcıda saklanır. Hesap veya şifre yoktur. Tarayıcı verisini silersen ilerleme gider, cihaz değiştirmeden önce yedek al.',
       backupOne: 'Bu profili yedekle (indir)', backupAll: 'Tüm profilleri yedekle (indir)', importFound: 'Dosyadaki profiller:',
       addAsNew: 'Yeni profil olarak ekle', addAllNew: 'Hepsini yeni profil olarak ekle', replaceExisting: 'Mevcut bir profilin yerine koy',
       replaceSame: 'Aynı profilleri güncelle, diğerlerini ekle', replaceWarn: 'Seçilen profilin şu anki ilerlemesi silinir ve yedektekiyle değişir.',
@@ -97,7 +97,7 @@
       editProfile: 'Edit profile', newProfile: 'New profile', profileName: 'Profile name', icon: 'Icon', colour: 'Colour', create: 'Create',
       deleteProfile: 'Delete profile', deleteAsk: 'All progress in this profile will be deleted for good. To confirm, type the profile name exactly:',
       deleteGo: 'Delete permanently', deleted: 'Profile deleted.', nameNeeded: 'Enter a name.', switchProfile: 'Switch profile', edit: 'Edit',
-      unitsShort: 'units', notStarted: 'Not started yet', allUnitsDone: 'All units done', backupDue: 'Your last backup is more than a week old. Download a backup so you do not lose your progress.', backupNever: 'This profile has never been backed up. Download a backup so you do not lose your progress.', backupNow: 'Back up now', later: 'Later', localNote: 'Your data is stored only on this device and in this browser. There is no account or password. Clearing browser data deletes your progress, so back up before changing device.',
+      unitsShort: 'units', kidsCorner: 'Kids corner', kidsIntro: 'Picture words for young children. Choose a topic, tap the pictures and listen.', kidsTap: 'Tap a picture to hear the word. Then play the game.', kidsPlay: 'Play: listen and find', kidsListen: 'Listen again', kidsWell: 'Well done!', kidsAgain: 'Play again', kidsProfile: 'Child profile (opens in the Kids corner)', notStarted: 'Not started yet', allUnitsDone: 'All units done', backupDue: 'Your last backup is more than a week old. Download a backup so you do not lose your progress.', backupNever: 'This profile has never been backed up. Download a backup so you do not lose your progress.', backupNow: 'Back up now', later: 'Later', localNote: 'Your data is stored only on this device and in this browser. There is no account or password. Clearing browser data deletes your progress, so back up before changing device.',
       backupOne: 'Back up this profile (download)', backupAll: 'Back up all profiles (download)', importFound: 'Profiles in this file:',
       addAsNew: 'Add as new profile', addAllNew: 'Add all as new profiles', replaceExisting: 'Replace an existing profile',
       replaceSame: 'Replace matching profiles, add the rest', replaceWarn: 'The current progress of the chosen profile will be overwritten by the backup.',
@@ -114,7 +114,7 @@
   function defaultState() {
     return {
       v: 1, name: '', lang: 'tr', rate: 0.9, voice: '', created: today(), placed: null, units: {}, srs: {},
-      mistakes: [], skill: {}, hist: [], xp: 0, days: [], streak: { last: '', n: 0 }, hw: null, writings: [], exams: {}
+      mistakes: [], skill: {}, hist: [], xp: 0, days: [], streak: { last: '', n: 0 }, hw: null, writings: [], exams: {}, kids: {}
     };
   }
   var S, PID = null;
@@ -718,6 +718,7 @@
     }
     plan.appendChild(h('button', { class: 'btn secondary', onclick: function () { go('homework'); } }, '📋 ' + t('homework')));
     cards.push(plan);
+    cards.push(h('button', { class: 'btn secondary', onclick: function () { go('kids'); } }, '🧸 ' + t('kidsCorner')));
     var bk = backupReminder();
     if (bk) cards.push(h('div', { class: 'card' }, h('p', {}, '💾 ' + t(bk)),
       h('button', { class: 'btn small', onclick: function () { backupActive(); render(); } }, t('backupNow')),
@@ -1067,8 +1068,9 @@
   function profileStats(id) {
     var st = id === PID ? S : Store.loadProfile(LS, id, defaultState());
     var us = C.units.filter(playable);
-    return { done: us.filter(function (u) { return st.units[u.id] && st.units[u.id].done; }).length, total: us.length, streak: st.streak.n, level: levelOf(st) };
+    return { done: us.filter(function (u) { return st.units[u.id] && st.units[u.id].done; }).length, total: us.length, streak: st.streak.n, level: isKidsProfile(id) ? '🧸 ' + t('kidsCorner') + ' ' + kidStarTotal(st) : levelOf(st) };
   }
+  function kidStarTotal(st) { var k = st.kids || {}, n = 0; Object.keys(k).forEach(function (x) { n += k[x]; }); return '⭐ ' + n + '/' + C.kids.length * 3; }
   /* Stage and next unit of any profile state, for the picker cards. */
   function levelOf(st) {
     if (!st.placed && !Object.keys(st.units).length) return t('notStarted');
@@ -1079,14 +1081,14 @@
     return t('allUnitsDone');
   }
   function avatar(m, size) { return h('span', { class: 'avatar' + (size ? ' ' + size : ''), style: 'background:' + m.color, 'aria-hidden': 'true' }, m.emoji); }
-  function switchTo(id) { save(); openProfile(id); go('home'); }
+  function switchTo(id) { save(); openProfile(id); landing(); }
   /* Used at boot and after a deletion: the picker when 2 or more profiles exist, otherwise open the only one. */
   function enterApp() {
     var idx = Store.index(LS);
     if (!idx.profiles.length) { Store.createProfile(LS, { name: 'Profile 1' }, defaultState()); idx = Store.index(LS); }
     var last = Store.meta(LS, idx.active) ? idx.active : idx.profiles[0].id;
     if (idx.profiles.length > 1) { PID = null; S = Store.loadProfile(LS, last, defaultState()); go('profiles'); }
-    else { openProfile(last); go('home'); }
+    else { openProfile(last); landing(); }
   }
   function bare() { var root = clear($app()); var main = h('div', { class: 'main' }); root.appendChild(main); window.scrollTo(0, 0); return main; }
   function backRow(title, onBack) {
@@ -1112,6 +1114,7 @@
     var m = p.id ? Store.meta(LS, p.id) : null, n = Store.index(LS).profiles.length;
     var pick = { emoji: m ? m.emoji : Store.EMOJIS[n % Store.EMOJIS.length], color: m ? m.color : Store.COLORS[n % Store.COLORS.length] };
     var nameIn = h('input', { class: 'typedin', type: 'text', maxlength: '30', value: m ? m.name : '', autocomplete: 'off', 'aria-label': t('profileName') });
+    var kidsIn = h('input', { type: 'checkbox', class: 'kchk' }); kidsIn.checked = !!(m && m.kids);
     var preview = h('div', { class: 'center' }), emojis = h('div', { class: 'swatches' }), colours = h('div', { class: 'swatches' });
     function draw() {
       clear(preview); preview.appendChild(avatar(pick, 'xl'));
@@ -1121,15 +1124,15 @@
     function submit() {
       var name = nameIn.value.trim();
       if (!name) { toast(t('nameNeeded')); return; }
-      if (m) { syncName(m.id, Store.updateProfile(LS, m.id, { name: name, emoji: pick.emoji, color: pick.color }).name); go('profiles'); return; }
-      var np = Store.createProfile(LS, { name: name, emoji: pick.emoji, color: pick.color }, defaultState());
-      save(); openProfile(np.id); S.name = np.name; save(); go('home');
+      if (m) { syncName(m.id, Store.updateProfile(LS, m.id, { name: name, emoji: pick.emoji, color: pick.color, kids: kidsIn.checked }).name); go('profiles'); return; }
+      var np = Store.createProfile(LS, { name: name, emoji: pick.emoji, color: pick.color, kids: kidsIn.checked }, defaultState());
+      save(); openProfile(np.id); S.name = np.name; save(); landing();
     }
     nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
     draw();
     bare().appendChild(h('div', {}, backRow(m ? t('editProfile') : t('newProfile'), function () { go('profiles'); }),
       h('div', { class: 'card' }, preview, h('label', { class: 'fld' }, t('profileName')), nameIn, h('label', { class: 'fld' }, t('icon')), emojis,
-        h('label', { class: 'fld' }, t('colour')), colours, h('button', { class: 'btn', onclick: submit }, m ? t('saveWriting') : t('create'))),
+        h('label', { class: 'fld' }, t('colour')), colours, h('label', { class: 'chk' }, kidsIn, t('kidsProfile')), h('button', { class: 'btn', onclick: submit }, m ? t('saveWriting') : t('create'))),
       m ? h('button', { class: 'btn secondary danger', onclick: function () { go('profileDelete', { id: m.id }); } }, '🗑 ' + t('deleteProfile')) : null));
   };
 
@@ -1162,7 +1165,7 @@
   var BACKUP_DAYS = 7, snoozed = {};
   function backupReminder() {
     var m = Store.meta(LS, PID);
-    if (!m || snoozed[PID] || !(S.xp > 0)) return '';
+    if (!m || snoozed[PID] || !(S.xp > 0 || Object.keys(S.kids || {}).length)) return '';
     var since = Date.parse(m.backupAt || m.created || '');
     if (since && Date.now() - since < BACKUP_DAYS * 864e5) return '';
     return m.backupAt ? 'backupDue' : 'backupNever';
@@ -1244,6 +1247,74 @@
         h('button', { class: 'btn secondary', onclick: function () { if (confirm(t('resetAsk'))) { var keep = { name: profileName(), lang: S.lang, rate: S.rate, voice: S.voice }; S = Object.assign(defaultState(), keep); save(); go('home'); } } }, '🗑 ' + t('reset'))));
   };
 
+  /* ================= kids corner ================= */
+  /* Picture words for young children: every word is spoken, nothing needs reading. Best stars per topic live in S.kids. */
+  var KID_ROUNDS = 8, KID_NEXT_MS = 900;
+  function kidTopic(id) { return C.kids.filter(function (c) { return c.id === id; })[0]; }
+  function kidStars(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '⭐' : '☆'; return s; }
+  function isKidsProfile(id) { var m = Store.meta(LS, id); return !!(m && m.kids); }
+  function landing() { go(isKidsProfile(PID) ? 'kids' : 'home'); }
+
+  VIEWS.kids = function () {
+    var best = S.kids || {};
+    var tiles = C.kids.map(function (c) {
+      return h('button', { class: 'ktile', 'data-kid': c.id, onclick: function () { say(c.en); go('kidsTopic', { id: c.id }); } },
+        h('span', { class: 'kpic', 'aria-hidden': 'true' }, c.pic), h('span', { class: 'kname' }, c.en), h('span', { class: 'small muted' }, c.tr),
+        h('span', { class: 'kstars', 'aria-label': (best[c.id] || 0) + '/3' }, kidStars(best[c.id] || 0)));
+    });
+    bare().appendChild(h('div', {}, backRow('🧸 ' + t('kidsCorner'), function () { go('home'); }), h('p', { class: 'muted' }, t('kidsIntro')), h('div', { class: 'kgrid' }, tiles)));
+  };
+
+  VIEWS.kidsTopic = function (p) {
+    var c = kidTopic(p.id);
+    if (!c) { go('kids'); return; }
+    var cards = c.words.map(function (w) {
+      return h('button', { class: 'kcard', 'data-word': w.en, onclick: function () { say(w.en); } },
+        h('span', { class: 'kpic', 'aria-hidden': 'true' }, w.pic), h('span', { class: 'kname' }, w.en), h('span', { class: 'small muted' }, w.tr));
+    });
+    bare().appendChild(h('div', {}, backRow(c.pic + ' ' + c.en, function () { go('kids'); }), h('p', { class: 'muted' }, t('kidsTap')),
+      h('button', { class: 'btn', onclick: function () { go('kidsGame', { id: c.id }); } }, '🎮 ' + t('kidsPlay')), h('div', { class: 'kgrid' }, cards)));
+  };
+
+  /* Listen and find: the word is spoken, the child taps one of three pictures. A wrong tap greys that picture and repeats the word. */
+  VIEWS.kidsGame = function (p) {
+    var c = kidTopic(p.id);
+    if (!c) { go('kids'); return; }
+    var rounds = sample(c.words, Math.min(KID_ROUNDS, c.words.length)), i = 0, firstTry = 0;
+    var box = h('div', {});
+    bare().appendChild(h('div', {}, backRow(c.pic + ' ' + c.en, function () { go('kidsTopic', { id: c.id }); }), box));
+    function round() {
+      var w = rounds[i], missed = false, busy = false;
+      var opts = shuffle([w].concat(sample(c.words.filter(function (x) { return x !== w; }), 2)));
+      function tap(o, el) {
+        if (busy) return;
+        if (o !== w) { missed = true; el.classList.add('bad'); el.disabled = true; say(w.en); return; }
+        busy = true; el.classList.add('good'); if (!missed) firstTry++;
+        say('Yes! ' + w.en + '!');
+        setTimeout(function () { i++; if (i < rounds.length) round(); else finish(); }, KID_NEXT_MS);
+      }
+      clear(box);
+      add(box, [h('div', { class: 'kprog muted' }, (i + 1) + ' / ' + rounds.length),
+        h('button', { class: 'btn secondary kplay', onclick: function () { say(w.en); } }, '🔊 ' + t('kidsListen')),
+        h('div', { class: 'kopts' }, opts.map(function (o) {
+          return h('button', { class: 'kopt', 'data-word': o.en, 'aria-label': o.en, onclick: function (e) { tap(o, e.currentTarget); } }, o.pic);
+        }))]);
+      autoSay(w.en);
+    }
+    function finish() {
+      var n = firstTry >= rounds.length - 1 ? 3 : firstTry >= Math.ceil(rounds.length / 2) ? 2 : 1;
+      S.kids = S.kids || {};
+      if (n > (S.kids[c.id] || 0)) S.kids[c.id] = n;
+      save();
+      clear(box);
+      add(box, [h('div', { class: 'card accent center' }, h('div', { class: 'kbig' }, kidStars(n)), h('p', { class: 'kname' }, t('kidsWell'))),
+        h('button', { class: 'btn', onclick: function () { go('kidsGame', { id: c.id }); } }, '🔁 ' + t('kidsAgain')),
+        h('button', { class: 'btn secondary', onclick: function () { go('kids'); } }, '🧸 ' + t('kidsCorner'))]);
+      say('Well done!');
+    }
+    round();
+  };
+
   /* ================= online / offline indicator ================= */
   function isOffline() { return navigator.onLine === false; }
   function fillNet(el) {
@@ -1307,6 +1378,6 @@
     enterApp();
     registerSw();
   }
-  window.EC = { mergePack: mergePack, state: function () { return S; }, go: go, snapshot: snapshotText, check: checkAnswer, similarity: similarity, norm: norm, t: t, autoSay: autoSay, store: Store, ls: LS, profileId: function () { return PID; } };
+  window.EC = { mergePack: mergePack, state: function () { return S; }, go: go, snapshot: snapshotText, check: checkAnswer, similarity: similarity, norm: norm, t: t, autoSay: autoSay, store: Store, ls: LS, profileId: function () { return PID; }, kidDelay: function (ms) { KID_NEXT_MS = ms; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

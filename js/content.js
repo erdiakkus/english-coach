@@ -3771,6 +3771,45 @@
     ]
   ];
 
+  /* ---------- Kids corner: picture words for young children (no reading needed) ---------- */
+  function kw(pic, en, tr) { return { pic: pic, en: en, tr: tr }; }
+  var KIDS = [
+    { id: 'animals', pic: '🐶', en: 'Animals', tr: 'Hayvanlar', words: [
+      kw('🐶', 'dog', 'köpek'), kw('🐱', 'cat', 'kedi'), kw('🐮', 'cow', 'inek'), kw('🐴', 'horse', 'at'), kw('🐑', 'sheep', 'koyun'),
+      kw('🐔', 'chicken', 'tavuk'), kw('🦆', 'duck', 'ördek'), kw('🐟', 'fish', 'balık'), kw('🐦', 'bird', 'kuş'), kw('🐰', 'rabbit', 'tavşan'),
+      kw('🐘', 'elephant', 'fil'), kw('🦁', 'lion', 'aslan')] },
+    { id: 'colours', pic: '🎨', en: 'Colours', tr: 'Renkler', words: [
+      kw('🔴', 'red', 'kırmızı'), kw('🔵', 'blue', 'mavi'), kw('🟢', 'green', 'yeşil'), kw('🟡', 'yellow', 'sarı'), kw('🟠', 'orange', 'turuncu'),
+      kw('🟣', 'purple', 'mor'), kw('⚫', 'black', 'siyah'), kw('⚪', 'white', 'beyaz'), kw('🟤', 'brown', 'kahverengi')] },
+    { id: 'numbers', pic: '🔢', en: 'Numbers', tr: 'Sayılar', words: [
+      kw('1️⃣', 'one', 'bir'), kw('2️⃣', 'two', 'iki'), kw('3️⃣', 'three', 'üç'), kw('4️⃣', 'four', 'dört'), kw('5️⃣', 'five', 'beş'),
+      kw('6️⃣', 'six', 'altı'), kw('7️⃣', 'seven', 'yedi'), kw('8️⃣', 'eight', 'sekiz'), kw('9️⃣', 'nine', 'dokuz'), kw('🔟', 'ten', 'on')] },
+    { id: 'fruit', pic: '🍎', en: 'Fruit', tr: 'Meyveler', words: [
+      kw('🍎', 'apple', 'elma'), kw('🍌', 'banana', 'muz'), kw('🍊', 'orange', 'portakal'), kw('🍇', 'grapes', 'üzüm'), kw('🍓', 'strawberry', 'çilek'),
+      kw('🍐', 'pear', 'armut'), kw('🍉', 'watermelon', 'karpuz'), kw('🍒', 'cherries', 'kiraz'), kw('🍋', 'lemon', 'limon')] },
+    { id: 'food', pic: '🍞', en: 'Food and drink', tr: 'Yiyecek ve içecek', words: [
+      kw('🍞', 'bread', 'ekmek'), kw('🥛', 'milk', 'süt'), kw('🧀', 'cheese', 'peynir'), kw('🥚', 'egg', 'yumurta'), kw('💧', 'water', 'su'),
+      kw('🍰', 'cake', 'pasta'), kw('🍦', 'ice cream', 'dondurma'), kw('🍕', 'pizza', 'pizza'), kw('🍪', 'biscuit', 'bisküvi')] },
+    { id: 'body', pic: '✋', en: 'My body', tr: 'Vücudum', words: [
+      kw('👁️', 'eye', 'göz'), kw('👂', 'ear', 'kulak'), kw('👃', 'nose', 'burun'), kw('👄', 'mouth', 'ağız'), kw('✋', 'hand', 'el'),
+      kw('🦶', 'foot', 'ayak'), kw('🦵', 'leg', 'bacak'), kw('🦷', 'tooth', 'diş')] },
+    { id: 'family', pic: '👪', en: 'Family', tr: 'Aile', words: [
+      kw('👩', 'mum', 'anne'), kw('👨', 'dad', 'baba'), kw('👶', 'baby', 'bebek'), kw('👵', 'grandma', 'büyükanne'), kw('👴', 'grandpa', 'büyükbaba'),
+      kw('👧', 'sister', 'kız kardeş'), kw('👦', 'brother', 'erkek kardeş'), kw('👪', 'family', 'aile')] },
+    { id: 'home', pic: '🏠', en: 'At home', tr: 'Evde', words: [
+      kw('🏠', 'house', 'ev'), kw('🛏️', 'bed', 'yatak'), kw('🪑', 'chair', 'sandalye'), kw('🚪', 'door', 'kapı'), kw('📖', 'book', 'kitap'),
+      kw('⚽', 'ball', 'top'), kw('🧸', 'teddy bear', 'oyuncak ayı'), kw('🕒', 'clock', 'saat'), kw('🛁', 'bath', 'küvet')] },
+    { id: 'clothes', pic: '👕', en: 'Clothes', tr: 'Giysiler', words: [
+      kw('👕', 'T-shirt', 'tişört'), kw('👖', 'trousers', 'pantolon'), kw('👗', 'dress', 'elbise'), kw('👟', 'shoes', 'ayakkabı'), kw('🧢', 'hat', 'şapka'),
+      kw('🧥', 'coat', 'mont'), kw('🧦', 'socks', 'çorap'), kw('🧤', 'gloves', 'eldiven')] },
+    { id: 'transport', pic: '🚗', en: 'Transport', tr: 'Taşıtlar', words: [
+      kw('🚗', 'car', 'araba'), kw('🚌', 'bus', 'otobüs'), kw('🚆', 'train', 'tren'), kw('✈️', 'plane', 'uçak'), kw('🚲', 'bike', 'bisiklet'),
+      kw('⛵', 'boat', 'tekne'), kw('🚚', 'lorry', 'kamyon'), kw('🚕', 'taxi', 'taksi')] },
+    { id: 'nature', pic: '☀️', en: 'Weather and nature', tr: 'Hava ve doğa', words: [
+      kw('☀️', 'sun', 'güneş'), kw('🌧️', 'rain', 'yağmur'), kw('❄️', 'snow', 'kar'), kw('☁️', 'cloud', 'bulut'), kw('🌳', 'tree', 'ağaç'),
+      kw('🌸', 'flower', 'çiçek'), kw('🌙', 'moon', 'ay'), kw('⭐', 'star', 'yıldız')] }
+  ];
+
   /* ---------- Stage exam data (speaking and writing parts) ---------- */
   var STAGES = {
     'S0': {
@@ -3872,7 +3911,7 @@
     return e;
   }
 
-  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, stages: STAGES, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm };
+  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, stages: STAGES, kids: KIDS, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm };
   if (typeof window !== 'undefined') window.CONTENT = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

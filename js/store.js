@@ -43,6 +43,7 @@
       emoji: m.emoji || EMOJIS[n % EMOJIS.length], color: m.color || COLORS[n % COLORS.length],
       created: m.created || now(), lastUsed: m.lastUsed || ''
     };
+    if (m.kids) p.kids = true;
     saveProfile(ls, p.id, state);
     x = index(ls); x.profiles.push(p); if (!x.active) x.active = p.id; saveIndex(ls, x);
     return p;
@@ -54,6 +55,7 @@
       if (patch.name !== undefined) p.name = uniqueName(ls, String(patch.name).trim(), id);
       if (patch.emoji) p.emoji = patch.emoji;
       if (patch.color) p.color = patch.color;
+      if (patch.kids !== undefined) { if (patch.kids) p.kids = true; else delete p.kids; }
     });
     saveIndex(ls, x);
     return meta(ls, id);
@@ -152,10 +154,10 @@
       if (mode === 'replace') target = parsed.kind === 'all' ? meta(ls, p.id) : meta(ls, targetId);
       if (target) {
         saveProfile(ls, target.id, it.state);
-        updateProfile(ls, target.id, { name: p.name, emoji: p.emoji, color: p.color });
+        updateProfile(ls, target.id, { name: p.name, emoji: p.emoji, color: p.color, kids: !!p.kids });
         ids.push(target.id);
       } else {
-        ids.push(createProfile(ls, { name: p.name, emoji: p.emoji, color: p.color, created: p.created }, it.state).id);
+        ids.push(createProfile(ls, { name: p.name, emoji: p.emoji, color: p.color, created: p.created, kids: p.kids }, it.state).id);
       }
     });
     markBackedUp(ls, ids);
