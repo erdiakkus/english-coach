@@ -931,14 +931,25 @@
 
   /* ---------- exams ---------- */
   var BAND_START = { '-1': '0.1', '0': '1.1', '1': '2.1', '2': '2.7', '3': '3.1', '4': '4.1' };
+  /* Each attempt draws a fresh random set per band, avoiding the questions this profile saw last time. */
+  function placementKey(q) { return q.q + '|' + (q.words || []).join(' '); }
+  function placementQuestions(band) {
+    var pool = C.placement[band], n = C.placementDraw || pool.length;
+    var last = (S.placedLast && S.placedLast[band]) || [];
+    var fresh = pool.filter(function (q) { return last.indexOf(placementKey(q)) < 0; });
+    var pick = sample(fresh.length >= n ? fresh : pool, n);
+    S.placedLast = S.placedLast || {};
+    S.placedLast[band] = pick.map(placementKey);
+    return pick;
+  }
   function startPlacement() {
     var band = 0;
     function runBand() {
       runQuiz({
-        title: t('placementTitle') + ' ' + (band + 1) + '/' + C.placement.length, kind: null, silent: true, questions: C.placement[band].slice(),
+        title: t('placementTitle') + ' ' + (band + 1) + '/' + C.placement.length, kind: null, silent: true, questions: placementQuestions(band),
         onExit: function () { go('home'); },
         next: function (res) {
-          var passBand = res.correct >= 4;
+          var passBand = res.correct >= Math.ceil(res.total * 0.8);
           if (passBand && band < C.placement.length - 1) { band++; runBand(); }
           else finishPlacement(passBand ? band : band - 1);
         }

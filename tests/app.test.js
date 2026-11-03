@@ -16,7 +16,7 @@ test('placement: all correct starts at unit 4.1 (B2) and skips earlier units', a
   const d = await boot();
   d.click(d.t('placementCta'));
   const n = d.finishQuiz(true);
-  assert.equal(n, 25);
+  assert.equal(n, 5 * d.win.CONTENT.placementDraw);
   const S = d.EC.state();
   assert.equal(S.placed.start, '4.1');
   assert.ok(S.units['3.12'].skipped);
@@ -27,7 +27,7 @@ test('placement: all correct starts at unit 4.1 (B2) and skips earlier units', a
 test('placement: all wrong starts at unit 0.1', async function () {
   const d = await boot();
   d.click(d.t('placementCta'));
-  assert.equal(d.finishQuiz(false), 5);
+  assert.equal(d.finishQuiz(false), d.win.CONTENT.placementDraw);
   assert.equal(d.EC.state().placed.start, '0.1');
 });
 

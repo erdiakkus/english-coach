@@ -3732,42 +3732,119 @@
     }
   });
 
-  /* ---------- Placement test (5 bands x 5 items; passing band 4 starts B2) ---------- */
+  /* ---------- Placement test: 5 bands, a pool of 20 per band; each attempt draws PLACEMENT_DRAW per band ---------- */
+  /* Passing band n starts at: 0 → 1.1, 1 → 2.1, 2 → 2.7, 3 → 3.1, 4 → 4.1 (B2). */
+  var PLACEMENT_DRAW = 6;
   var PLACEMENT = [
-    [
-      mc("'Adın ne?' İngilizce nasıl sorulur?", ['What is your name?', 'Where are you?', 'How old are you?', 'Who is you?'], 'What is your name?', 'placement'),
+    [ /* band 0: Stage 0 (to be, numbers, greetings, personal information) */
+      mc("'Adın ne?' İngilizce nasıl sorulur?", ['What is your name?', 'What your name is?', 'How is your name?', 'Who is your name?'], 'What is your name?', 'placement'),
       typed('15 sayısını İngilizce yaz:', ['fifteen'], 'placement'),
       typed('40 sayısını İngilizce yaz:', ['forty'], 'placement'),
+      typed('13 sayısını İngilizce yaz:', ['thirteen'], 'placement'),
+      typed('90 sayısını İngilizce yaz:', ['ninety'], 'placement'),
       fill('I ___ from Turkey.', ['am'], 'placement'),
-      typed("Çevir: Ben Türkiye'denim.", ['I am from Turkey', "I'm from Turkey"], 'placement')
+      typed("Çevir: Ben Türkiye'denim.", ['I am from Turkey'], 'placement'),
+      fill('They ___ my friends.', ['are'], 'placement'),
+      fill('___ you married? (soru)', ['Are'], 'placement'),
+      typed('Çevir: O (kadın) bir öğretmen.', ['She is a teacher'], 'placement'),
+      mc('My sister ___ 25 years old.', ['is', 'are', 'has', 'have'], 'is', 'placement'),
+      fill('This is ___ apple.', ['an'], 'placement'),
+      fill('Where ___ you from?', ['are'], 'placement'),
+      typed('Çevir: Benim adım Ayşe.', ['My name is Ayse', 'My name is Ayşe'], 'placement'),
+      mc('"How are you?" sorusuna en uygun cevap:', ['Fine, thanks. And you?', 'I am 30.', 'I am from Leeds.', 'Yes, I am.'], 'Fine, thanks. And you?', 'placement'),
+      fill('He is not here. = He ___ here.', ["isn't", 'is not'], 'placement'),
+      mc('"Can you spell it?" ne demek?', ['Harf harf söyler misin?', 'Tekrar eder misin?', 'Yazar mısın?', 'Okur musun?'], 'Harf harf söyler misin?', 'placement'),
+      order(['Is', 'she', 'your', 'sister'], ['Is she your sister'], 'placement'),
+      fill('We ___ not tired.', ['are'], 'placement'),
+      mc('Hangisi doğru?', ['I am a nurse.', 'I nurse.', 'I am nurse.', 'I is a nurse.'], 'I am a nurse.', 'placement')
     ],
-    [
+    [ /* band 1: A1 (present simple and continuous, there is, have got, can, time, prepositions) */
       typed('She ___ (work) in a shop. Doğru biçimi yaz:', ['works'], 'placement'),
       mc('There ___ two bananas on the table.', ['are', 'is', 'am', 'be'], 'are', 'placement'),
       mc('How ___ is the milk? It is 95p.', ['much', 'many', 'old', 'long'], 'much', 'placement'),
-      order(['I', 'get', 'up', 'at', 'seven'], ['I get up at seven'], 'placement'),
-      mc('Tom gets up at 7. He has breakfast at 8. He goes to work at 9. What time does Tom have breakfast?', ['At 8', 'At 7', 'At 9', 'At 6'], 'At 8', 'placement')
+      fill('___ you like coffee? Yes, I do.', ['Do'], 'placement'),
+      fill('He ___ fish. (not / like) İki kelime yaz:', ["doesn't like", 'does not like'], 'placement'),
+      mc('What time is it? (8:45)', ['quarter to nine', 'quarter past eight', 'eight to quarter', 'quarter past nine'], 'quarter to nine', 'placement'),
+      fill('I have got two brothers. ___ names are Ali and Can.', ['Their'], 'placement'),
+      mc('My birthday is ___ 14th May.', ['on', 'in', 'at', 'to'], 'on', 'placement'),
+      mc('I go to work ___ bus.', ['by', 'with', 'in', 'at'], 'by', 'placement'),
+      fill('She ___ swim, but she can ride a bike. (yapamaz)', ["can't", 'cannot'], 'placement'),
+      typed('Çevir: Mutfakta bir masa var.', ['There is a table in the kitchen'], 'placement'),
+      mc('How many ___ are there in your class?', ['children', 'childs', 'child', 'childrens'], 'children', 'placement'),
+      fill('What ___ she doing now? She is cooking.', ['is'], 'placement'),
+      mc('Look! It ___.', ['is raining', 'rains', 'rain', 'raining'], 'is raining', 'placement'),
+      order(['What', 'time', 'do', 'you', 'get', 'up'], ['What time do you get up'], 'placement'),
+      fill('The keys are ___ the bag. (içinde)', ['in'], 'placement'),
+      mc('Which one is correct?', ['She has got a car.', 'She have got a car.', 'She has get a car.', 'She got have a car.'], 'She has got a car.', 'placement'),
+      fill('I ___ go to the cinema. I go every week. (sık sık)', ['often'], 'placement'),
+      mc('Tom gets up at 7. He has breakfast at 8. He goes to work at 9. What time does Tom have breakfast?', ['At 8', 'At 7', 'At 9', 'At 6'], 'At 8', 'placement'),
+      fill('These ___ my shoes.', ['are'], 'placement')
     ],
-    [
+    [ /* band 2: A2.1 (past simple, going to, comparatives, should, would like, any) */
       fill('Yesterday I ___ to the shop. (go)', ['went'], 'placement'),
       fill('I am ___ to visit my friend next week.', ['going'], 'placement'),
       fill('Tom is ___ than Ben. (tall)', ['taller'], 'placement'),
       mc('You ___ see a doctor. You look ill.', ['should', 'can', 'are', 'does'], 'should', 'placement'),
-      mc('Hangi cümle doğru?', ['I saw him yesterday.', 'I have seen him yesterday.', 'I seen him yesterday.', 'I have saw him yesterday.'], 'I saw him yesterday.', 'placement')
+      mc('Hangi cümle doğru?', ['I saw him yesterday.', 'I have seen him yesterday.', 'I seen him yesterday.', 'I have saw him yesterday.'], 'I saw him yesterday.', 'placement'),
+      fill('___ you see the match last night? (soru)', ['Did'], 'placement'),
+      fill('We ___ out last weekend. (not / go) İki kelime yaz:', ["didn't go", 'did not go'], 'placement'),
+      fill('This is the ___ hotel in the town. (good)', ['best'], 'placement'),
+      fill('London is ___ expensive than Leeds.', ['more'], 'placement'),
+      typed('Çevir: Dün çok yorgundum.', ['I was very tired yesterday', 'Yesterday I was very tired'], 'placement'),
+      mc('She ___ her leg when she was skiing.', ['broke', 'breaked', 'broken', 'was break'], 'broke', 'placement'),
+      mc("I'm ___ my grandmother on Sunday. (plan)", ['visiting', 'visit', 'visited', 'to visiting'], 'visiting', 'placement'),
+      fill('Can you help ___? I cannot open the door. (bana)', ['me'], 'placement'),
+      mc('Would you like ___ to the party?', ['to come', 'come', 'coming', 'came'], 'to come', 'placement'),
+      mc('Which question is correct?', ['Where did you buy it?', 'Where you bought it?', 'Where did you bought it?', 'Where bought you it?'], 'Where did you buy it?', 'placement'),
+      typed('Çevir: Bir randevu almak istiyorum, lütfen.', ['I would like an appointment please', 'I would like to make an appointment please', 'I would like to book an appointment please'], 'placement'),
+      fill("There isn't ___ milk in the fridge. (hiç)", ['any'], 'placement'),
+      mc('My flat is not as big ___ yours.', ['as', 'than', 'like', 'so'], 'as', 'placement'),
+      order(['What', 'did', 'you', 'do', 'at', 'the', 'weekend'], ['What did you do at the weekend'], 'placement'),
+      mc('A: "I have a headache." B: "___"', ['You should take a painkiller.', 'You should to take a painkiller.', 'You must taking a painkiller.', 'You take should a painkiller.'], 'You should take a painkiller.', 'placement')
     ],
-    [
-      fill('I ___ here since 2022. (live)', ['have lived'], 'placement'),
-      fill('If it rains tomorrow, we ___ at home. (stay)', ['will stay', "'ll stay"], 'placement'),
+    [ /* band 3: A2.2 (must / have to, present perfect, will / might, first conditional, past continuous, adverbs) */
+      fill('I ___ here since 2022. (live)', ['have lived', 'have been living'], 'placement'),
+      fill('If it rains tomorrow, we ___ at home. (stay)', ['will stay'], 'placement'),
       fill('When I arrived, they ___ dinner. (have)', ['were having'], 'placement'),
       mc('The woman ___ lives next door is a teacher.', ['who', 'which', 'whose', 'where'], 'who', 'placement'),
-      mc('If I ___ more time, I would learn Spanish.', ['had', 'have', 'will have', 'would have'], 'had', 'placement')
+      mc('Have you ever ___ to Scotland?', ['been', 'gone', 'went', 'go'], 'been', 'placement'),
+      mc('You ___ wear a seat belt. It is the law.', ['must', "mustn't", "don't have to", 'can'], 'must', 'placement'),
+      mc('You ___ pay. The museum is free.', ["don't have to", "mustn't", 'have to', 'must'], "don't have to", 'placement'),
+      fill('I have ___ finished my homework. (az önce)', ['just'], 'placement'),
+      fill('Have you called the school ___? No, not yet.', ['yet'], 'placement'),
+      mc('She drives very ___.', ['carefully', 'careful', 'care', 'more careful'], 'carefully', 'placement'),
+      typed("Çevir: Hiç İngiltere'de araba sürdün mü?", ['Have you ever driven in England', 'Have you ever driven in the UK', 'Have you ever driven in Britain'], 'placement'),
+      mc('I am not sure. I ___ go to the party.', ['might', 'must', 'will', 'am'], 'might', 'placement'),
+      fill('This coffee is too hot ___ drink.', ['to'], 'placement'),
+      mc('"Can I speak to Mr Jones, please?" "Sorry, he is out. Can I take a ___?"', ['message', 'note', 'call', 'phone'], 'message', 'placement'),
+      mc('I ___ to work when I saw the accident.', ['was driving', 'drove', 'have driven', 'am driving'], 'was driving', 'placement'),
+      fill('She is the ___ person I know. (funny)', ['funniest'], 'placement'),
+      order(['I', 'have', 'never', 'eaten', 'sushi'], ['I have never eaten sushi'], 'placement'),
+      fill('I think it ___ be sunny tomorrow. (tahmin)', ['will'], 'placement'),
+      mc('In the UK, children ___ go to school until they are 16.', ['have to', 'has to', 'must to', 'should to'], 'have to', 'placement'),
+      mc('I have lived here ___ five years.', ['for', 'since', 'ago', 'during'], 'for', 'placement')
     ],
-    [
+    [ /* band 4: B1 (narrative tenses, conditionals, reported speech, passive, modals, phrasal verbs, register) */
       fill('"I am tired." She said that she ___ tired. (be)', ['was'], 'placement'),
       fill('This bridge ___ in 1990. (build)', ['was built'], 'placement'),
       mc('If I had known about the problem, I ___ you.', ['would have helped', 'would help', 'will help', 'had helped'], 'would have helped', 'placement'),
       mc('The music is too loud. Can you turn it ___, please?', ['down', 'over', 'out', 'at'], 'down', 'placement'),
-      mc('Which sentence is the most suitable for a formal email?', ['I would be grateful if you could reply by Friday.', 'Reply by Friday, OK?', 'Can you get back to me Friday?', 'Pls reply Friday.'], 'I would be grateful if you could reply by Friday.', 'placement')
+      mc('Which sentence is the most suitable for a formal email?', ['I would be grateful if you could reply by Friday.', 'Reply by Friday, OK?', 'Can you get back to me Friday?', 'Pls reply Friday.'], 'I would be grateful if you could reply by Friday.', 'placement'),
+      mc('If I ___ more time, I would learn Spanish.', ['had', 'have', 'will have', 'would have'], 'had', 'placement'),
+      fill('He asked me where I ___. (live)', ['lived'], 'placement'),
+      fill('I ___ smoke, but I stopped five years ago. (eskiden)', ['used to'], 'placement'),
+      mc('By the time we got to the cinema, the film ___.', ['had started', 'has started', 'starts', 'is starting'], 'had started', 'placement'),
+      mc('She has been working here ___ 2019.', ['since', 'for', 'during', 'ago'], 'since', 'placement'),
+      fill('My car is ___ repaired at the moment.', ['being'], 'placement'),
+      mc('That is the house ___ I was born.', ['where', 'which', 'who', 'what'], 'where', 'placement'),
+      mc('His car is outside, so he ___ be at home. (eminim)', ['must', "can't", 'should', 'would'], 'must', 'placement'),
+      fill('"Do you speak French?" He asked me ___ I spoke French.', ['if', 'whether'], 'placement'),
+      mc('Although it was raining, ___.', ['we went for a walk', 'but we went for a walk', 'so we went for a walk', 'because we went for a walk'], 'we went for a walk', 'placement'),
+      mc('I am looking forward ___ you.', ['to seeing', 'to see', 'seeing', 'for seeing'], 'to seeing', 'placement'),
+      mc('Can you look ___ my cat while I am on holiday?', ['after', 'for', 'at', 'up'], 'after', 'placement'),
+      fill('I wish I ___ speak English fluently. (yapabilsem)', ['could'], 'placement'),
+      mc('Unless you hurry, you ___ the bus.', ['will miss', 'miss', 'would miss', 'missed'], 'will miss', 'placement'),
+      typed('Çevir: Telefonumu tamir ettirdim.', ['I had my phone repaired', 'I got my phone repaired', 'I had my phone fixed', 'I got my phone fixed'], 'placement')
     ]
   ];
 
@@ -3911,7 +3988,7 @@
     return e;
   }
 
-  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, stages: STAGES, kids: KIDS, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm };
+  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, placementDraw: PLACEMENT_DRAW, stages: STAGES, kids: KIDS, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm };
   if (typeof window !== 'undefined') window.CONTENT = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
