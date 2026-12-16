@@ -3,8 +3,11 @@
    waits; the page shows a "new version" banner and activates it only when the learner taps reload.
    Code files are never refreshed behind the learner's back, so a page can not mix two versions.
    Content packs are plain data, so those are also refreshed from the network in the background. */
-var VERSION = '2.5.0';
+var VERSION = '3.0.0';
 var CACHE = 'ec-' + VERSION;
+/* Recordings (audio/<voice>/<key>.mp3) live in their own cache, kept across app versions and filled as units are
+   opened. Bump AUDIO_CACHE only when tools/make-audio.py re-records existing texts with different audio. */
+var AUDIO_CACHE = 'ec-audio-1';
 var ASSETS = [
   './',
   'index.html',
@@ -12,6 +15,7 @@ var ASSETS = [
   'favicon.ico',
   'js/content.js',
   'js/store.js',
+  'js/audio-manifest.js',
   'js/app.js',
   'packs/unit-1.5-daily-routine.json',
   'icons/icon-192.png',
@@ -27,7 +31,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k.indexOf('ec-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k.indexOf('ec-') === 0 && k !== CACHE && k !== AUDIO_CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -43,6 +47,14 @@ function refresh(req) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (/\/audio\/[^/]+\/[0-9a-f]{8}\.mp3$/.test(new URL(req.url).pathname)) {
+    e.respondWith(caches.open(AUDIO_CACHE).then(function (c) {
+      return c.match(req, { ignoreSearch: true }).then(function (hit) {
+        return hit || fetch(req).then(function (res) { if (res && res.status === 200) c.put(req, res.clone()); return res; });
+      });
+    }).catch(function () { return new Response('', { status: 504, statusText: 'Offline' }); }));
+    return;
+  }
   var isPack = /\/packs\/[^/]+\.json$/.test(new URL(req.url).pathname);
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
     if (hit) {

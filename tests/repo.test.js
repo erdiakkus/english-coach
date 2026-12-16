@@ -9,7 +9,7 @@ const DASH = new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']');
 
 function walk(dir, out) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
-    if (e.name === 'node_modules' || e.name === '.git' || e.name === 'screenshots') return;
+    if (e.name === 'node_modules' || e.name === '.git' || e.name === 'screenshots' || e.name === 'audio') return;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out); else out.push(p);
   });

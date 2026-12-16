@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { boot, readPack } = require('./helpers');
 
-const { writeAndSave, doUnit } = require('./helpers');
+const { writeAndSave, doUnit, doGate } = require('./helpers');
 
 test('boot renders home in Turkish with placement card', async function () {
   const d = await boot();
@@ -79,9 +79,7 @@ test('stage exam S0 can be taken and passed after both units', async function ()
   doUnit(d, '0.2');
   d.EC.go('exams');
   d.click(d.t('start'));
-  d.finishQuiz(true);
-  d.finishQuiz(true);
-  writeAndSave(d);
+  doGate(d);
   const rec = d.EC.state().exams.S0;
   assert.ok(rec && rec.passed, JSON.stringify(rec));
   assert.match(d.text(), new RegExp(d.t('examPassed')));
@@ -105,7 +103,7 @@ test('snapshot keeps the Claude project format', async function () {
 });
 
 
-test('all 48 built-in units can be completed and the five stage exams open and pass', async function () {
+test('all 48 built-in units can be completed and the seven stage exams open and pass', async function () {
   const d = await boot();
   const C = d.win.CONTENT;
   assert.equal(C.units.length, 48);
@@ -116,13 +114,11 @@ test('all 48 built-in units can be completed and the five stage exams open and p
   });
   d.EC.go('exams');
   const starts = d.buttons().filter(function (b) { return b.textContent === d.t('start'); });
-  assert.equal(starts.length, 5, 'S0, A1, A2, B1 and B2 stage exams are open');
-  ['S0', 'A1', 'A2', 'B1', 'B2'].forEach(function (g, i) {
+  assert.equal(starts.length, 7, 'S0, A1, A2.1, A2, B1.1, B1 and B2 stage exams are open');
+  ['S0', 'A1', 'A2.1', 'A2', 'B1.1', 'B1', 'B2'].forEach(function (g, i) {
     d.EC.go('exams');
     d.buttons().filter(function (b) { return b.textContent === d.t('start'); })[i].click();
-    d.finishQuiz(true);
-    d.finishQuiz(true);
-    writeAndSave(d);
+    doGate(d);
     const rec = d.EC.state().exams[g];
     assert.ok(rec && rec.passed, g + ' ' + JSON.stringify(rec));
   });

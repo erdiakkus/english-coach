@@ -20,7 +20,7 @@ function check(name, ok, info) { results.push({ name: name, ok: !!ok }); console
 
 function copyApp() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ec-e2e-'));
-  ['index.html', 'manifest.webmanifest', 'sw.js', 'favicon.ico', 'js', 'packs', 'icons', 'tools'].forEach(function (p) {
+  ['index.html', 'manifest.webmanifest', 'sw.js', 'favicon.ico', 'js', 'packs', 'icons', 'tools', 'audio'].forEach(function (p) {
     fs.cpSync(path.join(ROOT, p), path.join(dir, p), { recursive: true });
   });
   return dir;
@@ -152,6 +152,59 @@ async function openFirst(page) { await page.locator('.pmain').first().click(); }
       await ctx.close();
     }
 
+    /* ---------- B2 stage exam, end to end, in a real browser ---------- */
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+      const page = await ctx.newPage();
+      const errors = []; page.on('pageerror', function (e) { errors.push(e.message); });
+      await page.goto(URL);
+      /* Answers every question on screen correctly through the real DOM, as tests/helpers.js does in jsdom. */
+      const answerAll = function () {
+        return page.evaluate(function () {
+          let n = 0;
+          while (document.querySelector('.qhead .bar') && n < 60) {
+            const q = window.EC.cur, body = document.querySelector('.qbody'), t = window.EC.t;
+            const all = function (sel) { return Array.prototype.slice.call(body.querySelectorAll(sel)); };
+            const check = function () { document.querySelector('.actions .btn').click(); };
+            if (q.type === 'mc' || q.type === 'listenmc') { const c = typeof q.answer === 'number' ? q.options[q.answer] : q.answer; all('.opt').filter(function (b) { return b.textContent === c; })[0].click(); }
+            else if (q.type === 'fill' || q.type === 'typed' || q.type === 'dictation') { body.querySelector('input').value = (q.answers && q.answers[0]) || q.say; check(); }
+            else if (q.type === 'order') { q.words.forEach(function (w) { Array.prototype.slice.call(body.querySelectorAll('.tiles')[1].querySelectorAll('.tile')).filter(function (b) { return b.textContent === w; })[0].click(); }); check(); }
+            else if (q.type === 'match') { const c = all('.pair .opt'), l = c.filter(function (b, i) { return i % 2 === 0; }), r = c.filter(function (b, i) { return i % 2 === 1; }); q.pairs.forEach(function (p) { l.filter(function (b) { return b.textContent === p[0] && !b.classList.contains('gone'); })[0].click(); r.filter(function (b) { return b.textContent === p[1] && !b.classList.contains('gone'); })[0].click(); }); }
+            else if (q.type === 'speak') { const self = function () { return all('.btn').filter(function (b) { return b.textContent === t('selfDone'); })[0]; }; if (!self()) all('.btn').filter(function (b) { return b.textContent === '...'; })[0].click(); self().click(); }
+            document.querySelector('.actions .btn').click();
+            n++;
+          }
+          return n;
+        });
+      };
+      await page.evaluate(function () {
+        const S = window.EC.state();
+        window.CONTENT.units.forEach(function (u) { if (u.stage.indexOf('B2') === 0) S.units[u.id] = { done: true, steps: {} }; });
+        window.EC.go('exams');
+      });
+      await page.locator('.card', { has: page.locator('h3', { hasText: /^B2$/ }) }).locator('.btn').first().click();
+      const nA = await answerAll();
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(SHOTS, 'phone-10-gate-reading.png') });
+      const readingShown = await page.evaluate(function () { return document.body.textContent.indexOf('The four-day week') >= 0; });
+      await page.locator('.main .btn').last().click();
+      const nR = await answerAll();
+      await page.locator('textarea').fill(('I think that the four-day week is a good idea, although it does not suit every business. ').repeat(16));
+      await page.getByRole('button', { name: await page.evaluate(function () { return window.EC.t('saveWriting'); }), exact: true }).click();
+      const boxes = page.locator('input.kchk');
+      const nC = await boxes.count();
+      for (let i = 0; i < nC; i++) await boxes.nth(i).check();
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(SHOTS, 'phone-11-gate-cando.png') });
+      const noWide = await noHScroll(page);
+      await page.getByRole('button', { name: await page.evaluate(function () { return window.EC.t('finish'); }), exact: true }).click();
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(SHOTS, 'phone-12-gate-result.png') });
+      const rec = await page.evaluate(function () { return window.EC.state().exams.B2; });
+      check('B2 stage exam runs end to end in the browser', readingShown && nA === 20 && nR === 7 && nC === 10 && rec && rec.passed && rec.cando === 10 && rec.r === 4 && errors.length === 0 && noWide.sw <= noWide.cw, JSON.stringify({ nA: nA, nR: nR, nC: nC, rec: rec, errors: errors }));
+      await ctx.close();
+    }
+
     /* ---------- PWA: installable (needs a normal, non-incognito profile) ---------- */
     {
       const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ec-e2e-profile-'));
@@ -177,12 +230,26 @@ async function openFirst(page) { await page.locator('.pmain').first().click(); }
       const controlled = await page.evaluate(function () { return !!navigator.serviceWorker.controller; });
       check('service worker controls the page under the ' + BASE + ' subpath', controlled);
       await page.evaluate(function () { window.EC.store.updateProfile(window.EC.ls, window.EC.profileId(), { name: 'Offline test' }); });
+      /* recorded voice: plays online, the opened unit is cached, and it plays again offline */
+      const playWord = async function (pg) {
+        await pg.evaluate(function () { window.EC.go('unit', { id: '0.1' }); });
+        await pg.locator('.step').nth(0).click();
+        await pg.locator('.main .btn.small').first().click();
+        await pg.waitForTimeout(1500);
+        return pg.evaluate(function () { return { a: window.EC.audioState(), word: document.querySelector('.say').textContent }; });
+      };
+      const on = await playWord(page);
+      check('recorded voice plays online', on.a && /^blob:/.test(on.a.src) && !on.a.error && on.a.time > 0 && on.a.text === on.word, JSON.stringify(on));
+      await page.waitForTimeout(3000);
+      const cached = await page.evaluate(function () { return caches.open('ec-audio-1').then(function (c) { return c.keys(); }).then(function (k) { return k.length; }); });
 
       await ctx.setOffline(true);
       await page.reload();
       const off = await page.evaluate(function () { return { ec: !!window.EC, text: document.body.textContent, chip: (document.querySelector('.net') || {}).textContent }; });
       check('offline reload works (app shell from cache)', off.ec && /Merhaba/.test(off.text), off.chip);
       check('offline indicator shows Çevrimdışı', /Çevrimdışı/.test(off.chip || ''));
+      const offA = await playWord(page);
+      check('recorded voice plays offline from the audio cache', cached > 10 && offA.a && /^blob:/.test(offA.a.src) && !offA.a.error && offA.a.time > 0, cached + ' cached, ' + JSON.stringify(offA));
       const page2 = await ctx.newPage();
       await page2.goto(URL + 'index.html');
       await page2.evaluate(function () { window.EC.go('unit', { id: '0.1' }); });
@@ -203,7 +270,7 @@ async function openFirst(page) { await page.locator('.pmain').first().click(); }
       check('old version keeps running until the learner taps reload', stillOld);
       await Promise.all([page.waitForEvent('load', { timeout: 15000 }), page.locator('.update button').click()]);
       const after = await page.evaluate(function () { return caches.keys().then(function (k) { return { keys: k, build: window.EC_BUILD, name: window.EC.store.meta(window.EC.ls, window.EC.profileId()).name }; }); });
-      check('after reload: new code runs, only the new cache remains, data kept', after.build === 'bumped' && after.keys.join() === 'ec-9.9.9' && after.name === 'Offline test', JSON.stringify(after) + ' (was ' + before + ')');
+      check('after reload: new code runs, only the new cache remains, data kept', after.build === 'bumped' && after.keys.filter(function (k) { return k !== 'ec-audio-1'; }).join() === 'ec-9.9.9' && after.name === 'Offline test', JSON.stringify(after) + ' (was ' + before + ')');
       await ctx.close();
     }
   } catch (e) {

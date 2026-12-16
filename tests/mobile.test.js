@@ -33,7 +33,7 @@ test('voices that load late fill the Settings list and keep the saved choice', a
   const d = await boot({ tts: false, before: function (win) { win.SpeechSynthesisUtterance = function (x) { this.text = x; }; win.speechSynthesis = synth; } });
   d.EC.state().voice = 'Daniel';
   d.EC.go('settings');
-  const sel = function () { return d.doc.querySelectorAll('select')[1]; };
+  const sel = function () { return d.doc.querySelector('select[data-role="device-voice"]'); };
   assert.equal(sel().options.length, 1, 'only Auto before voices load');
   synth.voices = [{ name: 'Samantha', lang: 'en-US' }, { name: 'Daniel', lang: 'en-GB' }, { name: 'Yelda', lang: 'tr-TR' }];
   assert.ok(handler, 'voiceschanged listener registered');

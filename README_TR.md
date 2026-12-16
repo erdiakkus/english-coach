@@ -7,16 +7,25 @@ Tarayıcıda çalışan, kurulum gerektirmeyen İngilizce çalışma uygulaması
 |---|---|
 | Kelime (vocabulary) | Kartlar, mini test, aralıklı tekrar (1, 3, 7, 14, 30 gün) |
 | Dilbilgisi (grammar) | Türkçe anlatım + 8 tip alıştırma: çoktan seçmeli, boşluk doldurma, cümle sıralama, eşleştirme, çeviri yazma |
-| Dinleme (listening) | Tarayıcının sesli okuması (en-GB tercih edilir), yavaş mod, duyduğunu yaz (dictation), duyduğunu seç |
+| Dinleme (listening) | Doğal kayıtlı İngiliz sesleri (Emma, George) veya cihaz sesi, yavaş mod, duyduğunu yaz (dictation), duyduğunu seç |
 | Konuşma (speaking) | Mikrofonla söyle, tarayıcı tanır, benzerlik skoru (%75 geçer). Destek yoksa kendini değerlendir |
 | Okuma (reading) | Kısa metin, sözlükçe, sesli okuma, sorular |
 | Yazma (writing) | Editör, otomatik kontrol (büyük harf, noktalama, "I"), kendi kontrol listesi, Claude'a tek tuşla kopyala |
 | Ödev (homework) | Her gün otomatik: kelime tekrarı, hata tekrarı, dinleme, konuşma, yazma |
-| Sınavlar | Seviye tespit (5 bölüm, B2'ye kadar; 100 soruluk havuzdan her denemede farklı ve karışık sırada 30 soru), her ünite sonunda sınav (%80 geçer), aşama sınavları (genel + konuşma + yazma) |
+| Sınavlar | Seviye tespit (5 bölüm, B2'ye kadar; 100 soruluk havuzdan her denemede farklı ve karışık sırada 30 soru), her ünite sonunda sınav (%80 geçer), aşama sınavları (aşağıda) |
 | İlerleme | Beceri doğrulukları, seri, puan, Claude projesi için "Progress Snapshot" |
 | Profiller | Aynı cihazda birden fazla öğrenci, her birinin ilerlemesi ayrı |
+| Kısa kontrol (compact mode) | Bilinen bir üniteyi 5 soruyla atlama: 4 doğru yeterli, kelimeleri tekrar listesine girer |
+| Haftalık görev | Ana sayfada her hafta bir gerçek hayat görevi (komşuyla konuşma, dükkânda soru sorma gibi) |
 
 İçerik: Stage 0 (0.1, 0.2) ile A1, A2 ve B1 dahil müfredatın 36 ünitesi (0.1 ila 3.12) ve ek olarak B2 için 12 ünite (4.1 ila 4.12) uygulamada hazır. `packs/unit-1.5-daily-routine.json` paket biçimine örnek olarak duruyor (aynı içerik, yüklemeye gerek yok). B2 sonrası veya yeni ek içerik için Claude projesinde paket ürettirip yüklersin (10_app_content_pack_spec.md).
+
+## Aşama sınavları
+- **Stage 0:** 10 soru, konuşma ve yazma.
+- **A2.1 ve B1.1 (kısa sınav):** ilgili aşama bitince açılır: 15 soru ve 1 konuşma görevi.
+- **A1, A2, B1, B2 (tam sınav):** 20 soru, daha önce görülmemiş bir okuma metni ve 4 soru, konuşma, yazma, yapabiliyorum listesi.
+- Geçmek için: sorular ve okuma birlikte %80, konuşmanın en az üçte ikisi, yapabiliyorum listesinin %80'i. Yazıyı değerlendirmek için "Yazını Claude ile değerlendir" düğmesi var; yazı otomatik notlanmaz.
+- Geçilemezse sonuç ekranı güçlü bölümleri ve çalışılacak konuları gösterir. Sınav yeniden alınabilir.
 
 ## Profiller
 - Her öğrencinin kendi profili vardır: ilerleme, seri, kelime tekrarı (SRS), ödev, sınavlar, yazılar, arayüz dili, konuşma hızı ve ses ayrı tutulur.
@@ -71,8 +80,12 @@ Not: iPhone'da ana ekrandan açılan uygulamanın verisi Safari'deki sekmeden ay
 - Yeni sürüm yayınlanınca ekranın üstünde "Yeni sürüm hazır" çıkar. "Yenile"ye dokununca yeni sürüm açılır. Dokunmazsan eski sürüm çalışmaya devam eder, ilerleme kaybolmaz.
 
 ## Ses
+- Uygulamada iki kayıtlı, doğal İngiliz sesi var: **Emma** (kadın) ve **George** (erkek). Varsayılan Emma. Ayarlar > Ses bölümünden değiştirilebilir; eski **Cihaz sesi** (tarayıcının kendi sesi) de seçilebilir.
+- Kayıtlar Kokoro-82M modeliyle (Apache-2.0 lisanslı) bilgisayarda bir kez üretilmiştir; telefonda model çalışmaz, sadece kısa ses dosyaları çalınır.
+- Bir ünite veya Çocuk köşesi konusu açıldığında o bölümün sesleri arka planda indirilir. Sonra internet olmadan da çalar. Hiç açılmamış bir ünite çevrimdışıyken cihaz sesiyle okunur.
+- Kaydı olmayan metinler (örneğin sonradan yüklenen içerik paketleri) otomatik olarak cihaz sesiyle okunur.
 - Sesli okuma ilk dokunuştan sonra başlar. Telefonlar, kullanıcı dokunmadan ses çalınmasına izin vermez; bu yüzden uygulama da kendiliğinden ses çalmaz.
-- İngiliz sesi (en-GB) varsa otomatik seçilir. Ayarlar > Ses ile değiştirebilirsin. Liste boşsa birkaç saniye bekle, sesler geç yüklenebilir.
+- Cihaz sesi seçiliyse İngiliz sesi (en-GB) varsa otomatik seçilir. Ayarlar > Cihaz sesi seçimi ile değiştirebilirsin. Liste boşsa birkaç saniye bekle, sesler geç yüklenebilir.
 - Ses gelmiyorsa: telefonun sessiz modunu kapat, ses düzeyini aç. iPhone'da Ayarlar > Erişilebilirlik > Seslendirilen İçerik > Sesler bölümünden İngilizce (UK) bir ses indirebilirsin.
 
 ## Veri ve yedek
@@ -104,6 +117,7 @@ Uygulamanın kendisi hiçbir paket gerektirmez. Testler için Node.js 20 veya ü
 - `node tools/validate.js packs/dosya.json` (içerik ve paket doğrulayıcı)
 - `node tools/make-icons.js` (simgeleri yeniden üretir)
 - `node tools/serve.js` (yerel sunucu)
+- Sesleri üretmek: içerik değişince `../tts/.venv/Scripts/python.exe tools/make-audio.py` çalıştır (sadece yeni veya değişen metinleri kaydeder, kullanılmayanları siler), sonra `sw.js` içindeki VERSION'ı artır. Kurulum adımları dosyanın başında yazar. `npm test`, her metnin her seste kaydı olmadan geçmez.
 
 ## Claude projesiyle birlikte kullanım
 1. Uygulamada çalış (kelime, alıştırma, dinleme, konuşma, sınav).
@@ -125,7 +139,7 @@ Uygulamanın kendisi hiçbir paket gerektirmez. Testler için Node.js 20 veya ü
 - Serbest yazma ve serbest konuşma otomatik notlanamaz. Bunlar için Claude projesindeki sohbet gerekir.
 - Konuşma tanıma telaffuzu ölçmez, söylenen kelimelerin tanınıp tanınmadığına bakar.
 - Konuşma tanıma Chrome ve Edge'de en iyi çalışır, internet ister. Firefox'ta yoktur. iPhone'da Safari'de sürüme göre çalışır, ana ekrandan açılan uygulamada genellikle çalışmaz; uygulama bu durumda kendi değerlendirme moduna geçer ve nedenini yazar.
-- Sesli okumanın kalitesi cihazın İngilizce seslerine bağlıdır.
+- Cihaz sesi seçiliyse veya bir metnin kaydı yoksa, sesli okumanın kalitesi cihazın İngilizce seslerine bağlıdır.
 - Veriler cihazlar arasında eşitlenmez. Başka cihaza geçmek için yedek dosyası kullanılır.
 - iPhone, uzun süre açılmayan sitelerin verisini silebilir. Ana ekrana eklenen uygulamada bu risk düşüktür, yine de düzenli yedek al.
-- Aşama sınavları, ilgili aşamanın tüm üniteleri bitince açılır (Stage 0, A1, A2, B1 ve B2 sınavları).
+- Aşama sınavları, ilgili aşamanın tüm üniteleri bitince açılır (Stage 0, A1, A2.1, A2, B1.1, B1 ve B2 sınavları).

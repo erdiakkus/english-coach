@@ -141,6 +141,16 @@ function writeAndSave(d) {
   d.click(d.t('saveWriting'));
 }
 
+/* From the first question of a stage exam to its result, ticking the whole can-do list. */
+function doGate(d) {
+  d.finishQuiz(true);
+  if (d.has(d.t('answerQs'))) { d.click(d.t('answerQs')); d.finishQuiz(true); }
+  d.finishQuiz(true);
+  if (d.doc.querySelector('textarea')) writeAndSave(d);
+  const boxes = d.doc.querySelectorAll('input.kchk');
+  if (boxes.length) { boxes.forEach(function (b) { b.checked = true; }); d.click(d.t('finish')); }
+}
+
 function doUnit(d, id) {
   d.EC.go('unit', { id: id });
   d.click(new RegExp(d.t('vocab') + '$'));
@@ -163,4 +173,4 @@ function readPack() {
   return p;
 }
 
-module.exports = { boot: boot, ROOT: ROOT, readPack: readPack, writeAndSave: writeAndSave, doUnit: doUnit, WRITING: WRITING };
+module.exports = { boot: boot, ROOT: ROOT, readPack: readPack, writeAndSave: writeAndSave, doUnit: doUnit, doGate: doGate, WRITING: WRITING };

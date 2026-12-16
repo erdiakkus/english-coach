@@ -32,12 +32,12 @@
       hwTitle: 'Günün ödevi', hwEmpty: 'Önce bir üniteye başla. Ödev, öğrendiklerinden otomatik oluşur.', hwDone: 'Bugünün ödevi tamam. Tebrikler!',
       hwReview: 'Kelime tekrarı', hwMistakes: 'Hata tekrarı', hwListening: 'Dinleme (3 soru)', hwSpeaking: 'Konuşma (3 cümle)', hwWriting: 'Yazma görevi',
       unitTests: 'Ünite sınavları', stageExams: 'Aşama sınavları', placementCard: 'Seviye tespit sınavı',
-      stageExamRule: 'Aşamanın tüm üniteleri bittiğinde açılır.', partA: 'Bölüm A: Genel sınav', partB: 'Bölüm B: Konuşma', partC: 'Bölüm C: Yazma',
-      examResult: 'Sınav sonucu', examPassed: 'Aşama sınavını geçtin!', examFail: 'Bu sefer olmadı. Eksik alanları tekrar edip yeniden dene.',
+      stageExamRule: 'Aşamanın tüm üniteleri bittiğinde açılır.', partA: 'Genel sınav', partR: 'Okuma', partB: 'Konuşma', partC: 'Yazma', partE: 'Yapabiliyorum listesi', candoNote: 'Dürüstçe işaretle: gerçekten yapabildiklerini seç. Geçmek için en az %80 gerekir.', weakAreas: 'Çalışılacak konular', gateShort: 'kısa sınav', compactCheck: 'Biliyorum: kısa kontrolle atla', compactPass: 'Aferin! Bu ünite atlandı, kelimeleri tekrar listene eklendi.', compactFail: 'Bu üniteyi çalışmak daha iyi olur. Buradan devam edebilirsin.', microTitle: 'Bu haftanın gerçek hayat görevi', microDo: 'Yaptım', microDone: 'Bu haftaki görevi yaptın. Aferin!',
+      examResult: 'Sınav sonucu', examPassed: 'Aşama sınavını geçtin!', examFail: 'Bu sefer olmadı, ama güçlü yanların yukarıda görünüyor. 1-2 hafta eksik konuları tekrar et, sonra yeni sorularla yeniden dene.',
       writingToClaude: 'Yazını Claude ile değerlendir', skills: 'Becerilerin', unitsDone: 'Biten üniteler', wordsLearned: 'Öğrenilen kelime',
       daysStudied: 'Çalışılan gün', recent: 'Son sonuçlar', snapshot: 'Progress Snapshot (Claude\'a yapıştır)', copySnap: 'Snapshot\'ı kopyala',
       restore: 'Yedeği yükle', pack: 'İçerik paketi yükle', packOk: 'İçerik paketi yüklendi.', packErr: 'Paket hatası:',
-      name: 'Adın', language: 'Arayüz dili', rate: 'Konuşma hızı', voice: 'Ses', testVoice: 'Sesi dene', reset: 'Bu profilin ilerlemesini sil', resetAsk: 'Bu profilin tüm ilerlemesi silinsin mi? Bu geri alınamaz.',
+      name: 'Adın', language: 'Arayüz dili', rate: 'Konuşma hızı', voice: 'Cihaz sesi seçimi', voiceSource: 'Ses', deviceVoice: 'Cihaz sesi (tarayıcının kendi sesi)', voiceNote: 'Kayıtlı sesler daha doğal. Bir ünite açıldığında o ünitenin sesleri indirilir ve sonra internetsiz de çalar.', testVoice: 'Sesi dene', reset: 'Bu profilin ilerlemesini sil', resetAsk: 'Bu profilin tüm ilerlemesi silinsin mi? Bu geri alınamaz.',
       saved: 'Kaydedildi.', whatHeard: 'Ne duydun?', fixedLater: 'Hata tekrarı', noContent: 'Bu ünitenin içeriği henüz uygulamada yok. Claude projesinde çalış veya içerik paketi yükle.',
       mistakesLeft: 'tekrar edilecek hata', start1: 'Başlamak için', completePrev: 'Önceki üniteyi bitir', needPractice: 'Önce kelimeler, dilbilgisi ve alıştırmaları yap.',
       skillNames: { vocab: 'Kelime', grammar: 'Dilbilgisi', listening: 'Dinleme', speaking: 'Konuşma', reading: 'Okuma' },
@@ -82,12 +82,12 @@
       hwTitle: 'Today\'s homework', hwEmpty: 'Start a unit first. Homework is built from what you learn.', hwDone: 'Today\'s homework is done. Well done!',
       hwReview: 'Word review', hwMistakes: 'Mistake review', hwListening: 'Listening (3 items)', hwSpeaking: 'Speaking (3 sentences)', hwWriting: 'Writing task',
       unitTests: 'Unit tests', stageExams: 'Stage exams', placementCard: 'Placement test',
-      stageExamRule: 'Opens when all units of the stage are finished.', partA: 'Part A: General test', partB: 'Part B: Speaking', partC: 'Part C: Writing',
-      examResult: 'Exam result', examPassed: 'You passed the stage exam!', examFail: 'Not this time. Review the weak areas and try again.',
+      stageExamRule: 'Opens when all units of the stage are finished.', partA: 'General test', partR: 'Reading', partB: 'Speaking', partC: 'Writing', partE: 'Can-do list', candoNote: 'Be honest: tick only what you can really do. You need at least 80% to pass.', weakAreas: 'Areas to work on', gateShort: 'short exam', compactCheck: 'I know this: skip with a quick check', compactPass: 'Well done! Unit skipped, and its words were added to your review.', compactFail: 'It is better to study this unit. You can continue here.', microTitle: 'This week\'s real-life task', microDo: 'I did it', microDone: 'You did this week\'s task. Well done!',
+      examResult: 'Exam result', examPassed: 'You passed the stage exam!', examFail: 'Not this time, but your strong parts are shown above. Spend 1 or 2 weeks on the weak areas, then try again with new questions.',
       writingToClaude: 'Review your writing with Claude', skills: 'Your skills', unitsDone: 'Units done', wordsLearned: 'Words learned',
       daysStudied: 'Days studied', recent: 'Recent results', snapshot: 'Progress Snapshot (paste into Claude)', copySnap: 'Copy snapshot',
       restore: 'Restore backup', pack: 'Load content pack', packOk: 'Content pack loaded.', packErr: 'Pack error:',
-      name: 'Your name', language: 'Interface language', rate: 'Speech speed', voice: 'Voice', testVoice: 'Test voice', reset: 'Delete this profile\'s progress', resetAsk: 'Delete all progress in this profile? This cannot be undone.',
+      name: 'Your name', language: 'Interface language', rate: 'Speech speed', voice: 'Device voice', voiceSource: 'Voice', deviceVoice: 'Device voice (the browser\'s own voice)', voiceNote: 'Recorded voices sound more natural. Opening a unit downloads its audio, which then also plays offline.', testVoice: 'Test voice', reset: 'Delete this profile\'s progress', resetAsk: 'Delete all progress in this profile? This cannot be undone.',
       saved: 'Saved.', whatHeard: 'What did you hear?', fixedLater: 'Mistake review', noContent: 'This unit is not in the app yet. Study it in the Claude project or load a content pack.',
       mistakesLeft: 'mistakes to review', start1: 'To start', completePrev: 'Finish the previous unit', needPractice: 'Do vocabulary, grammar and practice first.',
       skillNames: { vocab: 'Vocabulary', grammar: 'Grammar', listening: 'Listening', speaking: 'Speaking', reading: 'Reading' },
@@ -113,7 +113,7 @@
   /* ================= state ================= */
   function defaultState() {
     return {
-      v: 1, name: '', lang: 'tr', rate: 0.9, voice: '', created: today(), placed: null, units: {}, srs: {},
+      v: 1, name: '', lang: 'tr', rate: 0.9, voice: '', audio: 'emma', created: today(), placed: null, units: {}, srs: {},
       mistakes: [], skill: {}, hist: [], xp: 0, days: [], streak: { last: '', n: 0 }, hw: null, writings: [], exams: {}, kids: {}
     };
   }
@@ -258,6 +258,8 @@
   function onFirstGesture() {
     if (gestured) return;
     gestured = true;
+    var p = getPlayer();
+    if (p) { try { p.src = SILENT; var pr = p.play(); if (pr && pr.catch) pr.catch(function () { /* ignore */ }); } catch (e) { /* ignore */ } }
     if (!hasTts()) return;
     try { speechSynthesis.getVoices(); var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { /* ignore */ }
   }
@@ -283,8 +285,56 @@
     var en = vs.filter(function (v) { return /^en/i.test(v.lang); });
     return en[0] || null;
   }
-  function say(text, rate) {
+  /* ---------- recorded voices ---------- */
+  /* Recordings made by tools/make-audio.py; js/audio-manifest.js lists which texts each voice has. The device voice stays
+     as a choice in Settings and is the fallback for any text without a recording (content packs, a missing file offline). */
+  var AUDIO = window.EC_AUDIO || { voices: [] }, recKeys = {};
+  AUDIO.voices.forEach(function (v) { var m = {}; v.keys.forEach(function (k) { m[k] = 1; }); recKeys[v.id] = m; });
+  var SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAAAAAAAAAAAAAD/84TAAAAAAAAAAAAASW5mbwAAAA8AAAAFAAACoABtbW1tbW1tbW1tbW1tbW1tbW1tkpKSkpKSkpKSkpKSkpKSkpKSkpK2tra2tra2tra2tra2tra2tra2ttvb29vb29vb29vb29vb29vb29vb//////////////////////////8AAAAATGF2YzYzLjEuAAAAAAAAAAAAAAAAJARQAAAAAAAAAqC9PynlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/80TEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TEUwAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TEpgAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80TErAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80TErAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
+  var player = null, playSeq = 0, blobUrls = {};
+  function recVoice() { return S && recKeys[S.audio] ? S.audio : null; }
+  function recUrl(text) { var v = recVoice(), k = C.audioKey(text); return v && recKeys[v][k] ? 'audio/' + v + '/' + k + '.mp3' : null; }
+  function canSpeak(text) { return !!recUrl(text) || hasTts(); }
+  function getPlayer() { if (!player && typeof Audio !== 'undefined') player = new Audio(); return player; }
+  function stopSpeech() {
+    playSeq++;
+    if (player) { try { player.pause(); } catch (e) { /* ignore */ } }
+    if (hasTts()) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  }
+  /* Played from a blob, not the file URL: plain fetches go through the service worker cache, and media range requests do not. */
+  function recBlob(url) {
+    if (blobUrls[url]) return Promise.resolve(blobUrls[url]);
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error('audio ' + r.status); return r.blob(); })
+      .then(function (b) { return (blobUrls[url] = URL.createObjectURL(b)); });
+  }
+  function playRecording(text, rate) {
+    var url = recUrl(text), p = url && typeof fetch === 'function' && getPlayer();
+    if (!p) return false;
+    stopSpeech();
+    var seq = playSeq;
+    recBlob(url).then(function (b) {
+      if (seq !== playSeq) return;
+      p.src = b; p.dataset.text = C.audioText(text);
+      p.playbackRate = Math.min(2, Math.max(0.5, (rate || S.rate || 0.9) / 0.9));
+      p.preservesPitch = true;
+      return p.play();
+    }).catch(function () { if (seq === playSeq) sayDevice(text, rate); });
+    return true;
+  }
+  var prefetched = {};
+  /* Fetch a unit's (or kids topic's) recordings in the background while online, so they also play offline later. */
+  function prefetchAudio(id, texts) {
+    var v = recVoice();
+    if (!v || prefetched[v + ':' + id] || isOffline() || typeof fetch !== 'function') return;
+    prefetched[v + ':' + id] = true;
+    var urls = texts.map(recUrl).filter(Boolean), i = 0;
+    function nextOne() { var u = urls[i++]; if (u) fetch(u).catch(function () { /* offline */ }).then(nextOne); }
+    for (var n = 0; n < 3; n++) nextOne();
+  }
+  function say(text, rate) { return playRecording(text, rate) || sayDevice(text, rate); }
+  function sayDevice(text, rate) {
     if (!hasTts()) return false;
+    if (player) { try { player.pause(); } catch (e) { /* ignore */ } }
     try {
       speechSynthesis.cancel();
       if (speechSynthesis.paused) speechSynthesis.resume();
@@ -298,7 +348,7 @@
   }
   function audioBtns(text) {
     var wrap = h('div', { class: 'row' });
-    if (!hasTts()) {
+    if (!canSpeak(text)) {
       var reveal = h('p', { class: 'note' }, t('noTts'), ' ', h('b', { hidden: true }, text));
       wrap.appendChild(h('button', { class: 'btn small secondary', onclick: function () { reveal.querySelector('b').hidden = false; } }, t('showText')));
       wrap.appendChild(reveal);
@@ -469,7 +519,7 @@
           var selfRated = !!(extra && extra.self);
           if (!selfRated) { S.skill[sk].t++; if (ok) S.skill[sk].c++; } else { res.selfRated++; }
           if (ok) { res.correct++; S.xp += 10; if (o.fromMistakes) clearMistake(q); }
-          else { res.wrong.push({ label: qLabel(q), correct: correct }); recordMistake(q); }
+          else { res.wrong.push({ label: qLabel(q), correct: correct, tag: q.tag }); recordMistake(q); }
           if (q.vkey) srsUpdate(q.vkey, ok);
           markDay(); save();
           fb.hidden = false;
@@ -698,6 +748,15 @@
   /* ================= views ================= */
   var VIEWS = {};
 
+  /* One real-life task per calendar week (weeks start on Monday), once the learner has started. */
+  function microWeek() { return Math.floor((Date.now() / 864e5 + 3) / 7); }
+  function microCard() {
+    if (isKidsProfile(PID) || (!S.placed && !Object.keys(S.units).length)) return null;
+    var wk = microWeek(), task = C.microTasks[wk % C.microTasks.length], done = !!(S.microDone && S.microDone[wk]);
+    return h('div', { class: 'card' }, h('h3', {}, '🌍 ' + t('microTitle')), h('p', {}, S.lang === 'tr' ? task[1] : task[0]),
+      done ? h('p', { class: 'small muted' }, '✓ ' + t('microDone')) : h('button', { class: 'btn small secondary', onclick: function () { S.microDone = {}; S.microDone[wk] = true; S.xp += 20; markDay(); save(); render(); } }, t('microDo')));
+  }
+
   VIEWS.home = function () {
     var cu = currentUnit(), due = dueItems().length, cards = [];
     if (!S.name) {
@@ -718,6 +777,7 @@
     }
     plan.appendChild(h('button', { class: 'btn secondary', onclick: function () { go('homework'); } }, '📋 ' + t('homework')));
     cards.push(plan);
+    cards.push(microCard());
     cards.push(h('button', { class: 'btn secondary', onclick: function () { go('kids'); } }, '🧸 ' + t('kidsCorner')));
     var bk = backupReminder();
     if (bk) cards.push(h('div', { class: 'card' }, h('p', {}, '💾 ' + t(bk)),
@@ -750,6 +810,7 @@
   VIEWS.unit = function (p) {
     var u = unitById(p.id);
     if (!playable(u)) { go('path'); return; }
+    prefetchAudio('unit:' + u.id, C.unitAudioTexts(u));
     var prereq = stepDone(u, 'vocab') && stepDone(u, 'grammar') && stepDone(u, 'practice');
     var list = STEPS.map(function (st) {
       var done = stepDone(u, st[0]);
@@ -758,8 +819,19 @@
         h('span', { class: 'ic' }, st[1]), h('span', { class: 'grow' }, t(st[2])), done ? h('span', { class: 'badge done' }, '✓') : null);
     });
     layout('path', h('div', { class: 'row' }, h('button', { class: 'ghost', onclick: function () { go('path'); } }, '←'), h('h1', {}, u.id + ' ' + (S.lang === 'tr' ? u.titleTR : u.title))),
-      h('div', { class: 'card accent' }, h('p', { class: 'small' }, u.can)), list);
+      h('div', { class: 'card accent' }, h('p', { class: 'small' }, u.can)), list,
+      isDone(u) || (S.units[u.id] && Object.keys(S.units[u.id].steps || {}).length) ? null : h('button', { class: 'btn secondary', onclick: function () { startCompactCheck(u); } }, '⚡ ' + t('compactCheck')));
   };
+
+  /* Compact mode: someone who already knows a unit answers 5 quick questions; 4 or more skips it and sends its words to spaced review. */
+  function startCompactCheck(u) {
+    var back = function () { go('unit', { id: u.id }); };
+    runQuiz({ title: t('compactCheck'), silent: true, questions: sample(unitPool(u).filter(function (q) { return q.type !== 'speak'; }), 5), onExit: back,
+      next: function (r) {
+        if (r.correct < 4) { toast(t('compactFail')); back(); return; }
+        US(u.id).skipped = true; addToSrs(u); save(); toast(t('compactPass')); go('path');
+      } });
+  }
 
   function runStep(u, s) {
     var back = function () { go('unit', { id: u.id }); };
@@ -810,7 +882,7 @@
     layout('path',
       h('div', { class: 'row' }, h('button', { class: 'ghost', onclick: back }, '←'), h('h2', {}, t('reading'))),
       h('div', { class: 'card' }, r.text.split('\n').map(function (l) { return h('p', {}, l); }),
-        hasTts() ? h('button', { class: 'btn small secondary', onclick: function () { say(r.text.replace(/\n/g, ' '), 0.85); } }, '🔊 ' + t('readAloud')) : null),
+        canSpeak(r.text) ? h('button', { class: 'btn small secondary', onclick: function () { say(r.text.replace(/\n/g, ' '), 0.85); } }, '🔊 ' + t('readAloud')) : null),
       (r.glossary && r.glossary.length) ? h('div', { class: 'card small' }, h('b', {}, t('glossary') + ': '), r.glossary.map(function (g) { return g[0] + ' = ' + g[1]; }).join(' · ')) : null,
       h('button', { class: 'btn', onclick: function () { runQuiz({ title: t('reading'), kind: 'reading', id: u.id, questions: r.questions.map(function (q) { return withSkill(q, 'reading'); }), onDone: function (res) { mark('reading', Math.round(res.pct * 100)); }, next: back, onExit: back }); } }, t('answerQs')));
   }
@@ -976,16 +1048,17 @@
       h('button', { class: 'btn', onclick: function () { go('path'); } }, t('path')));
   }
   function groupOf(u) { return u.stage.split('.')[0]; }
-  function groupUnits(g) { return C.units.filter(function (u) { return groupOf(u) === g; }); }
-  function stageEligible(g) { var us = groupUnits(g); return us.length && us.every(function (u) { return playable(u) && isDone(u); }); }
+  /* A gate with a dot (A2.1) covers that stage only; the others cover every stage of the level. */
+  function gateUnits(g) { return C.units.filter(function (u) { return g.indexOf('.') >= 0 ? u.stage === g : groupOf(u) === g; }); }
+  function stageEligible(g) { var us = gateUnits(g); return us.length && us.every(function (u) { return playable(u) && isDone(u); }); }
 
   VIEWS.exams = function () {
     var cards = [];
     cards.push(h('div', { class: 'card' }, h('h2', {}, t('placementCard')), h('p', { class: 'small muted' }, S.placed ? ((S.lang === 'tr' ? 'Son sonuç: ünite ' : 'Last result: unit ') + S.placed.start + ' (' + S.placed.d + ')') : t('placementSub')),
       h('button', { class: 'btn' + (S.placed ? ' secondary' : ''), onclick: startPlacement }, S.placed ? t('retry') : t('placementCta'))));
-    var stageCards = ['S0', 'A1', 'A2', 'B1', 'B2'].map(function (g) {
+    var stageCards = ['S0', 'A1', 'A2.1', 'A2', 'B1.1', 'B1', 'B2'].map(function (g) {
       var ok = stageEligible(g), rec = S.exams[g];
-      return h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h3', {}, (g === 'S0' ? 'Stage 0' : g)), rec ? h('span', { class: 'badge ' + (rec.passed ? 'done' : '') }, rec.passed ? '✓ ' + rec.a + '%' : rec.a + '%') : null),
+      return h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h3', {}, (g === 'S0' ? 'Stage 0' : g + (g.indexOf('.') >= 0 ? ' (' + t('gateShort') + ')' : ''))), rec ? h('span', { class: 'badge ' + (rec.passed ? 'done' : '') }, rec.passed ? '✓ ' + rec.a + '%' : rec.a + '%') : null),
         ok ? h('button', { class: 'btn', onclick: function () { startStageExam(g); } }, t('start')) : h('p', { class: 'small muted' }, t('stageExamRule')));
     });
     var unitTests = C.units.filter(playable).map(function (u) {
@@ -997,30 +1070,59 @@
   };
 
   function startStageExam(g) {
-    var us = groupUnits(g).filter(playable), data = C.stages[g] || { speak: [], writing: null };
+    var us = gateUnits(g).filter(playable), data = C.stages[g] || { speak: [], writing: null };
     var pool = [];
     us.forEach(function (u) { pool = pool.concat(unitPool(u).filter(function (q) { return q.type !== 'speak'; })); });
-    var result = { a: 0, speak: 0, speakN: 0, writing: false };
+    var result = { a: 0, ac: 0, an: 0, r: 0, rN: 0, speak: 0, speakN: 0, writing: false, cando: 0, candoN: 0 }, weak = {};
+    function noteWeak(res) { res.wrong.forEach(function (w) { if (w.tag) weak[w.tag] = (weak[w.tag] || 0) + 1; }); }
+    function exit() { go('exams'); }
     function partA() {
-      runQuiz({ title: t('partA'), kind: 'stage-exam', id: g, pass: 0.8, silent: true, questions: sample(pool, Math.min(20, pool.length)), onExit: function () { go('exams'); },
-        next: function (r) { result.a = Math.round(r.pct * 100); partB(); } });
+      runQuiz({ title: t('partA'), kind: 'stage-exam', id: g, pass: 0.8, silent: true, questions: sample(pool, Math.min(data.items || 20, pool.length)), onExit: exit,
+        next: function (r) { result.a = Math.round(r.pct * 100); result.ac = r.correct; result.an = r.total; noteWeak(r); partRead(); } });
+    }
+    function partRead() {
+      var rd = data.reading;
+      if (!rd) return partB();
+      layout('exams', h('h2', {}, t('partR')),
+        h('div', { class: 'card' }, rd.text.split('\n').map(function (l) { return h('p', {}, l); })),
+        rd.glossary ? h('div', { class: 'card small' }, h('b', {}, t('glossary') + ': '), rd.glossary.map(function (x) { return x[0] + ' = ' + x[1]; }).join(' · ')) : null,
+        h('button', { class: 'btn', onclick: function () {
+          runQuiz({ title: t('partR'), silent: true, questions: rd.questions.slice(), onExit: exit,
+            next: function (r) { result.r = r.correct; result.rN = r.total; noteWeak(r); partB(); } });
+        } }, t('answerQs')));
     }
     function partB() {
       if (!data.speak.length) return partC();
-      runQuiz({ title: t('partB'), silent: true, questions: data.speak.slice(), onExit: function () { go('exams'); },
+      runQuiz({ title: t('partB'), silent: true, questions: data.speak.slice(), onExit: exit,
         next: function (r) { result.speak = r.correct; result.speakN = r.total; partC(); } });
     }
     function partC() {
-      if (!data.writing) return fin();
-      writingEditor({ stage: g, w: data.writing, back: function () { fin(); }, onSaved: function () { result.writing = true; } });
+      if (!data.writing) return partE();
+      writingEditor({ stage: g, w: data.writing, back: function () { partE(); }, onSaved: function () { result.writing = true; } });
+    }
+    function partE() {
+      if (!data.cando) return fin();
+      var boxes = data.cando.map(function (c) { return h('input', { type: 'checkbox', class: 'kchk' }); });
+      layout('exams', h('h2', {}, t('partE')), h('p', { class: 'muted' }, t('candoNote')),
+        h('div', { class: 'card' }, data.cando.map(function (c, i) { return h('label', { class: 'chk' }, boxes[i], S.lang === 'tr' ? c[1] : c[0]); })),
+        h('button', { class: 'btn', onclick: function () {
+          result.candoN = boxes.length; result.cando = boxes.filter(function (b) { return b.checked; }).length; fin();
+        } }, t('finish')));
     }
     function fin() {
-      var passed = result.a >= 80 && (result.speakN === 0 || result.speak >= Math.ceil(result.speakN * 0.66));
-      S.exams[g] = { d: today(), a: result.a, speak: result.speak, speakN: result.speakN, writing: result.writing, passed: passed };
+      var items = result.an + result.rN, itemsOk = items ? (result.ac + result.r) / items >= 0.8 : false;
+      var passed = itemsOk && (result.speakN === 0 || result.speak >= Math.ceil(result.speakN * 0.66)) && (result.candoN === 0 || result.cando >= Math.ceil(result.candoN * 0.8));
+      S.exams[g] = { d: today(), a: result.a, r: result.r, rN: result.rN, speak: result.speak, speakN: result.speakN, writing: result.writing, cando: result.cando, candoN: result.candoN, passed: passed };
       pushHist({ d: today(), t: 'stage-exam', id: g, title: g, score: result.a, pass: passed }); save();
+      var tags = Object.keys(weak).sort(function (x, y) { return weak[y] - weak[x]; }).slice(0, 3);
       layout('exams', h('h1', {}, t('examResult')),
-        h('div', { class: 'card ' + (passed ? 'accent' : '') }, h('p', {}, t('partA') + ': ' + result.a + '%'), h('p', {}, t('partB') + ': ' + result.speak + '/' + result.speakN),
-          h('p', {}, t('partC') + ': ' + (result.writing ? '✓' : '-')), h('p', { class: 'flash' }, passed ? t('examPassed') : t('examFail'))),
+        h('div', { class: 'card ' + (passed ? 'accent' : '') }, h('p', {}, t('partA') + ': ' + result.a + '%'),
+          result.rN ? h('p', {}, t('partR') + ': ' + result.r + '/' + result.rN) : null,
+          h('p', {}, t('partB') + ': ' + result.speak + '/' + result.speakN),
+          data.writing ? h('p', {}, t('partC') + ': ' + (result.writing ? '✓' : '-')) : null,
+          result.candoN ? h('p', {}, t('partE') + ': ' + result.cando + '/' + result.candoN) : null,
+          h('p', { class: 'flash' }, passed ? t('examPassed') : t('examFail')),
+          !passed && tags.length ? h('p', { class: 'small' }, t('weakAreas') + ': ' + tags.join(', ')) : null),
         data.writing ? h('button', { class: 'btn secondary', onclick: function () {
           var last = S.writings.filter(function (x) { return x.stage === g; }).slice(-1)[0];
           copyText('Please check my English writing for the ' + g + ' stage exam.\nTask: ' + data.writing.prompt + '\nGive 2 or 3 corrections only and a level estimate.\n\nMy text:\n' + (last ? last.text : '')); } }, '📋 ' + t('writingToClaude')) : null,
@@ -1216,8 +1318,12 @@
     var langSel = h('select', {}, h('option', { value: 'tr' }, 'Türkçe'), h('option', { value: 'en' }, 'English'));
     langSel.value = S.lang;
     var rate = h('input', { type: 'range', min: '0.6', max: '1.1', step: '0.05', value: String(S.rate) });
-    var voiceSel = h('select', {});
+    var voiceSel = h('select', { 'data-role': 'device-voice' });
     fillVoices(voiceSel); voiceSelect = voiceSel;
+    var DESC_TR = { 'UK female': 'İngiliz aksanı, kadın', 'UK male': 'İngiliz aksanı, erkek' };
+    var audioSel = h('select', { 'data-role': 'audio' }, AUDIO.voices.map(function (v) { return h('option', { value: v.id }, v.label + ' (' + (S.lang === 'tr' ? DESC_TR[v.desc] || v.desc : v.desc) + ')'); }),
+      h('option', { value: 'device' }, t('deviceVoice')));
+    audioSel.value = recKeys[S.audio] ? S.audio : 'device';
     var fileIn = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, 'data-role': 'restore' });
     var packIn = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, 'data-role': 'pack' });
     fileIn.addEventListener('change', function () {
@@ -1247,9 +1353,10 @@
         h('label', { class: 'fld' }, t('name')), nameIn,
         h('label', { class: 'fld' }, t('language')), langSel,
         h('label', { class: 'fld' }, t('rate')), rate,
+        h('label', { class: 'fld' }, t('voiceSource')), audioSel, h('p', { class: 'small muted' }, t('voiceNote')),
         h('label', { class: 'fld' }, t('voice')), voiceSel,
-        h('button', { class: 'btn secondary', onclick: function () { say('Hello! This is your English voice.', parseFloat(rate.value)); } }, '🔊 ' + t('testVoice')),
-        h('button', { class: 'btn', onclick: function () { setName(nameIn.value); S.lang = langSel.value; S.rate = parseFloat(rate.value); S.voice = voiceSel.value; save(); toast(t('saved')); go('home'); } }, t('saveWriting'))),
+        h('button', { class: 'btn secondary', onclick: function () { var keep = S.audio; S.audio = audioSel.value; say('Hello! This is your English voice.', parseFloat(rate.value)); S.audio = keep; } }, '🔊 ' + t('testVoice')),
+        h('button', { class: 'btn', onclick: function () { setName(nameIn.value); S.lang = langSel.value; S.rate = parseFloat(rate.value); S.voice = voiceSel.value; S.audio = audioSel.value; save(); toast(t('saved')); go('home'); } }, t('saveWriting'))),
       h('div', { class: 'card' },
         h('button', { class: 'btn secondary', onclick: backupActive }, '⬇ ' + t('backupOne')),
         h('button', { class: 'btn secondary', onclick: backupEveryone }, '⬇ ' + t('backupAll')),
@@ -1279,6 +1386,7 @@
   VIEWS.kidsTopic = function (p) {
     var c = kidTopic(p.id);
     if (!c) { go('kids'); return; }
+    prefetchAudio('kids:' + c.id, C.kidsAudioTexts(c));
     var cards = c.words.map(function (w) {
       return h('button', { class: 'kcard', 'data-word': w.en, onclick: function () { say(w.en); } },
         h('span', { class: 'kpic', 'aria-hidden': 'true' }, w.pic), h('span', { class: 'kname' }, w.en), h('span', { class: 'small muted' }, w.tr));
@@ -1291,6 +1399,7 @@
   VIEWS.kidsGame = function (p) {
     var c = kidTopic(p.id);
     if (!c) { go('kids'); return; }
+    prefetchAudio('kids:' + c.id, C.kidsAudioTexts(c));
     var rounds = sample(c.words, Math.min(KID_ROUNDS, c.words.length)), i = 0, firstTry = 0;
     var box = h('div', {});
     bare().appendChild(h('div', {}, backRow(c.pic + ' ' + c.en, function () { go('kidsTopic', { id: c.id }); }), box));
@@ -1389,6 +1498,7 @@
     enterApp();
     registerSw();
   }
-  window.EC = { mergePack: mergePack, state: function () { return S; }, go: go, snapshot: snapshotText, check: checkAnswer, similarity: similarity, norm: norm, t: t, autoSay: autoSay, store: Store, ls: LS, profileId: function () { return PID; }, kidDelay: function (ms) { KID_NEXT_MS = ms; } };
+  window.EC = { mergePack: mergePack, state: function () { return S; }, go: go, snapshot: snapshotText, check: checkAnswer, similarity: similarity, norm: norm, t: t, autoSay: autoSay, store: Store, ls: LS, profileId: function () { return PID; }, recUrl: recUrl,
+    audioState: function () { return player ? { src: player.currentSrc || player.src, text: player.dataset.text || '', paused: player.paused, error: player.error ? player.error.code : 0, time: player.currentTime } : null; }, kidDelay: function (ms) { KID_NEXT_MS = ms; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

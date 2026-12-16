@@ -3902,7 +3902,7 @@
       speak: [speak('This is my family.', 'Bu benim ailem.'), speak('What time is it?', 'Saat kaç?'), speak('There is a table in my kitchen.', 'Mutfağımda bir masa var.')],
       writing: {
         prompt: 'Write about you and your family in 6 to 8 sentences. Say where you are from, where you live, and describe your home. (50 words)',
-        promptTR: 'Kendini ve ailenı 6-8 cümleyle anlat: nereli olduğun, nerede yaşadığın ve evin. (50 kelime)',
+        promptTR: 'Kendini ve aileni 6-8 cümleyle anlat: nereli olduğun, nerede yaşadığın ve evin. (50 kelime)',
         minWords: 40,
         checklist: ['to be doğru', 'have got doğru', 'There is / There are doğru', 'his / her doğru', 'Büyük harf ve noktalama']
       }
@@ -3920,6 +3920,113 @@
       writing: { prompt: 'Write a formal email of 120 to 150 words to complain about a service.', promptTR: 'Bir hizmetle ilgili şikâyet için 120-150 kelimelik resmi bir e-posta yaz.', minWords: 100, checklist: ['Resmi selamlama ve kapanış', 'Sorunun açık anlatımı', 'Ne istediği belli'] }
     }
   };
+
+  /* Gates follow the assessment plan: S0 is 10 items; A2.1 and B1.1 are short gates (15 items and one spoken task);
+     full gates add a fresh reading text with 4 questions and the can-do checklist ([English, Turkish]). */
+  STAGES['S0'].items = 10;
+  STAGES['A2.1'] = { items: 15, speak: [speak('I would like to make an appointment with the doctor, please. I have had a bad cough for a week.', 'Doktordan randevu almak istiyorum, lütfen. Bir haftadır kötü bir öksürüğüm var.')], writing: null };
+  STAGES['B1.1'] = { items: 15, speak: [speak('In my opinion, it is better to live near your work, because you save time and money.', 'Bence işe yakın yaşamak daha iyi, çünkü zamandan ve paradan tasarruf edersin.')], writing: null };
+
+  STAGES['A1'].reading = {
+    text: 'A note from Sara\nHi Emma,\nI am at the shop now. We have got milk at home, but we have not got any bread or eggs, so I can buy them. The shop closes at eight.\nMy brother is at our house. He is in the kitchen and he is cooking dinner. Dinner is at seven.\nCan you call me at six?\nSara',
+    glossary: [['closes', 'kapanır'], ['cooking', 'yemek pişiriyor']],
+    questions: [
+      rq('Where is Sara now?', ['at the shop', 'at home', 'in the kitchen', 'at work'], 'at the shop'),
+      rq('What do they need from the shop?', ['bread and eggs', 'milk and eggs', 'milk and bread', 'dinner'], 'bread and eggs'),
+      rq('What is her brother doing?', ['He is cooking dinner.', 'He is buying eggs.', 'He is calling Emma.', 'He is closing the shop.'], 'He is cooking dinner.'),
+      rq('When can Emma call Sara?', ['at six', 'at seven', 'at eight', 'at nine'], 'at six')
+    ]
+  };
+  STAGES['A2'].reading = {
+    text: 'Dear parents,\nNext Friday, Class 4 is going to visit the Science Museum. The coach will leave the school at 8.45, so children must arrive by 8.30. We will come back at about 3.30.\nChildren do not have to bring any money, but they have to bring a packed lunch and a coat. Please do not send mobile phones.\nLast year the children enjoyed the visit very much. If your child is ill on the day, please call the school office before 8.15.\nThank you,\nMrs Hall',
+    glossary: [['coach', 'otobüs (şehirlerarası)'], ['packed lunch', 'hazır öğle yemeği'], ['ill', 'hasta']],
+    questions: [
+      rq('What time must the children arrive?', ['by 8.30', 'by 8.45', 'by 8.15', 'by 3.30'], 'by 8.30'),
+      rq('What must the children bring?', ['a packed lunch and a coat', 'money and a coat', 'a mobile phone', 'a ticket'], 'a packed lunch and a coat'),
+      rq('Do the children need money?', ['No, they do not have to bring any.', 'Yes, for the museum.', 'Yes, for lunch.', 'Yes, for the coach.'], 'No, they do not have to bring any.'),
+      rq('What should parents do if a child is ill?', ['call the school office before 8.15', 'write to the museum', 'call Mrs Hall at 3.30', 'come to the school'], 'call the school office before 8.15')
+    ]
+  };
+  STAGES['B1'].reading = {
+    text: 'Moving to a smaller town\nWhen Deniz moved from London to a small town in Wales three years ago, she was worried. She had lived in a big city all her life, and she thought she might feel lonely. At first, she did. People were friendly, but she found the local accent hard to understand.\nThings changed when she joined a walking group. She was told about it by a neighbour, and within a few months she had made several good friends. She also says that her English has improved, because she now has to speak it every day.\n"If I had stayed in London, I would probably have spoken Turkish most of the time," she says. Although she sometimes misses the shops and restaurants, she does not want to go back.',
+    glossary: [['lonely', 'yalnız'], ['accent', 'aksan'], ['misses', 'özlüyor']],
+    questions: [
+      rq('Why was Deniz worried about moving?', ['She thought she might feel lonely.', 'She could not find a job.', 'The town was too expensive.', 'Her neighbours were unfriendly.'], 'She thought she might feel lonely.'),
+      rq('How did she hear about the walking group?', ['from a neighbour', 'from a newspaper', 'at work', 'online'], 'from a neighbour'),
+      rq('Why has her English improved?', ['She has to speak it every day.', 'She went to a language school.', 'She watches a lot of television.', 'She moved back to London.'], 'She has to speak it every day.'),
+      rq('What does she sometimes miss?', ['the shops and restaurants', 'her walking group', 'the local accent', 'her neighbour'], 'the shops and restaurants')
+    ]
+  };
+  STAGES['B2'].reading = {
+    text: 'The four-day week\nOver the past few years, a growing number of British companies have been experimenting with a four-day working week. Supporters claim that staff who work fewer hours are less stressed and just as productive. In one well-known trial, most of the companies that took part decided to keep the new schedule once it had ended.\nHowever, critics point out that the idea does not suit every business. Hospitals and shops, for example, must stay open whatever happens, so they would have to employ more people, which could raise costs. It is also possible that some employees would simply try to do five days\' work in four, and end up more tired than before.\nOverall, the evidence seems promising, although it is too early to say whether the results would last. Much depends on how carefully the change is introduced.',
+    glossary: [['trial', 'deneme'], ['productive', 'verimli'], ['promising', 'umut verici']],
+    questions: [
+      rq('What do supporters of the four-day week claim?', ['Staff are less stressed and just as productive.', 'Companies save money on buildings.', 'Staff earn more money.', 'Customers prefer it.'], 'Staff are less stressed and just as productive.'),
+      rq('What did most companies in the trial do afterwards?', ['They kept the new schedule.', 'They returned to five days.', 'They employed more people.', 'They closed some offices.'], 'They kept the new schedule.'),
+      rq('Why would the change be harder for hospitals and shops?', ['They must stay open, so they would need more staff.', 'Their staff do not want it.', 'They already work four days.', 'They are not allowed to change.'], 'They must stay open, so they would need more staff.'),
+      rq('What is the writer\'s conclusion?', ['The evidence is promising, but it is too early to be sure.', 'Every company should change now.', 'The idea has clearly failed.', 'Only small companies benefit.'], 'The evidence is promising, but it is too early to be sure.')
+    ]
+  };
+
+  STAGES['A1'].cando = [
+    ['I can introduce myself and say where I am from and where I live.', 'Kendimi tanıtabilir, nereli olduğumu ve nerede yaşadığımı söyleyebilirim.'],
+    ['I can spell my name and give my phone number and address.', 'Adımı harf harf söyleyebilir, telefon numaramı ve adresimi verebilirim.'],
+    ['I can understand and say numbers, prices, times and dates.', 'Sayıları, fiyatları, saatleri ve tarihleri anlayıp söyleyebilirim.'],
+    ['I can ask and answer simple questions about family, job and likes.', 'Aile, iş ve sevdiğim şeyler hakkında basit sorular sorup cevap verebilirim.'],
+    ['I can order food and drink and buy simple things in a shop.', 'Yiyecek ve içecek sipariş edebilir, dükkândan basit şeyler alabilirim.'],
+    ['I can ask for and understand simple directions.', 'Yol sorabilir, basit yol tariflerini anlayabilirim.'],
+    ['I can describe my daily routine in 5 sentences.', 'Günlük rutinimi 5 cümleyle anlatabilirim.'],
+    ['I can write a short message of about 30 words with correct basic sentences.', 'Doğru temel cümlelerle yaklaşık 30 kelimelik kısa bir mesaj yazabilirim.'],
+    ['I can understand simple signs and notices.', 'Basit tabela ve duyuruları anlayabilirim.'],
+    ['I can say I do not understand and ask someone to repeat or speak more slowly.', 'Anlamadığımı söyleyebilir, tekrar etmesini veya daha yavaş konuşmasını isteyebilirim.']
+  ];
+  STAGES['A2'].cando = [
+    ['I can talk about past events (yesterday, last weekend) in several sentences.', 'Geçmiş olayları (dün, geçen hafta sonu) birkaç cümleyle anlatabilirim.'],
+    ['I can make, accept and decline invitations and plans.', 'Plan yapabilir, daveti kabul edebilir veya kibarca reddedebilirim.'],
+    ['I can describe symptoms and arrange a GP or pharmacy visit.', 'Şikâyetlerimi anlatıp GP veya eczane ziyareti ayarlayabilirim.'],
+    ['I can handle a simple phone call (make an appointment, ask someone to repeat).', 'Basit bir telefon görüşmesi yapabilirim (randevu alma, tekrar etmesini isteme).'],
+    ['I can write a short email or text of 50 to 80 words for everyday purposes.', 'Günlük işler için 50-80 kelimelik kısa bir e-posta veya mesaj yazabilirim.'],
+    ['I can compare things and give simple reasons.', 'Bir şeyleri karşılaştırıp basit nedenler söyleyebilirim.'],
+    ['I can understand the main point of short, clear announcements and conversations.', 'Kısa ve açık duyuru ve konuşmaların ana fikrini anlayabilirim.'],
+    ['I can talk about experiences (I\'ve been to...).', 'Deneyimlerimi anlatabilirim (I\'ve been to...).'],
+    ['I can explain rules and obligations (must, have to).', 'Kuralları ve zorunlulukları açıklayabilirim (must, have to).'],
+    ['I can manage simple service situations (return an item, ask for information) without Turkish.', 'Basit hizmet durumlarını Türkçe kullanmadan halledebilirim (ürün iadesi, bilgi alma).']
+  ];
+  STAGES['B1'].cando = [
+    ['I can tell a story or describe an experience with a clear order of events.', 'Bir hikâyeyi veya deneyimi olayların sırasına göre anlatabilirim.'],
+    ['I can give opinions and reasons, and agree or disagree politely.', 'Görüşlerimi nedenleriyle söyleyebilir, kibarca katılabilir veya itiraz edebilirim.'],
+    ['I can deal with most situations in UK daily life (GP, school, council, landlord, work), with some effort.', 'Birleşik Krallık\'taki günlük hayatın çoğu durumunu (GP, okul, belediye, ev sahibi, iş) biraz zorlansam da halledebilirim.'],
+    ['I can write a formal email of 100 to 150 words.', '100-150 kelimelik resmi bir e-posta yazabilirim.'],
+    ['I can understand the main points of clear standard speech on familiar topics.', 'Bildiğim konularda açık ve standart konuşmanın ana noktalarını anlayabilirim.'],
+    ['I can understand the gist of a news item or article with some help.', 'Bir haberin veya yazının genel anlamını biraz yardımla anlayabilirim.'],
+    ['I can explain a problem and say what I want to be done.', 'Bir sorunu açıklayıp ne yapılmasını istediğimi söyleyebilirim.'],
+    ['I can use a range of tenses with mostly correct forms.', 'Farklı zamanları çoğunlukla doğru biçimde kullanabilirim.'],
+    ['I can pass on messages and talk about plans and hypothetical situations.', 'Mesaj iletebilir, planlardan ve varsayımsal durumlardan söz edebilirim.'],
+    ['I can keep a conversation going for 5 to 10 minutes on a familiar topic.', 'Bildiğim bir konuda 5-10 dakika sohbeti sürdürebilirim.']
+  ];
+  STAGES['B2'].cando = [
+    ['I can give a clear, detailed account of events, with their order and causes.', 'Olayları sırası ve nedenleriyle, açık ve ayrıntılı anlatabilirim.'],
+    ['I can talk about unreal situations and regrets using conditionals.', 'Koşul cümleleriyle gerçek dışı durumlardan ve pişmanlıklardan söz edebilirim.'],
+    ['I can say how sure I am about something and explain why.', 'Bir konuda ne kadar emin olduğumu söyleyip nedenini açıklayabilirim.'],
+    ['I can report what people said, promised or denied.', 'İnsanların ne söylediğini, neye söz verdiğini veya neyi inkâr ettiğini aktarabilirim.'],
+    ['I can write a balanced text of about 200 words with clear links between ideas.', 'Fikirleri açıkça bağlayan, yaklaşık 200 kelimelik dengeli bir metin yazabilirim.'],
+    ['I can take part in a meeting or interview and explain my experience.', 'Bir toplantıya veya mülakata katılıp deneyimimi anlatabilirim.'],
+    ['I can give and defend an opinion, and disagree politely.', 'Görüşümü söyleyip savunabilir, kibarca itiraz edebilirim.'],
+    ['I can understand the main ideas of news, articles and talks on familiar topics.', 'Bildiğim konulardaki haber, yazı ve konuşmaların ana fikirlerini anlayabilirim.'],
+    ['I can use cautious language so that my claims sound balanced.', 'İddialarım dengeli olsun diye temkinli bir dil kullanabilirim.'],
+    ['I can keep a conversation going for 10 minutes without much preparation.', 'Çok hazırlanmadan 10 dakika sohbeti sürdürebilirim.']
+  ];
+
+  /* ---------- Real-life micro-tasks: one per week, because talking to real people is what the app cannot give ---------- */
+  var MICRO_TASKS = [
+    ['Say good morning and one more sentence to a neighbour.', 'Bir komşuna günaydın de ve bir cümle daha ekle.'],
+    ['Order a drink using a full sentence.', 'Tam bir cümleyle içecek sipariş et.'],
+    ['Ask one question in a shop ("Where can I find...?").', 'Bir dükkânda bir soru sor ("Where can I find...?").'],
+    ['Read one sign or notice and explain it to Claude.', 'Bir tabela veya duyuru oku ve Claude\'a anlat.'],
+    ['Send one text in English.', 'İngilizce bir mesaj gönder.'],
+    ['Listen to one short BBC Learning English episode and say 3 things you understood.', 'Kısa bir BBC Learning English bölümü dinle ve anladığın 3 şeyi söyle.'],
+    ['Practise the opening sentences before a real phone call.', 'Gerçek bir telefon görüşmesinden önce açılış cümlelerini çalış.']
+  ];
 
   /* ---------- validator (shared by the app and tools/validate.js) ---------- */
   function norm(s) {
@@ -3988,7 +4095,37 @@
     return e;
   }
 
-  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, placementDraw: PLACEMENT_DRAW, stages: STAGES, kids: KIDS, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm };
+  /* ---------- Recorded audio: which texts the app speaks, and the file key of each recording ---------- */
+  /* tools/make-audio.py records exactly these texts; the app plays a recording when one exists for the chosen voice. */
+  function audioText(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  /* FNV-1a (32 bit) of the normalised text as 8 hex digits: the file name of its recording. */
+  function audioKey(s) {
+    var x = audioText(s), h = 0x811c9dc5;
+    for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  function uniqTexts(a) { var seen = {}, out = []; a.forEach(function (x) { x = audioText(x); if (x && !seen[x]) { seen[x] = 1; out.push(x); } }); return out; }
+  function saysOf(qs) { return (qs || []).filter(function (q) { return q && q.say; }).map(function (q) { return q.say; }); }
+  function unitAudioTexts(u) {
+    var out = [];
+    (u.vocab || []).forEach(function (x) { out.push(x.en); if (x.ex) out.push(x.ex); });
+    out = out.concat((u.grammar && u.grammar.examples) || [], saysOf(u.exercises), saysOf(u.listening), saysOf(u.speaking));
+    if (u.reading && u.reading.text) out.push(u.reading.text);
+    return uniqTexts(out);
+  }
+  function kidsAudioTexts(c) { var out = [c.en]; c.words.forEach(function (w) { out.push(w.en, 'Yes! ' + w.en + '!'); }); return uniqTexts(out); }
+  var AUDIO_FIXED = ['Hello! This is your English voice.', 'Well done!'];
+  /* Every spoken text, grouped so the app can fetch one unit or one kids topic at a time. */
+  function audioGroups() {
+    var g = { fixed: uniqTexts(AUDIO_FIXED) };
+    UNITS.forEach(function (u) { if (u.vocab) g['unit:' + u.id] = unitAudioTexts(u); });
+    Object.keys(STAGES).forEach(function (k) { g['stage:' + k] = uniqTexts(saysOf(STAGES[k].speak)); });
+    KIDS.forEach(function (c) { g['kids:' + c.id] = kidsAudioTexts(c); });
+    return g;
+  }
+
+  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, placementDraw: PLACEMENT_DRAW, stages: STAGES, microTasks: MICRO_TASKS, kids: KIDS, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm,
+    audioText: audioText, audioKey: audioKey, unitAudioTexts: unitAudioTexts, kidsAudioTexts: kidsAudioTexts, audioGroups: audioGroups };
   if (typeof window !== 'undefined') window.CONTENT = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
