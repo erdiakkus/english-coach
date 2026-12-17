@@ -3849,43 +3849,168 @@
   ];
 
   /* ---------- Kids corner: picture words for young children (no reading needed) ---------- */
-  function kw(pic, en, tr) { return { pic: pic, en: en, tr: tr }; }
+  function kw(pic, en, tr, ex) { return { pic: pic, en: en, tr: tr, ex: ex }; }
+  /* group: 1 nature, 2 me and my home, 3 out and about. ex: one short spoken sentence for the Learn cards. */
   var KIDS = [
-    { id: 'animals', pic: '🐶', en: 'Animals', tr: 'Hayvanlar', words: [
-      kw('🐶', 'dog', 'köpek'), kw('🐱', 'cat', 'kedi'), kw('🐮', 'cow', 'inek'), kw('🐴', 'horse', 'at'), kw('🐑', 'sheep', 'koyun'),
-      kw('🐔', 'chicken', 'tavuk'), kw('🦆', 'duck', 'ördek'), kw('🐟', 'fish', 'balık'), kw('🐦', 'bird', 'kuş'), kw('🐰', 'rabbit', 'tavşan'),
-      kw('🐘', 'elephant', 'fil'), kw('🦁', 'lion', 'aslan')] },
-    { id: 'colours', pic: '🎨', en: 'Colours', tr: 'Renkler', words: [
-      kw('🔴', 'red', 'kırmızı'), kw('🔵', 'blue', 'mavi'), kw('🟢', 'green', 'yeşil'), kw('🟡', 'yellow', 'sarı'), kw('🟠', 'orange', 'turuncu'),
-      kw('🟣', 'purple', 'mor'), kw('⚫', 'black', 'siyah'), kw('⚪', 'white', 'beyaz'), kw('🟤', 'brown', 'kahverengi')] },
-    { id: 'numbers', pic: '🔢', en: 'Numbers', tr: 'Sayılar', words: [
-      kw('1️⃣', 'one', 'bir'), kw('2️⃣', 'two', 'iki'), kw('3️⃣', 'three', 'üç'), kw('4️⃣', 'four', 'dört'), kw('5️⃣', 'five', 'beş'),
-      kw('6️⃣', 'six', 'altı'), kw('7️⃣', 'seven', 'yedi'), kw('8️⃣', 'eight', 'sekiz'), kw('9️⃣', 'nine', 'dokuz'), kw('🔟', 'ten', 'on')] },
-    { id: 'fruit', pic: '🍎', en: 'Fruit', tr: 'Meyveler', words: [
-      kw('🍎', 'apple', 'elma'), kw('🍌', 'banana', 'muz'), kw('🍊', 'orange', 'portakal'), kw('🍇', 'grapes', 'üzüm'), kw('🍓', 'strawberry', 'çilek'),
-      kw('🍐', 'pear', 'armut'), kw('🍉', 'watermelon', 'karpuz'), kw('🍒', 'cherries', 'kiraz'), kw('🍋', 'lemon', 'limon')] },
-    { id: 'food', pic: '🍞', en: 'Food and drink', tr: 'Yiyecek ve içecek', words: [
-      kw('🍞', 'bread', 'ekmek'), kw('🥛', 'milk', 'süt'), kw('🧀', 'cheese', 'peynir'), kw('🥚', 'egg', 'yumurta'), kw('💧', 'water', 'su'),
-      kw('🍰', 'cake', 'pasta'), kw('🍦', 'ice cream', 'dondurma'), kw('🍕', 'pizza', 'pizza'), kw('🍪', 'biscuit', 'bisküvi')] },
-    { id: 'body', pic: '✋', en: 'My body', tr: 'Vücudum', words: [
-      kw('👁️', 'eye', 'göz'), kw('👂', 'ear', 'kulak'), kw('👃', 'nose', 'burun'), kw('👄', 'mouth', 'ağız'), kw('✋', 'hand', 'el'),
-      kw('🦶', 'foot', 'ayak'), kw('🦵', 'leg', 'bacak'), kw('🦷', 'tooth', 'diş')] },
-    { id: 'family', pic: '👪', en: 'Family', tr: 'Aile', words: [
-      kw('👩', 'mum', 'anne'), kw('👨', 'dad', 'baba'), kw('👶', 'baby', 'bebek'), kw('👵', 'grandma', 'büyükanne'), kw('👴', 'grandpa', 'büyükbaba'),
-      kw('👧', 'sister', 'kız kardeş'), kw('👦', 'brother', 'erkek kardeş'), kw('👪', 'family', 'aile')] },
-    { id: 'home', pic: '🏠', en: 'At home', tr: 'Evde', words: [
-      kw('🏠', 'house', 'ev'), kw('🛏️', 'bed', 'yatak'), kw('🪑', 'chair', 'sandalye'), kw('🚪', 'door', 'kapı'), kw('📖', 'book', 'kitap'),
-      kw('⚽', 'ball', 'top'), kw('🧸', 'teddy bear', 'oyuncak ayı'), kw('🕒', 'clock', 'saat'), kw('🛁', 'bath', 'küvet')] },
-    { id: 'clothes', pic: '👕', en: 'Clothes', tr: 'Giysiler', words: [
-      kw('👕', 'T-shirt', 'tişört'), kw('👖', 'trousers', 'pantolon'), kw('👗', 'dress', 'elbise'), kw('👟', 'shoes', 'ayakkabı'), kw('🧢', 'hat', 'şapka'),
-      kw('🧥', 'coat', 'mont'), kw('🧦', 'socks', 'çorap'), kw('🧤', 'gloves', 'eldiven')] },
-    { id: 'transport', pic: '🚗', en: 'Transport', tr: 'Taşıtlar', words: [
-      kw('🚗', 'car', 'araba'), kw('🚌', 'bus', 'otobüs'), kw('🚆', 'train', 'tren'), kw('✈️', 'plane', 'uçak'), kw('🚲', 'bike', 'bisiklet'),
-      kw('⛵', 'boat', 'tekne'), kw('🚚', 'lorry', 'kamyon'), kw('🚕', 'taxi', 'taksi')] },
-    { id: 'nature', pic: '☀️', en: 'Weather and nature', tr: 'Hava ve doğa', words: [
-      kw('☀️', 'sun', 'güneş'), kw('🌧️', 'rain', 'yağmur'), kw('❄️', 'snow', 'kar'), kw('☁️', 'cloud', 'bulut'), kw('🌳', 'tree', 'ağaç'),
-      kw('🌸', 'flower', 'çiçek'), kw('🌙', 'moon', 'ay'), kw('⭐', 'star', 'yıldız')] }
+    { id: 'animals', group: 1, pic: '🐶', en: 'Animals', tr: 'Hayvanlar', words: [
+      kw('🐶', 'dog', 'köpek', 'The dog says woof!'), kw('🐱', 'cat', 'kedi', 'The cat says miaow!'), kw('🐮', 'cow', 'inek', 'The cow says moo!'), kw('🐴', 'horse', 'at', 'The horse can run fast.'),
+      kw('🐑', 'sheep', 'koyun', 'The sheep says baa!'), kw('🐔', 'chicken', 'tavuk', 'The chicken has an egg.'), kw('🦆', 'duck', 'ördek', 'The duck says quack!'), kw('🐟', 'fish', 'balık', 'The fish can swim.'),
+      kw('🐦', 'bird', 'kuş', 'The bird can fly.'), kw('🐰', 'rabbit', 'tavşan', 'The rabbit has long ears.'), kw('🐘', 'elephant', 'fil', 'The elephant is very big.'), kw('🦁', 'lion', 'aslan', 'The lion is very strong.')] },
+    { id: 'wild', group: 1, pic: '🦒', en: 'Wild animals', tr: 'Vahşi hayvanlar', words: [
+      kw('🐒', 'monkey', 'maymun', 'The monkey likes bananas.'), kw('🐯', 'tiger', 'kaplan', 'The tiger is orange and black.'), kw('🦒', 'giraffe', 'zürafa', 'The giraffe has a long neck.'), kw('🦓', 'zebra', 'zebra', 'The zebra is black and white.'),
+      kw('🐻', 'bear', 'ayı', 'The bear is big and brown.'), kw('🐍', 'snake', 'yılan', 'The snake is very long.'), kw('🐊', 'crocodile', 'timsah', 'The crocodile has big teeth.'), kw('🦘', 'kangaroo', 'kanguru', 'The kangaroo can jump.'),
+      kw('🐧', 'penguin', 'penguen', 'The penguin likes the snow.'), kw('🐸', 'frog', 'kurbağa', 'The frog is green.')] },
+    { id: 'sea', group: 1, pic: '🐳', en: 'In the sea', tr: 'Denizde', words: [
+      kw('🐳', 'whale', 'balina', 'The whale is very, very big.'), kw('🐬', 'dolphin', 'yunus', 'The dolphin can jump high.'), kw('🦈', 'shark', 'köpek balığı', 'The shark has sharp teeth.'), kw('🐙', 'octopus', 'ahtapot', 'The octopus has eight arms.'),
+      kw('🦀', 'crab', 'yengeç', 'The crab walks on the sand.'), kw('🐢', 'turtle', 'kaplumbağa', 'The turtle is slow.'), kw('🐚', 'shell', 'deniz kabuğu', 'I can see a pretty shell.'), kw('🐠', 'fish', 'balık', 'The little fish is yellow.')] },
+    { id: 'minibeasts', group: 1, pic: '🐞', en: 'Minibeasts', tr: 'Minik böcekler', words: [
+      kw('🐝', 'bee', 'arı', 'The bee makes honey.'), kw('🦋', 'butterfly', 'kelebek', 'The butterfly is beautiful.'), kw('🐞', 'ladybird', 'uğur böceği', 'The ladybird has black spots.'), kw('🐜', 'ant', 'karınca', 'The ant is very small.'),
+      kw('🐌', 'snail', 'salyangoz', 'The snail is very slow.'), kw('🕷️', 'spider', 'örümcek', 'The spider has eight legs.'), kw('🐛', 'caterpillar', 'tırtıl', 'The caterpillar eats leaves.'), kw('🦗', 'cricket', 'cırcır böceği', 'The cricket sings at night.')] },
+    { id: 'nature', group: 1, pic: '☀️', en: 'Weather and nature', tr: 'Hava ve doğa', words: [
+      kw('☀️', 'sun', 'güneş', 'The sun is hot.'), kw('🌧️', 'rain', 'yağmur', 'I can hear the rain.'), kw('❄️', 'snow', 'kar', 'The snow is cold.'), kw('☁️', 'cloud', 'bulut', 'The cloud is white.'),
+      kw('🌳', 'tree', 'ağaç', 'The tree is tall.'), kw('🌸', 'flower', 'çiçek', 'The flower is pink.'), kw('🌙', 'moon', 'ay', 'I can see the moon.'), kw('⭐', 'star', 'yıldız', 'Look at the little star!'), kw('🌈', 'rainbow', 'gökkuşağı', 'The rainbow has many colours.')] },
+    { id: 'colours', group: 2, pic: '🎨', en: 'Colours', tr: 'Renkler', words: [
+      kw('🔴', 'red', 'kırmızı', 'The apple is red.'), kw('🔵', 'blue', 'mavi', 'The sea is blue.'), kw('🟢', 'green', 'yeşil', 'The grass is green.'), kw('🟡', 'yellow', 'sarı', 'The banana is yellow.'), kw('🟠', 'orange', 'turuncu', 'The carrot is orange.'),
+      kw('🟣', 'purple', 'mor', 'The grapes are purple.'), kw('⚫', 'black', 'siyah', 'The night is black.'), kw('⚪', 'white', 'beyaz', 'The snow is white.'), kw('🟤', 'brown', 'kahverengi', 'The bear is brown.')] },
+    { id: 'numbers', group: 2, pic: '🔢', en: 'Numbers', tr: 'Sayılar', words: [
+      kw('1️⃣', 'one', 'bir', 'I have one nose.'), kw('2️⃣', 'two', 'iki', 'I have two eyes.'), kw('3️⃣', 'three', 'üç', 'I can see three birds.'), kw('4️⃣', 'four', 'dört', 'The dog has four legs.'), kw('5️⃣', 'five', 'beş', 'I can see five cars.'),
+      kw('6️⃣', 'six', 'altı', 'The bee has six legs.'), kw('7️⃣', 'seven', 'yedi', 'A week has seven days.'), kw('8️⃣', 'eight', 'sekiz', 'The octopus has eight arms.'), kw('9️⃣', 'nine', 'dokuz', 'I can see nine stars.'), kw('🔟', 'ten', 'on', 'I have ten toes.')] },
+    { id: 'body', group: 2, pic: '✋', en: 'My body', tr: 'Vücudum', words: [
+      kw('👁️', 'eye', 'göz', 'I see with my eyes.'), kw('👂', 'ear', 'kulak', 'I hear with my ears.'), kw('👃', 'nose', 'burun', 'I smell with my nose.'), kw('👄', 'mouth', 'ağız', 'I eat with my mouth.'), kw('✋', 'hand', 'el', 'I wave my hand.'),
+      kw('🦶', 'foot', 'ayak', 'I kick the ball with my foot.'), kw('🦵', 'leg', 'bacak', 'I can stand on one leg.'), kw('🦷', 'tooth', 'diş', 'I have a new tooth.')] },
+    { id: 'family', group: 2, pic: '👪', en: 'Family', tr: 'Aile', words: [
+      kw('👩', 'mum', 'anne', 'I love my mum.'), kw('👨', 'dad', 'baba', 'My dad is funny.'), kw('👶', 'baby', 'bebek', 'The baby is sleeping.'), kw('👵', 'grandma', 'büyükanne', 'Grandma tells me a story.'), kw('👴', 'grandpa', 'büyükbaba', 'Grandpa has a garden.'),
+      kw('👧', 'sister', 'kız kardeş', 'I play with my sister.'), kw('👦', 'brother', 'erkek kardeş', 'My brother likes football.'), kw('👪', 'family', 'aile', 'This is my family.')] },
+    { id: 'feelings', group: 2, pic: '😀', en: 'Feelings', tr: 'Duygular', words: [
+      kw('😀', 'happy', 'mutlu', 'I am happy today.'), kw('😢', 'sad', 'üzgün', 'Why are you sad?'), kw('😠', 'angry', 'kızgın', 'The boy is angry.'), kw('😴', 'sleepy', 'uykulu', 'I am sleepy. Good night!'),
+      kw('😨', 'scared', 'korkmuş', 'The cat is scared.'), kw('😮', 'surprised', 'şaşkın', 'Wow! I am surprised!'), kw('🥵', 'hot', 'sıcaklamış', 'I am hot. I want some water.'), kw('🥶', 'cold', 'üşümüş', 'I am cold. I need my coat.')] },
+    { id: 'actions', group: 2, pic: '🏃', en: 'I can do it', tr: 'Yapabilirim', words: [
+      kw('🏃', 'run', 'koşmak', 'I can run fast.'), kw('🚶', 'walk', 'yürümek', 'I walk to school.'), kw('🏊', 'swim', 'yüzmek', 'I can swim in the pool.'), kw('💃', 'dance', 'dans etmek', 'I love to dance!'), kw('🛌', 'sleep', 'uyumak', 'I sleep in my bed.'),
+      kw('🚴', 'ride', 'sürmek', 'I can ride a bike.'), kw('🧗', 'climb', 'tırmanmak', 'I can climb high.'), kw('👏', 'clap', 'alkışlamak', 'Clap your hands!'), kw('👋', 'wave', 'el sallamak', 'Wave goodbye!'), kw('🎤', 'sing', 'şarkı söylemek', 'I can sing a song.')] },
+    { id: 'clothes', group: 2, pic: '👕', en: 'Clothes', tr: 'Giysiler', words: [
+      kw('👕', 'T-shirt', 'tişört', 'My T-shirt is blue.'), kw('👖', 'trousers', 'pantolon', 'My trousers are long.'), kw('👗', 'dress', 'elbise', 'What a pretty dress!'), kw('👟', 'shoes', 'ayakkabı', 'I put on my shoes.'), kw('🧢', 'hat', 'şapka', 'I wear a hat in the sun.'),
+      kw('🧥', 'coat', 'mont', 'My coat is warm.'), kw('🧦', 'socks', 'çorap', 'I have two socks.'), kw('🧤', 'gloves', 'eldiven', 'My gloves are warm.')] },
+    { id: 'home', group: 2, pic: '🏠', en: 'At home', tr: 'Evde', words: [
+      kw('🏠', 'house', 'ev', 'This is my house.'), kw('🛏️', 'bed', 'yatak', 'My bed is soft.'), kw('🪑', 'chair', 'sandalye', 'I sit on a chair.'), kw('🚪', 'door', 'kapı', 'Open the door, please.'), kw('📖', 'book', 'kitap', 'I like this book.'),
+      kw('⚽', 'ball', 'top', 'Kick the ball!'), kw('🧸', 'teddy bear', 'oyuncak ayı', 'I sleep with my teddy bear.'), kw('🕒', 'clock', 'saat', 'The clock says tick tock.'), kw('🛁', 'bath', 'küvet', 'It is time for a bath.')] },
+    { id: 'toys', group: 2, pic: '🪁', en: 'Toys', tr: 'Oyuncaklar', words: [
+      kw('🪁', 'kite', 'uçurtma', 'My kite flies in the sky.'), kw('🎈', 'balloon', 'balon', 'I have a red balloon.'), kw('🥁', 'drum', 'davul', 'The drum says boom, boom!'), kw('🤖', 'robot', 'robot', 'My robot can walk.'), kw('🧩', 'puzzle', 'yapboz', 'I can finish the puzzle.'),
+      kw('🎸', 'guitar', 'gitar', 'I play the guitar.'), kw('🎺', 'trumpet', 'trompet', 'The trumpet is very loud.'), kw('🪀', 'yo-yo', 'yoyo', 'The yo-yo goes up and down.'), kw('🎁', 'present', 'hediye', 'This present is for you.')] },
+    { id: 'fruit', group: 3, pic: '🍎', en: 'Fruit', tr: 'Meyveler', words: [
+      kw('🍎', 'apple', 'elma', 'I eat a red apple.'), kw('🍌', 'banana', 'muz', 'The monkey eats a banana.'), kw('🍊', 'orange', 'portakal', 'This orange is sweet.'), kw('🍇', 'grapes', 'üzüm', 'I like purple grapes.'), kw('🍓', 'strawberry', 'çilek', 'The strawberry is red.'),
+      kw('🍐', 'pear', 'armut', 'The pear is green.'), kw('🍉', 'watermelon', 'karpuz', 'The watermelon is very big.'), kw('🍒', 'cherries', 'kiraz', 'I can see two cherries.'), kw('🍋', 'lemon', 'limon', 'The lemon is sour.')] },
+    { id: 'vegetables', group: 3, pic: '🥕', en: 'Vegetables', tr: 'Sebzeler', words: [
+      kw('🥕', 'carrot', 'havuç', 'The rabbit likes carrots.'), kw('🥔', 'potato', 'patates', 'I like hot potatoes.'), kw('🍅', 'tomato', 'domates', 'The tomato is red and round.'), kw('🌽', 'sweetcorn', 'mısır', 'Sweetcorn is yellow.'),
+      kw('🥒', 'cucumber', 'salatalık', 'The cucumber is long and green.'), kw('🧅', 'onion', 'soğan', 'The onion makes me cry.'), kw('🥦', 'broccoli', 'brokoli', 'Broccoli looks like a little tree.'), kw('🍄', 'mushroom', 'mantar', 'The mushroom has white spots.')] },
+    { id: 'food', group: 3, pic: '🍞', en: 'Food and drink', tr: 'Yiyecek ve içecek', words: [
+      kw('🍞', 'bread', 'ekmek', 'I like warm bread.'), kw('🥛', 'milk', 'süt', 'I drink milk.'), kw('🧀', 'cheese', 'peynir', 'The mouse likes cheese.'), kw('🥚', 'egg', 'yumurta', 'I have an egg for breakfast.'), kw('💧', 'water', 'su', 'Can I have some water, please?'),
+      kw('🍰', 'cake', 'pasta', 'This cake is for my birthday.'), kw('🍦', 'ice cream', 'dondurma', 'The ice cream is cold.'), kw('🍕', 'pizza', 'pizza', 'I love pizza!'), kw('🍪', 'biscuit', 'bisküvi', 'Can I have a biscuit, please?')] },
+    { id: 'transport', group: 3, pic: '🚗', en: 'Transport', tr: 'Taşıtlar', words: [
+      kw('🚗', 'car', 'araba', 'The car goes beep, beep!'), kw('🚌', 'bus', 'otobüs', 'We go to school by bus.'), kw('🚆', 'train', 'tren', 'The train is very fast.'), kw('✈️', 'plane', 'uçak', 'The plane is in the sky.'), kw('🚲', 'bike', 'bisiklet', 'My bike has two wheels.'),
+      kw('⛵', 'boat', 'tekne', 'The boat is on the water.'), kw('🚚', 'lorry', 'kamyon', 'The lorry is very big.'), kw('🚕', 'taxi', 'taksi', 'We go home by taxi.'), kw('🚀', 'rocket', 'roket', 'The rocket goes to the moon!')] },
+    { id: 'school', group: 3, pic: '🎒', en: 'School', tr: 'Okul', words: [
+      kw('✏️', 'pencil', 'kurşun kalem', 'I write with a pencil.'), kw('🎒', 'bag', 'çanta', 'My book is in my bag.'), kw('✂️', 'scissors', 'makas', 'I cut paper with scissors.'), kw('📏', 'ruler', 'cetvel', 'I draw a line with a ruler.'), kw('💻', 'computer', 'bilgisayar', 'We have a computer at school.'),
+      kw('👩‍🏫', 'teacher', 'öğretmen', 'My teacher is kind.'), kw('🖍️', 'crayon', 'pastel boya', 'I draw with a crayon.'), kw('🎨', 'paint', 'boya', 'I have red paint and blue paint.'), kw('🔔', 'bell', 'zil', 'The bell goes ring, ring!')] },
+    { id: 'places', group: 3, pic: '🏰', en: 'Places', tr: 'Yerler', words: [
+      kw('🏫', 'school', 'okul', 'I learn at school.'), kw('🏥', 'hospital', 'hastane', 'The doctor is at the hospital.'), kw('🏪', 'shop', 'dükkan', 'We buy milk at the shop.'), kw('🏰', 'castle', 'kale', 'The king lives in a castle.'), kw('🏖️', 'beach', 'plaj', 'We play on the beach.'),
+      kw('⛪', 'church', 'kilise', 'The church is old.'), kw('🕌', 'mosque', 'cami', 'The mosque is beautiful.'), kw('⛺', 'tent', 'çadır', 'We sleep in a tent.'), kw('🏞️', 'park', 'park', 'I run in the park.')] },
+    { id: 'jobs', group: 3, pic: '👷', en: 'Jobs', tr: 'Meslekler', words: [
+      kw('👩‍⚕️', 'doctor', 'doktor', 'The doctor helps me.'), kw('👮', 'police officer', 'polis', 'The police officer helps people.'), kw('👨‍🚒', 'firefighter', 'itfaiyeci', 'The firefighter is brave.'), kw('👨‍🍳', 'chef', 'aşçı', 'The chef makes pizza.'), kw('👨‍🌾', 'farmer', 'çiftçi', 'The farmer has ten cows.'),
+      kw('👨‍✈️', 'pilot', 'pilot', 'The pilot flies the plane.'), kw('👷', 'builder', 'inşaat işçisi', 'The builder makes a house.'), kw('👨‍🚀', 'astronaut', 'astronot', 'The astronaut goes to space.'), kw('👩‍🎤', 'singer', 'şarkıcı', 'The singer has a nice voice.')] }
   ];
+  /* The alphabet: letter, picture, word. "X is in fox" is taught but not asked in the first-letter game. */
+  var KIDS_ABC = [['A', '🍎', 'apple'], ['B', '⚽', 'ball'], ['C', '🐱', 'cat'], ['D', '🐶', 'dog'], ['E', '🥚', 'egg'], ['F', '🐟', 'fish'], ['G', '🎸', 'guitar'], ['H', '🏠', 'house'], ['I', '🍦', 'ice cream'],
+    ['J', '🧃', 'juice'], ['K', '🔑', 'key'], ['L', '🦁', 'lion'], ['M', '🌙', 'moon'], ['N', '👃', 'nose'], ['O', '🐙', 'octopus'], ['P', '🐧', 'penguin'], ['Q', '👸', 'queen'], ['R', '🐰', 'rabbit'],
+    ['S', '☀️', 'sun'], ['T', '🐯', 'tiger'], ['U', '☂️', 'umbrella'], ['V', '🎻', 'violin'], ['W', '🐳', 'whale'], ['X', '🦊', 'fox'], ['Y', '🪀', 'yo-yo'], ['Z', '🦓', 'zebra']
+  ].map(function (r) { return { l: r[0], pic: r[1], en: r[2], say: r[0] === 'X' ? 'X is in fox.' : r[0] + ' is for ' + r[2] + '.' }; });
+  var KIDS_COUNT = [['🦆', 'ducks'], ['🐱', 'cats'], ['⭐', 'stars'], ['🍎', 'apples'], ['🚗', 'cars'], ['🌸', 'flowers'], ['🐟', 'fish'], ['🎈', 'balloons'], ['🐝', 'bees'], ['🍪', 'biscuits']
+  ].map(function (r) { return { pic: r[0], en: r[1], say: 'How many ' + r[1] + '?' }; });
+  /* Picture stories. Page: background, pictures as [emoji, centre %, middle %, size in em], sentence, Turkish. q: spoken question, then the options with the right one first. */
+  function pg(bg, pics, en, tr) { return { bg: bg, pics: pics, en: en, tr: tr }; }
+  var KIDS_STORIES = [
+    { id: 'cat', pic: '🐱', en: 'Where is the cat?', tr: 'Kedi nerede?', pages: [
+      pg('day', [['🏠', 76, 46, 3.2], ['👧', 28, 64, 2.6], ['🐱', 50, 74, 1.6]], 'Mia has a little cat.', 'Mia’nın küçük bir kedisi var.'),
+      pg('day', [['🏠', 76, 46, 3.2], ['👧', 34, 66, 2.6], ['❓', 50, 28, 1.6]], 'Oh no! Where is the cat?', 'Olamaz! Kedi nerede?'),
+      pg('room', [['🛏️', 66, 58, 3.4], ['🧸', 66, 86, 1.1], ['👧', 24, 66, 2.6]], 'Is it under the bed? No! It is a teddy bear.', 'Yatağın altında mı? Hayır! O bir oyuncak ayı.'),
+      pg('room', [['🚪', 72, 54, 3.4], ['👟', 52, 84, 1.2], ['👧', 24, 66, 2.6]], 'Is it behind the door? No! It is a shoe.', 'Kapının arkasında mı? Hayır! O bir ayakkabı.'),
+      pg('day', [['🌳', 68, 50, 4.2], ['🐱', 68, 34, 1.3], ['👧', 24, 68, 2.6]], 'Look! The cat is in the tree!', 'Bak! Kedi ağaçta!'),
+      pg('day', [['👧', 40, 62, 3], ['🐱', 62, 70, 2], ['❤️', 52, 24, 1.6]], 'Mia hugs her cat. Good cat!', 'Mia kedisine sarılıyor. Aferin kedi!')],
+      q: [['Where is the cat?', '🌳', '🛏️', '🚪'], ['Who has a cat?', '👧', '👴', '👶']] },
+    { id: 'farm', pic: '🐮', en: 'Good morning, farm!', tr: 'Günaydın çiftlik!', pages: [
+      pg('day', [['☀️', 22, 24, 2], ['🏡', 64, 58, 3.4]], 'The sun is up. Good morning, farm!', 'Güneş doğdu. Günaydın çiftlik!'),
+      pg('day', [['🐮', 50, 60, 3.8], ['🌼', 18, 84, 1.2], ['🌼', 82, 86, 1.2]], 'The cow says moo!', 'İnek mö diyor!'),
+      pg('day', [['🐑', 34, 66, 3], ['🐑', 68, 72, 2.2], ['☁️', 70, 22, 2]], 'The sheep says baa!', 'Koyun me diyor!'),
+      pg('sea', [['🦆', 30, 66, 2.8], ['🦆', 58, 74, 1.5], ['🦆', 78, 74, 1.5]], 'The duck says quack!', 'Ördek vak diyor!'),
+      pg('day', [['🐶', 36, 64, 3.2], ['⚽', 70, 78, 1.8]], 'The dog says woof! He wants to play.', 'Köpek hav diyor! Oynamak istiyor.'),
+      pg('night', [['🌙', 78, 24, 2], ['🏡', 42, 60, 3.4], ['⭐', 20, 20, 1], ['⭐', 50, 16, 0.8]], 'The moon is up. Good night, farm!', 'Ay çıktı. İyi geceler çiftlik!')],
+      q: [['Who says moo?', '🐮', '🐶', '🦆'], ['Who says quack?', '🦆', '🐑', '🐮']] },
+    { id: 'rabbit', pic: '🐰', en: 'The hungry rabbit', tr: 'Aç tavşan', pages: [
+      pg('day', [['🐰', 42, 62, 3.4], ['🌳', 80, 50, 3]], 'The rabbit is very hungry.', 'Tavşan çok aç.'),
+      pg('day', [['🐰', 30, 64, 3], ['🥕', 68, 74, 2]], 'He finds a carrot. Yum!', 'Bir havuç buluyor. Nefis!'),
+      pg('day', [['🐰', 28, 64, 3.1], ['🍎', 60, 78, 1.7], ['🌳', 82, 50, 3.2]], 'He finds an apple. Yum, yum!', 'Bir elma buluyor. Nefis, nefis!'),
+      pg('room', [['🐰', 28, 62, 3.2], ['🎂', 70, 62, 3.2]], 'He finds a big cake. Yum, yum, yum!', 'Kocaman bir pasta buluyor. Nefis, nefis, nefis!'),
+      pg('room', [['🐰', 50, 60, 4], ['💫', 72, 24, 1.6]], 'Oh dear! He is too full.', 'Eyvah! Karnı çok doldu.'),
+      pg('night', [['🐰', 42, 68, 3], ['💤', 62, 40, 1.6], ['🌙', 82, 20, 1.8]], 'The rabbit sleeps. Good night, rabbit!', 'Tavşan uyuyor. İyi geceler tavşan!')],
+      q: [['What does the rabbit eat first?', '🥕', '🍎', '🎂'], ['Who is hungry?', '🐰', '🐶', '🐘']] },
+    { id: 'rain', pic: '☂️', en: 'A rainy day', tr: 'Yağmurlu bir gün', pages: [
+      pg('rain', [['🌧️', 28, 22, 2.2], ['🌧️', 72, 24, 2.2], ['🏠', 50, 64, 3]], 'It is raining today.', 'Bugün yağmur yağıyor.'),
+      pg('rain', [['☂️', 50, 34, 2.8], ['👦', 50, 70, 2.6], ['🌧️', 82, 20, 1.8]], 'Tom has a big umbrella.', 'Tom’un büyük bir şemsiyesi var.'),
+      pg('rain', [['👦', 50, 54, 2.8], ['💦', 32, 82, 1.6], ['💦', 68, 82, 1.6]], 'Splash! Tom jumps in the water.', 'Şlap! Tom suya zıplıyor.'),
+      pg('rain', [['👦', 30, 58, 2.6], ['🐸', 66, 62, 2.4], ['💦', 66, 86, 1.4]], 'Splash! A frog jumps too!', 'Şlap! Bir kurbağa da zıplıyor!'),
+      pg('day', [['🌈', 54, 32, 4], ['👦', 32, 74, 2.2], ['🐸', 66, 78, 1.8]], 'The rain stops. Look, a rainbow!', 'Yağmur durdu. Bak, gökkuşağı!'),
+      pg('room', [['👦', 38, 64, 3], ['🥛', 66, 70, 2]], 'Tom is home. He drinks warm milk.', 'Tom evde. Ilık süt içiyor.')],
+      q: [['Who jumps with Tom?', '🐸', '🐱', '🐦'], ['What is in the sky at the end?', '🌈', '🌙', '✈️']] },
+    { id: 'birthday', pic: '🎂', en: 'Happy birthday, Ben!', tr: 'İyi ki doğdun Ben!', pages: [
+      pg('room', [['👦', 50, 64, 3.2], ['🎈', 20, 30, 2], ['🎈', 80, 28, 2]], 'Today is Ben’s birthday.', 'Bugün Ben’in doğum günü.'),
+      pg('room', [['🎂', 50, 62, 3.6], ['5️⃣', 50, 20, 1.6]], 'He is five years old.', 'Beş yaşında.'),
+      pg('room', [['👧', 22, 66, 2.4], ['👦', 50, 66, 2.4], ['👧', 78, 66, 2.4], ['🎉', 50, 24, 1.8]], 'His friends come to the party.', 'Arkadaşları partiye geliyor.'),
+      pg('room', [['👦', 28, 64, 2.8], ['🎁', 68, 64, 3.2]], 'Ben opens a big present.', 'Ben büyük bir hediye açıyor.'),
+      pg('room', [['🤖', 66, 60, 3.4], ['👦', 28, 66, 2.6], ['✨', 84, 24, 1.5]], 'It is a robot! Thank you!', 'Bir robot! Teşekkür ederim!'),
+      pg('room', [['👧', 20, 56, 2.2], ['👦', 50, 56, 2.2], ['🤖', 80, 56, 2.2], ['🍰', 35, 84, 1.4], ['🍰', 65, 84, 1.4]], 'Everyone eats cake. Yummy!', 'Herkes pasta yiyor. Çok lezzetli!')],
+      q: [['What is in the present?', '🤖', '🧸', '⚽'], ['How old is Ben?', '5️⃣', '3️⃣', '8️⃣']] },
+    { id: 'moon', pic: '🚀', en: 'Zoe goes to the moon', tr: 'Zoe aya gidiyor', pages: [
+      pg('day', [['🚀', 68, 54, 3.8], ['👧', 28, 66, 2.6]], 'Zoe has a rocket.', 'Zoe’nin bir roketi var.'),
+      pg('day', [['🚀', 56, 38, 3.4], ['💨', 34, 78, 2.2]], 'Three, two, one, go!', 'Üç, iki, bir, başla!'),
+      pg('night', [['🚀', 50, 52, 3], ['⭐', 20, 24, 1.2], ['⭐', 80, 28, 1.3], ['⭐', 24, 80, 1], ['⭐', 82, 76, 1]], 'She flies past the stars.', 'Yıldızların yanından uçuyor.'),
+      pg('night', [['🌕', 62, 58, 4.4], ['👩‍🚀', 26, 50, 2.4]], 'She is on the moon. Hello, moon!', 'Ayda. Merhaba ay!'),
+      pg('night', [['🌍', 72, 36, 2.8], ['👩‍🚀', 30, 64, 2.6]], 'She can see the Earth. It is blue and green.', 'Dünyayı görebiliyor. Mavi ve yeşil.'),
+      pg('room', [['🛌', 50, 66, 3.4], ['🚀', 82, 28, 1.4], ['🌙', 20, 24, 1.6]], 'Zoe is home. It is time for bed!', 'Zoe evde. Uyku zamanı!')],
+      q: [['Where does Zoe go?', '🌕', '🏖️', '🏫'], ['How does she go?', '🚀', '🚌', '🚲']] }
+  ];
+  /* Phonics, in the order UK schools teach it: letter sounds (never letter names), then blending, then spelling.
+     sounds: [grapheme, sound id, picture, example word]. The sound id names the recording audio/sounds/<id>.mp3 made by tools/make-sounds.py;
+     graphemes that share an id (c, k, ck) sound the same. words: [graphemes joined by "-", picture], using only sounds taught so far. */
+  var PHONICS = [
+    { id: '1', en: 's a t p i n m d', sounds: [['s', 's', '☀️', 'sun'], ['a', 'a', '🍎', 'apple'], ['t', 't', '⛺', 'tent'], ['p', 'p', '🐷', 'pig'], ['i', 'i', '🐞', 'insect'], ['n', 'n', '👃', 'nose'], ['m', 'm', '🌙', 'moon'], ['d', 'd', '🐶', 'dog']],
+      words: [['p-i-n', '📌'], ['m-a-p', '🗺️'], ['p-a-n', '🍳'], ['a-n-t', '🐜'], ['m-a-n', '👨'], ['t-a-p', '🚰'], ['t-i-n', '🥫']] },
+    { id: '2', en: 'g o c k ck e u r', sounds: [['g', 'g', '🐐', 'goat'], ['o', 'o', '🐙', 'octopus'], ['c', 'k', '🐱', 'cat'], ['k', 'k', '🔑', 'key'], ['ck', 'k', '🦆', 'duck'], ['e', 'e', '🥚', 'egg'], ['u', 'u', '☂️', 'umbrella'], ['r', 'r', '🐰', 'rabbit']],
+      words: [['c-a-t', '🐱'], ['d-o-g', '🐶'], ['d-u-ck', '🦆'], ['s-o-ck', '🧦'], ['r-e-d', '🔴'], ['s-u-n', '☀️'], ['c-u-p', '🥤'], ['p-e-n', '🖊️'], ['p-i-g', '🐷'], ['n-u-t', '🥜'], ['t-r-u-ck', '🚚']] },
+    { id: '3', en: 'h b f l ll ss j v', sounds: [['h', 'h', '🏠', 'house'], ['b', 'b', '⚽', 'ball'], ['f', 'f', '🐟', 'fish'], ['l', 'l', '🦁', 'lion'], ['ll', 'l', '🔔', 'bell'], ['ss', 's', '👗', 'dress'], ['j', 'j', '🧃', 'juice'], ['v', 'v', '🎻', 'violin']],
+      words: [['h-a-t', '🎩'], ['b-u-s', '🚌'], ['b-e-d', '🛏️'], ['b-e-ll', '🔔'], ['l-e-g', '🦵'], ['b-a-g', '🎒'], ['h-e-n', '🐔'], ['v-a-n', '🚐'], ['f-r-o-g', '🐸'], ['c-r-a-b', '🦀'], ['d-r-e-ss', '👗']] },
+    { id: '4', en: 'w x y z qu ch sh th ng', sounds: [['w', 'w', '🐳', 'whale'], ['x', 'ks', '🦊', 'fox'], ['y', 'y', '🪀', 'yo-yo'], ['z', 'z', '🦓', 'zebra'], ['qu', 'kw', '👸', 'queen'], ['ch', 'ch', '🧀', 'cheese'], ['sh', 'sh', '🐑', 'sheep'], ['th', 'th', '3️⃣', 'three'], ['ng', 'ng', '💍', 'ring']],
+      words: [['f-o-x', '🦊'], ['b-o-x', '📦'], ['w-e-b', '🕸️'], ['r-i-ng', '💍'], ['k-i-ng', '🤴'], ['f-i-sh', '🐟'], ['sh-i-p', '🚢'], ['sh-e-ll', '🐚'], ['ch-i-ck', '🐥'], ['s-i-x', '6️⃣'], ['s-w-i-m', '🏊']] },
+    { id: '5', en: 'ai ee igh oa oo ar or', sounds: [['ai', 'ai', '🌧️', 'rain'], ['ee', 'ee', '🌳', 'tree'], ['igh', 'igh', '💡', 'light'], ['oa', 'oa', '⛵', 'boat'], ['oo', 'oo', '🌙', 'moon'], ['ar', 'ar', '🚗', 'car'], ['or', 'or', '🍴', 'fork']],
+      words: [['r-ai-n', '🌧️'], ['t-r-ee', '🌳'], ['l-igh-t', '💡'], ['b-oa-t', '⛵'], ['m-oo-n', '🌙'], ['c-ar', '🚗'], ['f-or-k', '🍴'], ['g-oa-t', '🐐'], ['b-ee', '🐝'], ['s-t-ar', '⭐'], ['sh-ee-p', '🐑'], ['t-r-ai-n', '🚆'], ['s-n-ai-l', '🐌'], ['c-oa-t', '🧥'], ['s-p-oo-n', '🥄']] },
+    { id: '6', en: 'ow oi ear air ur', sounds: [['ow', 'ow', '🐮', 'cow'], ['oi', 'oi', '🚽', 'toilet'], ['ear', 'ear', '👂', 'ear'], ['air', 'air', '🪑', 'chair'], ['ur', 'ur', '👛', 'purse']],
+      words: [['c-ow', '🐮'], ['ow-l', '🦉'], ['c-r-ow-n', '👑'], ['ch-air', '🪑'], ['b-ear-d', '🧔'], ['s-ur-f', '🏄'], ['c-l-ow-n', '🤡']] }
+  ].map(function (p) {
+    return { id: p.id, en: p.en, sounds: p.sounds.map(function (s) { return { g: s[0], s: s[1], pic: s[2], en: s[3] }; }), words: p.words.map(function (w) { return { units: w[0].split('-'), en: w[0].replace(/-/g, ''), pic: w[1] }; }) };
+  });
+  /* Grapheme to sound id. In every word above each grapheme has the one sound it was taught with. */
+  var PHONICS_SOUND = {};
+  PHONICS.forEach(function (p) { p.sounds.forEach(function (s) { PHONICS_SOUND[s.g] = s.s; }); });
+  /* Common words that cannot be sounded out yet, learned by sight. */
+  var TRICKY = ['the', 'to', 'I', 'no', 'go', 'he', 'she', 'we', 'me', 'be', 'you', 'my', 'they', 'was', 'said', 'are'];
+  function phonicsAudioTexts(p) {
+    var out = p.sounds.map(function (s) { return s.en; });
+    p.words.forEach(function (w) { out.push(w.en, 'Yes! ' + w.en + '!'); });
+    return uniqTexts(out);
+  }
+  /* Ids of the recordings in audio/sounds. */
+  function phonicsSounds() { return uniqTexts(Object.keys(PHONICS_SOUND).map(function (g) { return PHONICS_SOUND[g]; })); }
+
+  var KIDS_STICKERS = ['🦊', '🦄', '🐼', '🦖', '🐨', '🦉', '🐝', '🦕', '🐙', '🦜', '🐢', '🦋', '🐬', '🦔', '🐲', '🦩', '🐳', '🦚', '🚂', '🚁', '🚒', '🏎️', '🛸', '🚀', '🏰', '🎡', '🎪', '🌈', '🌟', '🍭', '🧁', '🍩', '👑', '🎩', '💎', '🏆'];
+  var KIDS_SAY = { missing: 'What is missing?', sticker: 'You have a new sticker!' };
 
   /* ---------- Stage exam data (speaking and writing parts) ---------- */
   var STAGES = {
@@ -4113,19 +4238,31 @@
     if (u.reading && u.reading.text) out.push(u.reading.text);
     return uniqTexts(out);
   }
-  function kidsAudioTexts(c) { var out = [c.en]; c.words.forEach(function (w) { out.push(w.en, 'Yes! ' + w.en + '!'); }); return uniqTexts(out); }
-  var AUDIO_FIXED = ['Hello! This is your English voice.', 'Well done!'];
+  function kidsAudioTexts(c) { var out = [c.en]; c.words.forEach(function (w) { out.push(w.en, 'Yes! ' + w.en + '!', w.ex); }); return uniqTexts(out); }
+  function storyAudioTexts(s) { return uniqTexts([s.en].concat(s.pages.map(function (p) { return p.en; }), s.q.map(function (q) { return q[0]; }))); }
+  /* Alphabet and counting, which also reuse the number words. */
+  function kidsMoreAudioTexts() {
+    var out = [];
+    KIDS_ABC.forEach(function (x) { out.push(x.en, x.say); });
+    KIDS_COUNT.forEach(function (x) { out.push(x.say); });
+    return uniqTexts(out.concat(kidsAudioTexts(KIDS.filter(function (c) { return c.id === 'numbers'; })[0])));
+  }
+  var AUDIO_FIXED = ['Hello! This is your English voice.', 'Well done!', KIDS_SAY.missing, KIDS_SAY.sticker];
   /* Every spoken text, grouped so the app can fetch one unit or one kids topic at a time. */
   function audioGroups() {
     var g = { fixed: uniqTexts(AUDIO_FIXED) };
     UNITS.forEach(function (u) { if (u.vocab) g['unit:' + u.id] = unitAudioTexts(u); });
     Object.keys(STAGES).forEach(function (k) { g['stage:' + k] = uniqTexts(saysOf(STAGES[k].speak)); });
     KIDS.forEach(function (c) { g['kids:' + c.id] = kidsAudioTexts(c); });
+    g['kids+more'] = kidsMoreAudioTexts();
+    PHONICS.forEach(function (p) { g['phonics:' + p.id] = phonicsAudioTexts(p); });
+    g.tricky = uniqTexts(TRICKY);
+    KIDS_STORIES.forEach(function (s) { g['story:' + s.id] = storyAudioTexts(s); });
     return g;
   }
 
-  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, placementDraw: PLACEMENT_DRAW, stages: STAGES, microTasks: MICRO_TASKS, kids: KIDS, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm,
-    audioText: audioText, audioKey: audioKey, unitAudioTexts: unitAudioTexts, kidsAudioTexts: kidsAudioTexts, audioGroups: audioGroups };
+  var api = { units: UNITS, stageNames: STAGE_NAMES, placement: PLACEMENT, placementDraw: PLACEMENT_DRAW, stages: STAGES, microTasks: MICRO_TASKS, kids: KIDS, phonics: PHONICS, phonicsSound: PHONICS_SOUND, phonicsSounds: phonicsSounds, phonicsAudioTexts: phonicsAudioTexts, tricky: TRICKY, kidsAbc: KIDS_ABC, kidsCount: KIDS_COUNT, kidsStories: KIDS_STORIES, kidsStickers: KIDS_STICKERS, kidsSay: KIDS_SAY, validateUnit: validateUnit, validateQuestion: validateQuestion, norm: norm,
+    audioText: audioText, audioKey: audioKey, unitAudioTexts: unitAudioTexts, kidsAudioTexts: kidsAudioTexts, kidsMoreAudioTexts: kidsMoreAudioTexts, storyAudioTexts: storyAudioTexts, audioFixed: AUDIO_FIXED, audioGroups: audioGroups };
   if (typeof window !== 'undefined') window.CONTENT = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

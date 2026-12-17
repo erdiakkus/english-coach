@@ -40,9 +40,12 @@ Tarayıcıda çalışan, kurulum gerektirmeyen İngilizce çalışma uygulaması
 
 Ana sayfadaki **🧸 Çocuk köşesi** düğmesi küçük çocuklar için resimli kelime bölümünü açar. Okuma bilmek gerekmez: her şey sesli.
 
-- 11 konu (hayvanlar, renkler, sayılar, meyveler, yiyecekler, vücut, aile, ev, giysiler, taşıtlar, hava ve doğa), konu başına 8 ila 12 kelime.
-- Resme dokununca kelime İngiliz aksanıyla okunur, altında Türkçesi yazar.
-- **Oyna: dinle ve bul**: kelime söylenir, çocuk üç resimden doğru olanı seçer. 8 tur, yanlışta resim soluklaşır ve kelime tekrar söylenir. Sonunda 1 ila 3 yıldız; konu kartında en iyi sonuç kalır.
+- **21 konu**, üç grupta (doğa ve hayvanlar, ben ve evim, dışarıda), toplam 188 kelime. Resme dokununca kelime İngiliz aksanıyla okunur.
+- Her konuda **Öğren** kartları (kelime ve kısa bir cümle) ile beş oyun var: dinle ve bul (3, sonra 4, sonra 6 resim), balon patlat, eşini bul, ne kayboldu, kelimeyi yaz.
+- **Phonics (harf sesleri):** İngiltere'deki okulların sırasını izleyen altı basamak. Harflerin adı değil sesi öğretilir. Her basamakta sesi bul, sesleri birleştir ve sesle yaz oyunları var. Sesle okunamayan sık kelimeler "Tricky words" bölümünde. En iyisi basamakları sırayla yapmaktır: her kelime yalnızca o zamana kadar öğrenilen sesleri kullanır.
+- **ABC:** 26 harf ve "ilk harfi bul" oyunu. **Let's count:** resimlere dokunarak sesli sayma, 1'den 10'a kadar.
+- **Altı resimli hikâye:** her sayfa sesli okunur, sonunda iki soru sorulur.
+- Her oyun 1 ila 3 yıldız verir, en iyi sonuç kalır. **Her 5 yıldız yeni bir çıkartma açar** (36 çıkartma).
 - Çocuğa ayrı profil açıp düzenleme ekranında **Çocuk profili** kutusunu işaretlersen, o profil açılınca doğrudan Çocuk köşesi gelir. Profil seçicide toplam yıldız görünür. Çocuk köşesi yetişkin ilerlemesini (XP, seri, üniteler) etkilemez.
 - Resimler cihazın emoji resimleridir, internet gerekmez; telefona göre biraz farklı görünebilir.
 
@@ -83,6 +86,7 @@ Not: iPhone'da ana ekrandan açılan uygulamanın verisi Safari'deki sekmeden ay
 - Uygulamada iki kayıtlı, doğal İngiliz sesi var: **Emma** (kadın) ve **George** (erkek). Varsayılan Emma. Ayarlar > Ses bölümünden değiştirilebilir; eski **Cihaz sesi** (tarayıcının kendi sesi) de seçilebilir.
 - Kayıtlar Kokoro-82M modeliyle (Apache-2.0 lisanslı) bilgisayarda bir kez üretilmiştir; telefonda model çalışmaz, sadece kısa ses dosyaları çalınır.
 - Bir ünite veya Çocuk köşesi konusu açıldığında o bölümün sesleri arka planda indirilir. Sonra internet olmadan da çalar. Hiç açılmamış bir ünite çevrimdışıyken cihaz sesiyle okunur.
+- Phonics harf sesleri tek bir sesle (Emma) kayıtlıdır ve seçili sesten bağımsız çalınır. Gerçek kelimelerin içinden kesilmiştir (`tools/make-sounds.py`).
 - Kaydı olmayan metinler (örneğin sonradan yüklenen içerik paketleri) otomatik olarak cihaz sesiyle okunur.
 - Sesli okuma ilk dokunuştan sonra başlar. Telefonlar, kullanıcı dokunmadan ses çalınmasına izin vermez; bu yüzden uygulama da kendiliğinden ses çalmaz.
 - Cihaz sesi seçiliyse İngiliz sesi (en-GB) varsa otomatik seçilir. Ayarlar > Cihaz sesi seçimi ile değiştirebilirsin. Liste boşsa birkaç saniye bekle, sesler geç yüklenebilir.

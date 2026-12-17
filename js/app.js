@@ -47,7 +47,7 @@
       editProfile: 'Profili düzenle', newProfile: 'Yeni profil', profileName: 'Profil adı', icon: 'Simge', colour: 'Renk', create: 'Oluştur',
       deleteProfile: 'Profili sil', deleteAsk: 'Bu profilin tüm ilerlemesi kalıcı olarak silinir. Onaylamak için profil adını aynen yaz:',
       deleteGo: 'Kalıcı olarak sil', deleted: 'Profil silindi.', nameNeeded: 'Bir ad yaz.', switchProfile: 'Profil değiştir', edit: 'Düzenle',
-      unitsShort: 'ünite', kidsCorner: 'Çocuk köşesi', kidsIntro: 'Küçük çocuklar için resimli kelimeler. Bir konu seç, resimlere dokun ve dinle.', kidsTap: 'Resme dokun, kelimeyi dinle. Sonra oyunu oyna.', kidsPlay: 'Oyna: dinle ve bul', kidsListen: 'Tekrar dinle', kidsWell: 'Aferin!', kidsAgain: 'Yeniden oyna', kidsProfile: 'Çocuk profili (açılınca Çocuk köşesi gelsin)', notStarted: 'Henüz başlamadı', allUnitsDone: 'Tüm üniteler bitti', backupDue: 'Son yedeğin üzerinden bir haftadan fazla geçti. İlerlemeni kaybetmemek için bir yedek indir.', backupNever: 'Bu profilin hiç yedeği yok. İlerlemeni kaybetmemek için bir yedek indir.', backupNow: 'Şimdi yedekle', later: 'Sonra', localNote: 'Veriler sadece bu cihazda ve bu tarayıcıda saklanır. Hesap veya şifre yoktur. Tarayıcı verisini silersen ilerleme gider, cihaz değiştirmeden önce yedek al.',
+      unitsShort: 'ünite', kidsCorner: 'Çocuk köşesi', kidsTap: 'Resme dokun, kelimeyi dinle. Sonra oyunu oyna.', kidsListen: 'Tekrar dinle', kidsWell: 'Aferin!', kidsNewSticker: 'Yeni çıkartma!', kidsOther: 'Başka oyun', kidsStickers: 'Çıkartmalar', kidsStickerHow: 'Her {n} yıldız yeni bir çıkartma açar.', kidsSurprise: 'Sürpriz oyun', kidsAbc: 'Alfabe', kidsAbcPlay: 'Oyna: ilk harfi bul', kidsCount: 'Sayalım', kidsStories: 'Resimli hikâyeler', kidsGroup1: '🌳 Doğa ve hayvanlar', kidsGroup2: '🏠 Ben ve evim', kidsGroup3: '🏙️ Dışarıda', kidsLearn: 'Öğren', kg_find: 'Dinle ve bul', kg_pop: 'Balon patlat', kg_memory: 'Eşini bul', kg_missing: 'Ne kayboldu?', kg_spell: 'Kelimeyi yaz', kidsLook: 'İyi bak!', kidsHide: 'Sakla', phName: 'Harf sesleri', phIntro: 'Okumaya hazırlık: harflerin adı değil, sesi öğretilir. Sırayla git: önce sesleri dinle, sonra birleştir, sonra yaz.', phTap: 'Harfe dokun, sesini dinle. Resme dokun, kelimeyi dinle.', phTricky: 'Sesle okunamayan kelimeler', ph_sound: 'Sesi bul', ph_blend: 'Sesleri birleştir', ph_spell: 'Sesle yaz', kidsAgain: 'Yeniden oyna', kidsProfile: 'Çocuk profili (açılınca Çocuk köşesi gelsin)', notStarted: 'Henüz başlamadı', allUnitsDone: 'Tüm üniteler bitti', backupDue: 'Son yedeğin üzerinden bir haftadan fazla geçti. İlerlemeni kaybetmemek için bir yedek indir.', backupNever: 'Bu profilin hiç yedeği yok. İlerlemeni kaybetmemek için bir yedek indir.', backupNow: 'Şimdi yedekle', later: 'Sonra', localNote: 'Veriler sadece bu cihazda ve bu tarayıcıda saklanır. Hesap veya şifre yoktur. Tarayıcı verisini silersen ilerleme gider, cihaz değiştirmeden önce yedek al.',
       backupOne: 'Bu profili yedekle (indir)', backupAll: 'Tüm profilleri yedekle (indir)', importFound: 'Dosyadaki profiller:',
       addAsNew: 'Yeni profil olarak ekle', addAllNew: 'Hepsini yeni profil olarak ekle', replaceExisting: 'Mevcut bir profilin yerine koy',
       replaceSame: 'Aynı profilleri güncelle, diğerlerini ekle', replaceWarn: 'Seçilen profilin şu anki ilerlemesi silinir ve yedektekiyle değişir.',
@@ -97,7 +97,7 @@
       editProfile: 'Edit profile', newProfile: 'New profile', profileName: 'Profile name', icon: 'Icon', colour: 'Colour', create: 'Create',
       deleteProfile: 'Delete profile', deleteAsk: 'All progress in this profile will be deleted for good. To confirm, type the profile name exactly:',
       deleteGo: 'Delete permanently', deleted: 'Profile deleted.', nameNeeded: 'Enter a name.', switchProfile: 'Switch profile', edit: 'Edit',
-      unitsShort: 'units', kidsCorner: 'Kids corner', kidsIntro: 'Picture words for young children. Choose a topic, tap the pictures and listen.', kidsTap: 'Tap a picture to hear the word. Then play the game.', kidsPlay: 'Play: listen and find', kidsListen: 'Listen again', kidsWell: 'Well done!', kidsAgain: 'Play again', kidsProfile: 'Child profile (opens in the Kids corner)', notStarted: 'Not started yet', allUnitsDone: 'All units done', backupDue: 'Your last backup is more than a week old. Download a backup so you do not lose your progress.', backupNever: 'This profile has never been backed up. Download a backup so you do not lose your progress.', backupNow: 'Back up now', later: 'Later', localNote: 'Your data is stored only on this device and in this browser. There is no account or password. Clearing browser data deletes your progress, so back up before changing device.',
+      unitsShort: 'units', kidsCorner: 'Kids corner', kidsTap: 'Tap a picture to hear the word. Then play the game.', kidsListen: 'Listen again', kidsWell: 'Well done!', kidsNewSticker: 'A new sticker!', kidsOther: 'Another game', kidsStickers: 'Stickers', kidsStickerHow: 'Every {n} stars open a new sticker.', kidsSurprise: 'Surprise game', kidsAbc: 'Alphabet', kidsAbcPlay: 'Play: find the first letter', kidsCount: 'Counting', kidsStories: 'Picture stories', kidsGroup1: '🌳 Animals and nature', kidsGroup2: '🏠 Me and my home', kidsGroup3: '🏙️ Out and about', kidsLearn: 'Learn', kg_find: 'Listen and find', kg_pop: 'Pop the balloon', kg_memory: 'Find the pairs', kg_missing: 'What is missing?', kg_spell: 'Spell the word', kidsLook: 'Look carefully!', kidsHide: 'Hide', phName: 'Letter sounds', phIntro: 'Getting ready to read: the sounds of the letters, not their names. Go in order: listen to the sounds, then blend, then spell.', phTap: 'Tap the letters for the sound. Tap the picture for the word.', phTricky: 'Words you cannot sound out', ph_sound: 'Find the sound', ph_blend: 'Blend the sounds', ph_spell: 'Spell with sounds', kidsAgain: 'Play again', kidsProfile: 'Child profile (opens in the Kids corner)', notStarted: 'Not started yet', allUnitsDone: 'All units done', backupDue: 'Your last backup is more than a week old. Download a backup so you do not lose your progress.', backupNever: 'This profile has never been backed up. Download a backup so you do not lose your progress.', backupNow: 'Back up now', later: 'Later', localNote: 'Your data is stored only on this device and in this browser. There is no account or password. Clearing browser data deletes your progress, so back up before changing device.',
       backupOne: 'Back up this profile (download)', backupAll: 'Back up all profiles (download)', importFound: 'Profiles in this file:',
       addAsNew: 'Add as new profile', addAllNew: 'Add all as new profiles', replaceExisting: 'Replace an existing profile',
       replaceSame: 'Replace matching profiles, add the rest', replaceWarn: 'The current progress of the chosen profile will be overwritten by the backup.',
@@ -307,27 +307,32 @@
     return fetch(url).then(function (r) { if (!r.ok) throw new Error('audio ' + r.status); return r.blob(); })
       .then(function (b) { return (blobUrls[url] = URL.createObjectURL(b)); });
   }
-  function playRecording(text, rate) {
-    var url = recUrl(text), p = url && typeof fetch === 'function' && getPlayer();
+  function playRecording(text, rate) { return playUrl(recUrl(text), text, rate, text); }
+  /* label is kept on the player for tests; fallback is what the device voice says when the file cannot be played. */
+  function playUrl(url, label, rate, fallback) {
+    var p = url && typeof fetch === 'function' && getPlayer();
     if (!p) return false;
     stopSpeech();
     var seq = playSeq;
     recBlob(url).then(function (b) {
       if (seq !== playSeq) return;
-      p.src = b; p.dataset.text = C.audioText(text);
+      p.src = b; p.dataset.text = C.audioText(label);
       p.playbackRate = Math.min(2, Math.max(0.5, (rate || S.rate || 0.9) / 0.9));
       p.preservesPitch = true;
       return p.play();
-    }).catch(function () { if (seq === playSeq) sayDevice(text, rate); });
+    }).catch(function () { if (seq === playSeq) sayDevice(fallback, rate); });
     return true;
   }
   var prefetched = {};
   /* Fetch a unit's (or kids topic's) recordings in the background while online, so they also play offline later. */
   function prefetchAudio(id, texts) {
     var v = recVoice();
-    if (!v || prefetched[v + ':' + id] || isOffline() || typeof fetch !== 'function') return;
-    prefetched[v + ':' + id] = true;
-    var urls = texts.map(recUrl).filter(Boolean), i = 0;
+    if (v) prefetchUrls(v + ':' + id, texts.map(recUrl).filter(Boolean));
+  }
+  function prefetchUrls(id, urls) {
+    if (prefetched[id] || isOffline() || typeof fetch !== 'function') return;
+    prefetched[id] = true;
+    var i = 0;
     function nextOne() { var u = urls[i++]; if (u) fetch(u).catch(function () { /* offline */ }).then(nextOne); }
     for (var n = 0; n < 3; n++) nextOne();
   }
@@ -1183,7 +1188,7 @@
     var us = C.units.filter(playable);
     return { done: us.filter(function (u) { return st.units[u.id] && st.units[u.id].done; }).length, total: us.length, streak: st.streak.n, level: isKidsProfile(id) ? '🧸 ' + t('kidsCorner') + ' ' + kidStarTotal(st) : levelOf(st) };
   }
-  function kidStarTotal(st) { var k = st.kids || {}, n = 0; Object.keys(k).forEach(function (x) { n += k[x]; }); return '⭐ ' + n + '/' + C.kids.length * 3; }
+  function kidStarTotal(st) { return '⭐ ' + kidSum(st); }
   /* Stage and next unit of any profile state, for the picker cards. */
   function levelOf(st) {
     if (!st.placed && !Object.keys(st.units).length) return t('notStarted');
@@ -1366,73 +1371,399 @@
   };
 
   /* ================= kids corner ================= */
-  /* Picture words for young children: every word is spoken, nothing needs reading. Best stars per topic live in S.kids. */
-  var KID_ROUNDS = 8, KID_NEXT_MS = 900;
+  /* For young children: everything is spoken and every choice is a picture, so nothing needs reading.
+     Best stars (0 to 3) live in S.kids under the topic id (listen and find) or "<topic>:<game>", "story:<id>", "abc", "count".
+     Stickers are worked out from the star total, so they need no storage of their own. */
+  var KID_ROUNDS = 8, KID_SHORT = 5, KID_NEXT_MS = 1300, KID_PER_STICKER = 5;
+  var KID_GAMES = [['find', '👂'], ['pop', '🎈'], ['memory', '🃏'], ['missing', '🙈'], ['spell', '🔤']];
   function kidTopic(id) { return C.kids.filter(function (c) { return c.id === id; })[0]; }
   function kidStars(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '⭐' : '☆'; return s; }
+  function kidKey(id, game) { return game === 'find' ? id : id + ':' + game; }
+  function kidBest(key) { return (S.kids || {})[key] || 0; }
+  function kidSum(st) { var k = st.kids || {}; return Object.keys(k).reduce(function (n, x) { return n + k[x]; }, 0); }
+  function kidStickers() { return Math.min(C.kidsStickers.length, Math.floor(kidSum(S) / KID_PER_STICKER)); }
   function isKidsProfile(id) { var m = Store.meta(LS, id); return !!(m && m.kids); }
   function landing() { go(isKidsProfile(PID) ? 'kids' : 'home'); }
+  function kidHue(i) { return '--h:' + (i * 47 + 20) % 360; }
+  function kidPic(p) { return h('span', { class: 'kpic', 'aria-hidden': 'true' }, p); }
+  function kidScreen(title, back, body) { var m = bare(); m.classList.add('kids'); add(m, [backRow(title, function () { stopSpeech(); go(back[0], back[1]); }), body]); }
+
+  /* Short tones for right, wrong and card flips. No files; silent where Web Audio is missing. */
+  var actx = null;
+  function blip(kind) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      actx = actx || new AC();
+      if (actx.state === 'suspended') actx.resume();
+      ({ good: [660, 880], bad: [220], flip: [520], win: [523, 659, 784, 1047] })[kind].forEach(function (f, i) {
+        var o = actx.createOscillator(), g = actx.createGain(), at = actx.currentTime + i * 0.09;
+        o.frequency.value = f; o.type = 'triangle';
+        g.gain.setValueAtTime(0.09, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.16);
+        o.connect(g); g.connect(actx.destination); o.start(at); o.stop(at + 0.17);
+      });
+    } catch (e) { /* ignore */ }
+  }
+  /* Run fn after the feedback pause, unless the child has left the screen. */
+  function kidLater(box, fn) { setTimeout(function () { if (document.body.contains(box)) fn(); }, KID_NEXT_MS); }
+  function kidProg(i, n) { return h('div', { class: 'kprog', role: 'img', 'aria-label': (i + 1) + ' / ' + n }, Array.apply(null, Array(n)).map(function (x, j) { return h('i', { class: j < i ? 'done' : j === i ? 'now' : '' }); })); }
+  function kidReplay(ask) { return h('button', { class: 'btn secondary kplay', onclick: ask }, '🔊 ' + t('kidsListen')); }
+  function kidScore(right, n) { return right >= n - 1 ? 3 : right >= Math.ceil(n / 2) ? 2 : 1; }
+
+  /* Shared result screen: keep the best stars, celebrate, and reveal a sticker when the total reaches the next one. */
+  function kidFinish(box, key, n, again, back) {
+    var had = kidStickers();
+    S.kids = S.kids || {};
+    if (n > kidBest(key)) S.kids[key] = n;
+    save();
+    var got = kidStickers() > had ? C.kidsStickers[kidStickers() - 1] : null;
+    clear(box);
+    add(box, [h('div', { class: 'card accent center kwin' },
+      h('div', { class: 'kconf', 'aria-hidden': 'true' }, ['🎉', '⭐', '🎈', '✨', '🎊', '⭐', '🎈', '✨'].map(function (e, i) { return h('span', { style: 'left:' + (4 + i * 12) + '%;animation-delay:' + i * 0.12 + 's' }, e); })),
+      h('div', { class: 'kbig' }, kidStars(n)), h('p', { class: 'kname' }, t('kidsWell')),
+      got ? h('div', { class: 'knew' }, h('div', { class: 'ksticker' }, got), h('p', { class: 'kname' }, t('kidsNewSticker'))) : null),
+      h('button', { class: 'btn', onclick: again }, '🔁 ' + t('kidsAgain')),
+      h('button', { class: 'btn secondary', onclick: function () { go(back[0], back[1]); } }, '🎮 ' + t('kidsOther')),
+      h('button', { class: 'btn secondary', onclick: function () { go('kids'); } }, '🧸 ' + t('kidsCorner'))]);
+    blip('win');
+    say(got ? C.kidsSay.sticker : 'Well done!');
+  }
+
+  /* Shared "tap the right picture" engine. make(i) returns { ask, right, yes, opts: [[value, content]], head?, cls?, pre? };
+     pre(start) may show a screen first. A wrong tap fades that choice and repeats the question. done(rightFirstTime). */
+  function kidPick(box, n, make, done) {
+    var i = 0, first = 0;
+    function round() {
+      var r = make(i);
+      if (!r.pre) { ask(r); return; }
+      clear(box); add(box, [kidProg(i, n), r.pre(function () { ask(r); })]);
+    }
+    function ask(r) {
+      var missed = false, busy = false;
+      function speak() { if (typeof r.ask === 'function') r.ask(); else say(r.ask); }
+      function tap(v, el) {
+        if (busy) return;
+        phSeq++;  // stop sounds that are still being read out
+        if (v !== r.right) { missed = true; el.classList.add('bad'); el.disabled = true; blip('bad'); speak(); return; }
+        busy = true; el.classList.add('good'); if (!missed) first++;
+        blip('good'); say(r.yes);
+        kidLater(box, function () { i++; if (i < n) round(); else done(first); });
+      }
+      clear(box);
+      add(box, [kidProg(i, n), kidReplay(speak), r.head, h('div', { class: 'kopts n' + r.opts.length + ' ' + (r.cls || '') }, r.opts.map(function (o, j) {
+        return h('button', { class: 'kopt', 'data-word': o[0], 'aria-label': o[0], style: kidHue(j) + ';--d:' + j, onclick: function (e) { tap(o[0], e.currentTarget); } }, o[1]);
+      }))]);
+      if (gestured) speak();
+    }
+    round();
+  }
+  function wordOpts(c, w, n) { return shuffle([w].concat(sample(c.words.filter(function (x) { return x !== w; }), n - 1))).map(function (o) { return [o.en, o.pic]; }); }
 
   VIEWS.kids = function () {
-    var best = S.kids || {};
-    var tiles = C.kids.map(function (c) {
-      return h('button', { class: 'ktile', 'data-kid': c.id, onclick: function () { say(c.en); go('kidsTopic', { id: c.id }); } },
-        h('span', { class: 'kpic', 'aria-hidden': 'true' }, c.pic), h('span', { class: 'kname' }, c.en), h('span', { class: 'small muted' }, c.tr),
-        h('span', { class: 'kstars', 'aria-label': (best[c.id] || 0) + '/3' }, kidStars(best[c.id] || 0)));
+    prefetchAudio('fixed', C.audioFixed);
+    var sum = kidSum(S), have = kidStickers(), all = have >= C.kidsStickers.length, max = KID_GAMES.length * 3;
+    function tile(attrs, pic, en, tr, stars) { return h('button', Object.assign({ class: 'ktile' }, attrs), kidPic(pic), h('span', { class: 'kname' }, en), S.lang === 'en' ? null : h('span', { class: 'small muted' }, tr), stars); }
+    function starLine(key) { return h('span', { class: 'kstars', 'aria-label': kidBest(key) + '/3' }, kidStars(kidBest(key))); }
+    function surprise() { var c = sample(C.kids, 1)[0]; go('kidsGame', { id: c.id, game: sample(KID_GAMES, 1)[0][0] }); }
+    var groups = [1, 2, 3].map(function (g) {
+      return [h('h2', {}, t('kidsGroup' + g)), h('div', { class: 'kgrid' }, C.kids.map(function (c, i) {
+        if (c.group !== g) return null;
+        var n = KID_GAMES.reduce(function (a, x) { return a + kidBest(kidKey(c.id, x[0])); }, 0);
+        return tile({ 'data-kid': c.id, style: kidHue(i), onclick: function () { say(c.en); go('kidsTopic', { id: c.id }); } }, c.pic, c.en, c.tr, h('span', { class: 'kstars' }, '⭐ ' + n + '/' + max));
+      }))];
     });
-    bare().appendChild(h('div', {}, backRow('🧸 ' + t('kidsCorner'), function () { go('home'); }), h('p', { class: 'muted' }, t('kidsIntro')), h('div', { class: 'kgrid' }, tiles)));
+    kidScreen('🧸 ' + t('kidsCorner'), ['home'], [
+      h('button', { class: 'ksum', onclick: function () { go('kidsStickers'); } }, h('span', { class: 'kbig' }, have ? C.kidsStickers[have - 1] : '🎁'),
+        h('span', { class: 'grow' }, h('span', { class: 'kname' }, '⭐ ' + sum + ' · ' + t('kidsStickers') + ' ' + have + '/' + C.kidsStickers.length),
+          h('span', { class: 'kbar' }, h('i', { style: 'width:' + (all ? 100 : sum % KID_PER_STICKER / KID_PER_STICKER * 100) + '%' })))),
+      h('button', { class: 'btn', onclick: surprise }, '🎲 ' + t('kidsSurprise')),
+      h('div', { class: 'kgrid' },
+        tile({ 'data-go': 'kidsPhonics', style: kidHue(0), onclick: function () { go('kidsPhonics'); } }, '🗣️', 'Phonics', t('phName'), h('span', { class: 'kstars' }, '⭐ ' + C.phonics.reduce(function (n, p) { return PH_GAMES.reduce(function (a, g) { return a + kidBest('ph' + p.id + ':' + g[0]); }, n); }, kidBest('tricky')) + '/' + (C.phonics.length * PH_GAMES.length * 3 + 3))),
+        tile({ 'data-go': 'kidsAbc', style: kidHue(5), onclick: function () { go('kidsAbc'); } }, '🔤', 'ABC', t('kidsAbc'), starLine('abc')),
+        tile({ 'data-go': 'kidsCount', style: kidHue(2), onclick: function () { go('kidsCount'); } }, '🧮', 'Let’s count', t('kidsCount'), starLine('count'))),
+      h('h2', {}, '📚 ' + t('kidsStories')),
+      h('div', { class: 'kgrid' }, C.kidsStories.map(function (s, i) { return tile({ 'data-story': s.id, style: kidHue(i + 3), onclick: function () { go('kidsStory', { id: s.id }); } }, s.pic, s.en, s.tr, starLine('story:' + s.id)); })),
+      groups]);
+  };
+
+  VIEWS.kidsStickers = function () {
+    var have = kidStickers();
+    kidScreen('🎁 ' + t('kidsStickers'), ['kids'], [h('p', { class: 'muted' }, t('kidsStickerHow').replace('{n}', KID_PER_STICKER)),
+      h('div', { class: 'kbook' }, C.kidsStickers.map(function (s, i) { return h('div', { class: 'ksticker' + (i < have ? '' : ' locked'), style: kidHue(i) }, i < have ? s : '?'); }))]);
   };
 
   VIEWS.kidsTopic = function (p) {
     var c = kidTopic(p.id);
     if (!c) { go('kids'); return; }
     prefetchAudio('kids:' + c.id, C.kidsAudioTexts(c));
-    var cards = c.words.map(function (w) {
-      return h('button', { class: 'kcard', 'data-word': w.en, onclick: function () { say(w.en); } },
-        h('span', { class: 'kpic', 'aria-hidden': 'true' }, w.pic), h('span', { class: 'kname' }, w.en), h('span', { class: 'small muted' }, w.tr));
+    var games = KID_GAMES.map(function (g, i) {
+      return h('button', { class: 'kgame', 'data-game': g[0], style: kidHue(i * 2 + 1), onclick: function () { go('kidsGame', { id: c.id, game: g[0] }); } },
+        kidPic(g[1]), h('span', { class: 'kgname' }, t('kg_' + g[0])), h('span', { class: 'kstars small' }, kidStars(kidBest(kidKey(c.id, g[0])))));
     });
-    bare().appendChild(h('div', {}, backRow(c.pic + ' ' + c.en, function () { go('kids'); }), h('p', { class: 'muted' }, t('kidsTap')),
-      h('button', { class: 'btn', onclick: function () { go('kidsGame', { id: c.id }); } }, '🎮 ' + t('kidsPlay')), h('div', { class: 'kgrid' }, cards)));
+    games.unshift(h('button', { class: 'kgame', 'data-game': 'learn', style: kidHue(0), onclick: function () { go('kidsLearn', { id: c.id }); } }, kidPic('📖'), h('span', { class: 'kgname' }, t('kidsLearn'))));
+    var cards = c.words.map(function (w, i) {
+      return h('button', { class: 'kcard', 'data-word': w.en, style: kidHue(i), onclick: function () { say(w.en); } }, kidPic(w.pic), h('span', { class: 'kname' }, w.en), h('span', { class: 'small muted' }, w.tr));
+    });
+    kidScreen(c.pic + ' ' + c.en, ['kids'], [h('div', { class: 'kgames' }, games), h('p', { class: 'muted' }, t('kidsTap')), h('div', { class: 'kgrid' }, cards)]);
   };
 
-  /* Listen and find: the word is spoken, the child taps one of three pictures. A wrong tap greys that picture and repeats the word. */
-  VIEWS.kidsGame = function (p) {
+  /* One big card at a time: tap the picture for the word, the sentence for the sentence. */
+  VIEWS.kidsLearn = function (p) {
     var c = kidTopic(p.id);
     if (!c) { go('kids'); return; }
     prefetchAudio('kids:' + c.id, C.kidsAudioTexts(c));
-    var rounds = sample(c.words, Math.min(KID_ROUNDS, c.words.length)), i = 0, firstTry = 0;
-    var box = h('div', {});
-    bare().appendChild(h('div', {}, backRow(c.pic + ' ' + c.en, function () { go('kidsTopic', { id: c.id }); }), box));
-    function round() {
-      var w = rounds[i], missed = false, busy = false;
-      var opts = shuffle([w].concat(sample(c.words.filter(function (x) { return x !== w; }), 2)));
-      function tap(o, el) {
-        if (busy) return;
-        if (o !== w) { missed = true; el.classList.add('bad'); el.disabled = true; say(w.en); return; }
-        busy = true; el.classList.add('good'); if (!missed) firstTry++;
-        say('Yes! ' + w.en + '!');
-        setTimeout(function () { i++; if (i < rounds.length) round(); else finish(); }, KID_NEXT_MS);
-      }
+    var i = 0, box = h('div', {});
+    kidScreen(c.pic + ' ' + c.en, ['kidsTopic', { id: c.id }], box);
+    function show() {
+      var w = c.words[i];
       clear(box);
-      add(box, [h('div', { class: 'kprog muted' }, (i + 1) + ' / ' + rounds.length),
-        h('button', { class: 'btn secondary kplay', onclick: function () { say(w.en); } }, '🔊 ' + t('kidsListen')),
-        h('div', { class: 'kopts' }, opts.map(function (o) {
-          return h('button', { class: 'kopt', 'data-word': o.en, 'aria-label': o.en, onclick: function (e) { tap(o, e.currentTarget); } }, o.pic);
-        }))]);
+      add(box, [kidProg(i, c.words.length),
+        h('button', { class: 'kflash', 'data-word': w.en, style: kidHue(i), onclick: function () { say(w.en); } }, h('span', { class: 'khuge', 'aria-hidden': 'true' }, w.pic), h('span', { class: 'kword' }, w.en), h('span', { class: 'muted' }, w.tr)),
+        h('button', { class: 'btn secondary ksay', onclick: function () { say(w.ex); } }, '🔊 ' + w.ex),
+        h('div', { class: 'row' }, h('button', { class: 'btn secondary', 'aria-label': t('back'), disabled: i === 0, onclick: function () { i--; show(); } }, '←'),
+          h('button', { class: 'btn knext', 'aria-label': t('next'), onclick: function () { if (++i < c.words.length) show(); else go('kidsGame', { id: c.id }); } }, i < c.words.length - 1 ? '→' : '🎮'))]);
       autoSay(w.en);
     }
-    function finish() {
-      var n = firstTry >= rounds.length - 1 ? 3 : firstTry >= Math.ceil(rounds.length / 2) ? 2 : 1;
-      S.kids = S.kids || {};
-      if (n > (S.kids[c.id] || 0)) S.kids[c.id] = n;
-      save();
-      clear(box);
-      add(box, [h('div', { class: 'card accent center' }, h('div', { class: 'kbig' }, kidStars(n)), h('p', { class: 'kname' }, t('kidsWell'))),
-        h('button', { class: 'btn', onclick: function () { go('kidsGame', { id: c.id }); } }, '🔁 ' + t('kidsAgain')),
-        h('button', { class: 'btn secondary', onclick: function () { go('kids'); } }, '🧸 ' + t('kidsCorner'))]);
-      say('Well done!');
+    show();
+  };
+
+  var KID_PLAY = {
+    /* Listen and find: 3 pictures, then 4, then 6. */
+    find: function (box, c, done) {
+      var ws = sample(c.words, KID_ROUNDS);
+      kidPick(box, ws.length, function (i) { var w = ws[i]; return { ask: w.en, right: w.en, yes: 'Yes! ' + w.en + '!', opts: wordOpts(c, w, i < 3 ? 3 : i < 6 ? 4 : 6) }; }, function (n) { done(kidScore(n, ws.length)); });
+    },
+    /* The same question with floating balloons to pop. */
+    pop: function (box, c, done) {
+      var ws = sample(c.words, KID_ROUNDS);
+      kidPick(box, ws.length, function (i) { var w = ws[i]; return { ask: w.en, right: w.en, yes: 'Yes! ' + w.en + '!', cls: 'kair', opts: wordOpts(c, w, 5) }; }, function (n) { done(kidScore(n, ws.length)); });
+    },
+    /* Look at four pictures, hide them, then say which one has gone. */
+    missing: function (box, c, done) {
+      var ws = sample(c.words, KID_SHORT);
+      kidPick(box, ws.length, function (i) {
+        var gone = ws[i], rest = shuffle(c.words.filter(function (x) { return x !== gone; })), kept = rest.slice(0, 3), others = rest.slice(3, 5);
+        function row(list) { return h('div', { class: 'kshow' }, list.map(function (x) { return x ? h('button', { class: 'kseen', 'aria-label': x.en, onclick: function () { say(x.en); } }, x.pic) : h('span', { class: 'kseen hole' }, '❓'); })); }
+        var order = shuffle(kept.concat([gone]));
+        return { ask: C.kidsSay.missing, right: gone.en, yes: 'Yes! ' + gone.en + '!', head: row(order.map(function (x) { return x === gone ? null : x; })),
+          opts: shuffle([gone].concat(others)).map(function (o) { return [o.en, o.pic]; }),
+          pre: function (start) { return [h('p', { class: 'center kname' }, '👀 ' + t('kidsLook')), row(order), h('button', { class: 'btn khide', onclick: start }, '🙈 ' + t('kidsHide'))]; } };
+      }, function (n) { done(kidScore(n, ws.length)); });
+    },
+    /* Six pairs, face down. Every flip says the word. */
+    memory: function (box, c, done) {
+      var ws = sample(c.words, 6), open = [], found = 0, moves = 0, busy = false;
+      add(box, h('div', { class: 'kmem' }, shuffle(ws.concat(ws)).map(function (w) {
+        var b = h('button', { class: 'kflip', 'data-word': w.en, 'aria-label': '?', onclick: function () {
+          if (busy || b.classList.contains('up')) return;
+          b.classList.add('up'); b.textContent = w.pic; b.setAttribute('aria-label', w.en); blip('flip'); say(w.en); open.push(b);
+          if (open.length < 2) return;
+          var two = open; open = []; moves++;
+          if (two[0].dataset.word === two[1].dataset.word) {
+            two.forEach(function (x) { x.classList.add('good'); }); blip('good');
+            if (++found === ws.length) kidLater(box, function () { done(moves <= 11 ? 3 : moves <= 16 ? 2 : 1); });
+            return;
+          }
+          busy = true;
+          kidLater(box, function () { two.forEach(function (x) { x.classList.remove('up'); x.textContent = '❔'; x.setAttribute('aria-label', '?'); }); busy = false; });
+        } }, '❔');
+        return b;
+      })));
+    },
+    /* Put the letters in order. */
+    spell: function (box, c, done) {
+      var ws = sample(c.words.filter(function (w) { return /^[a-z]{3,7}$/.test(w.en); }), KID_SHORT).map(function (w) { return { en: w.en, pic: w.pic, units: w.en.split('') }; });
+      kidSpell(box, ws, function () { return []; }, function () { blip('flip'); }, done);
     }
-    round();
+  };
+  /* Build each word from its units (letters, or letter groups in phonics). extras(w): units that do not belong. onUnit(u): feedback for a right one.
+     The first two words show faint letters to copy. */
+  function kidSpell(box, ws, extras, onUnit, done) {
+    var i = 0, first = 0;
+    (function round() {
+      var w = ws[i], at = 0, missed = false;
+      var slots = w.units.map(function (l) { return h('span', { class: 'kslot kgraph' }, i < 2 ? l : ''); });
+      clear(box);
+      add(box, [kidProg(i, ws.length), h('button', { class: 'kseen kspell', 'data-word': w.en, 'aria-label': t('kidsListen'), onclick: function () { say(w.en); } }, w.pic), h('div', { class: 'kslots' }, slots),
+        h('div', { class: 'ktiles' }, shuffle(w.units.concat(extras(w))).map(function (l, j) {
+          return h('button', { class: 'kletter kgraph', 'data-letter': l, style: kidHue(j), onclick: function (e) {
+            var b = e.currentTarget;
+            if (l !== w.units[at]) { missed = true; blip('bad'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
+            b.disabled = true; slots[at].textContent = l; slots[at].classList.add('full'); at++; onUnit(l);
+            if (at < w.units.length) return;
+            if (!missed) first++;
+            blip('good'); setTimeout(function () { if (document.body.contains(box)) say('Yes! ' + w.en + '!'); }, KID_NEXT_MS / 3);
+            setTimeout(function () { if (!document.body.contains(box)) return; if (++i < ws.length) round(); else done(kidScore(first, ws.length)); }, KID_NEXT_MS * 4 / 3);
+          } }, l);
+        }))]);
+      autoSay(w.en);
+    })();
+  }
+  VIEWS.kidsGame = function (p) {
+    var c = kidTopic(p.id), game = p.game || 'find';
+    if (!c || !KID_PLAY[game]) { go('kids'); return; }
+    prefetchAudio('kids:' + c.id, C.kidsAudioTexts(c));
+    var box = h('div', {}), back = ['kidsTopic', { id: c.id }];
+    kidScreen(KID_GAMES.filter(function (g) { return g[0] === game; })[0][1] + ' ' + c.en, back, box);
+    KID_PLAY[game](box, c, function (stars) { kidFinish(box, kidKey(c.id, game), stars, function () { go('kidsGame', p); }, back); });
+  };
+
+  /* ---------- phonics ---------- */
+  /* Letter sounds, blending and spelling, in the order UK schools use. Stars: "ph<set>:sound", "ph<set>:blend", "ph<set>:spell", "tricky". */
+  var PH_GAMES = [['sound', '👂'], ['blend', '🚂'], ['spell', '✏️']], PH_GAP_MS = 750;
+  function phSet(id) { return C.phonics.filter(function (p) { return p.id === id; })[0]; }
+  function phSoFar(id, what) { return C.phonics.slice(0, C.phonics.indexOf(phSet(id)) + 1).reduce(function (a, p) { return a.concat(p[what]); }, []); }
+  function phExample(sound) { return phSoFar(C.phonics[C.phonics.length - 1].id, 'sounds').filter(function (s) { return s.s === sound; })[0].en; }
+  /* The sounds exist in one voice only. Without them (an old cache offline) the example word is spoken instead. */
+  function saySound(sound) { if (!playUrl('audio/sounds/' + sound + '.mp3', '/' + sound + '/', null, phExample(sound))) sayDevice(phExample(sound)); }
+  function phPrefetch(p) { prefetchAudio('phonics:' + p.id, C.phonicsAudioTexts(p)); prefetchUrls('sounds', C.phonicsSounds().map(function (s) { return 'audio/sounds/' + s + '.mp3'; })); }
+  var phSeq = 0;
+  /* Say the sounds one after another, lighting up each tile. Stops when the child moves on or asks again. */
+  function saySounds(units, tiles) {
+    var mine = ++phSeq;
+    units.forEach(function (g, i) {
+      setTimeout(function () {
+        if (mine !== phSeq || !document.body.contains(tiles[i])) return;
+        tiles.forEach(function (x, j) { x.classList.toggle('lit', i === j); });
+        saySound(C.phonicsSound[g]);
+      }, i * PH_GAP_MS);
+    });
+    setTimeout(function () { if (mine === phSeq) tiles.forEach(function (x) { x.classList.remove('lit'); }); }, units.length * PH_GAP_MS);
+  }
+
+  VIEWS.kidsPhonics = function () {
+    var max = PH_GAMES.length * 3;
+    kidScreen('🗣️ Phonics', ['kids'], [h('p', { class: 'muted' }, t('phIntro')), h('div', { class: 'kgrid' }, C.phonics.map(function (p, i) {
+      var n = PH_GAMES.reduce(function (a, g) { return a + kidBest('ph' + p.id + ':' + g[0]); }, 0);
+      return h('button', { class: 'ktile', 'data-set': p.id, style: kidHue(i), onclick: function () { go('kidsSet', { id: p.id }); } }, h('span', { class: 'kcap' }, i + 1), h('span', { class: 'kname kgraph' }, p.en), h('span', { class: 'kstars' }, '⭐ ' + n + '/' + max));
+    }).concat([h('button', { class: 'ktile', 'data-set': 'tricky', style: kidHue(6), onclick: function () { go('kidsTricky'); } }, kidPic('💡'), h('span', { class: 'kname' }, 'Tricky words'), S.lang === 'en' ? null : h('span', { class: 'small muted' }, t('phTricky')), h('span', { class: 'kstars' }, kidStars(kidBest('tricky'))))]))]);
+  };
+
+  VIEWS.kidsSet = function (p) {
+    var set = phSet(p.id);
+    if (!set) { go('kidsPhonics'); return; }
+    phPrefetch(set);
+    kidScreen('🗣️ ' + set.en, ['kidsPhonics'], [
+      h('div', { class: 'kgames' }, PH_GAMES.map(function (g, i) {
+        return h('button', { class: 'kgame', 'data-game': g[0], style: kidHue(i * 2 + 1), onclick: function () { go('kidsSetGame', { id: set.id, game: g[0] }); } }, kidPic(g[1]), h('span', { class: 'kgname' }, t('ph_' + g[0])), h('span', { class: 'kstars small' }, kidStars(kidBest('ph' + set.id + ':' + g[0]))));
+      })), h('p', { class: 'muted' }, t('phTap')),
+      h('div', { class: 'kgrid' }, set.sounds.map(function (s, i) {
+        return h('div', { class: 'kcard ksound', style: kidHue(i) },
+          h('button', { class: 'kcap kgraph', 'data-sound': s.s, 'data-g': s.g, onclick: function () { saySound(s.s); } }, s.g),
+          h('button', { class: 'kmid', 'data-word': s.en, 'aria-label': s.en, onclick: function () { say(s.en); } }, s.pic, h('span', { class: 'small' }, s.en)));
+      }))]);
+  };
+
+  var PH_PLAY = {
+    /* Hear a sound, tap its letters. Letters with the same sound (c, k, ck) never appear together. */
+    sound: function (box, set, done) {
+      var ss = sample(set.sounds, KID_ROUNDS), pool = phSoFar(set.id, 'sounds');
+      kidPick(box, ss.length, function (i) {
+        var s = ss[i], used = {}; used[s.s] = 1;
+        var others = shuffle(pool).filter(function (x) { if (used[x.s]) return false; used[x.s] = 1; return true; }).slice(0, i < 4 ? 2 : 3);
+        return { ask: function () { saySound(s.s); }, right: s.g, yes: s.en, cls: 'kabcopts', opts: shuffle([s].concat(others)).map(function (x) { return [x.g, h('span', { class: 'kgraph' }, x.g)]; }) };
+      }, function (n) { done(kidScore(n, ss.length)); });
+    },
+    /* Hear the sounds one by one, put them together, tap the picture. */
+    blend: function (box, set, done) {
+      var ws = sample(set.words, 6), pool = phSoFar(set.id, 'words');
+      kidPick(box, ws.length, function (i) {
+        var w = ws[i], tiles = w.units.map(function (g, j) { return h('button', { class: 'kletter kgraph', 'data-g': g, style: kidHue(j), onclick: function () { phSeq++; saySound(C.phonicsSound[g]); } }, g); });
+        return { ask: function () { saySounds(w.units, tiles); }, right: w.en, yes: 'Yes! ' + w.en + '!', head: h('div', { class: 'ktiles', 'data-word': w.en }, tiles),
+          opts: shuffle([w].concat(sample(pool.filter(function (x) { return x !== w && x.pic !== w.pic; }), 2))).map(function (x) { return [x.en, x.pic]; }) };
+      }, function (n) { phSeq++; done(kidScore(n, ws.length)); });
+    },
+    /* Hear the word, build it from its sounds. Two extra letters do not belong. */
+    spell: function (box, set, done) {
+      var pool = phSoFar(set.id, 'sounds');
+      kidSpell(box, sample(set.words, KID_SHORT), function (w) { return sample(pool.filter(function (s) { return w.units.every(function (g) { return C.phonicsSound[g] !== s.s; }); }), 2).map(function (s) { return s.g; }); }, function (g) { saySound(C.phonicsSound[g]); }, done);
+    }
+  };
+  VIEWS.kidsSetGame = function (p) {
+    var set = phSet(p.id);
+    if (!set || !PH_PLAY[p.game]) { go('kidsPhonics'); return; }
+    phPrefetch(set);
+    var box = h('div', {}), back = ['kidsSet', { id: set.id }];
+    kidScreen(PH_GAMES.filter(function (g) { return g[0] === p.game; })[0][1] + ' ' + t('ph_' + p.game), back, box);
+    PH_PLAY[p.game](box, set, function (stars) { kidFinish(box, 'ph' + set.id + ':' + p.game, stars, function () { go('kidsSetGame', p); }, back); });
+  };
+
+  /* Words that cannot be sounded out yet: tap to hear, then find the written word. */
+  VIEWS.kidsTricky = function () {
+    prefetchAudio('tricky', C.tricky);
+    kidScreen('💡 Tricky words', ['kidsPhonics'], [h('button', { class: 'btn', 'data-game': 'tricky', onclick: function () { go('kidsTrickyGame'); } }, '🎮 ' + t('kg_find')),
+      h('div', { class: 'kgrid kabc' }, C.tricky.map(function (w, i) { return h('button', { class: 'kcard', 'data-word': w, style: kidHue(i), onclick: function () { say(w); } }, h('span', { class: 'kcap kgraph' }, w)); }))]);
+  };
+  VIEWS.kidsTrickyGame = function () {
+    prefetchAudio('tricky', C.tricky);
+    var ws = sample(C.tricky, KID_ROUNDS), box = h('div', {});
+    kidScreen('💡 Tricky words', ['kidsTricky'], box);
+    kidPick(box, ws.length, function (i) {
+      return { ask: ws[i], right: ws[i], yes: ws[i], cls: 'kabcopts kwords', opts: shuffle([ws[i]].concat(sample(C.tricky.filter(function (x) { return x !== ws[i]; }), i < 4 ? 2 : 3))).map(function (w) { return [w, h('span', { class: 'kgraph' }, w)]; }) };
+    }, function (n) { kidFinish(box, 'tricky', kidScore(n, ws.length), function () { go('kidsTrickyGame'); }, ['kidsTricky']); });
+  };
+
+  /* Alphabet: tap a letter to hear it; the game asks for the first letter of a word. */
+  VIEWS.kidsAbc = function () {
+    prefetchAudio('kids+more', C.kidsMoreAudioTexts());
+    kidScreen('🔤 ABC', ['kids'], [h('button', { class: 'btn', 'data-game': 'abc', onclick: function () { go('kidsAbcGame'); } }, '🎮 ' + t('kidsAbcPlay')),
+      h('div', { class: 'kgrid kabc' }, C.kidsAbc.map(function (x, i) {
+        return h('button', { class: 'kcard', 'data-letter': x.l, 'aria-label': x.say, style: kidHue(i), onclick: function () { say(x.say); } }, h('span', { class: 'kcap' }, x.l + x.l.toLowerCase()), h('span', { class: 'kmid', 'aria-hidden': 'true' }, x.pic), h('span', { class: 'small' }, x.en));
+      }))]);
+  };
+  VIEWS.kidsAbcGame = function () {
+    prefetchAudio('kids+more', C.kidsMoreAudioTexts());
+    var list = C.kidsAbc.filter(function (x) { return x.l !== 'X'; }), xs = sample(list, KID_ROUNDS), box = h('div', {});
+    kidScreen('🔤 ABC', ['kidsAbc'], box);
+    kidPick(box, xs.length, function (i) {
+      var x = xs[i];
+      return { ask: x.en, right: x.l, yes: x.say, cls: 'kabcopts', head: h('div', { class: 'khuge center', 'aria-hidden': 'true' }, x.pic),
+        opts: shuffle([x].concat(sample(list.filter(function (y) { return y !== x; }), i < 4 ? 2 : 3))).map(function (y) { return [y.l, y.l]; }) };
+    }, function (n) { kidFinish(box, 'abc', kidScore(n, xs.length), function () { go('kidsAbcGame'); }, ['kidsAbc']); });
+  };
+
+  /* Counting: tap each picture to count aloud, then choose the number. The first three rounds stay within 1 to 4. */
+  VIEWS.kidsCount = function () {
+    prefetchAudio('kids+more', C.kidsMoreAudioTexts());
+    var nums = kidTopic('numbers').words, things = sample(C.kidsCount, 6), small = sample([1, 2, 3, 4], 3), big = sample([5, 6, 7, 8, 9, 10], 3), box = h('div', {});
+    kidScreen('🧮 Let’s count', ['kids'], box);
+    kidPick(box, 6, function (i) {
+      var n = i < 3 ? small[i] : big[i - 3], w = nums[n - 1], counted = 0;
+      var near = nums.filter(function (x, j) { return x !== w && Math.abs(j + 1 - n) <= 3; });
+      return { ask: things[i].say, right: w.en, yes: 'Yes! ' + w.en + '!',
+        head: h('div', { class: 'kcount', 'data-n': n }, Array.apply(null, Array(n)).map(function () {
+          return h('button', { class: 'kthing', 'aria-label': things[i].en, onclick: function (e) { var b = e.currentTarget; if (b.classList.contains('on')) return; b.classList.add('on'); say(nums[counted++].en); } }, things[i].pic);
+        })),
+        opts: [w].concat(sample(near, 2)).sort(function (a, b) { return nums.indexOf(a) - nums.indexOf(b); }).map(function (x) { return [x.en, x.pic]; }) };
+    }, function (n) { kidFinish(box, 'count', kidScore(n, 6), function () { go('kidsCount'); }, ['kids']); });
+  };
+
+  /* Picture story: each page is read aloud, then two questions. */
+  VIEWS.kidsStory = function (p) {
+    var s = C.kidsStories.filter(function (x) { return x.id === p.id; })[0];
+    if (!s) { go('kids'); return; }
+    prefetchAudio('story:' + s.id, C.storyAudioTexts(s));
+    var i = 0, box = h('div', {});
+    kidScreen(s.pic + ' ' + s.en, ['kids'], box);
+    function quiz() {
+      kidPick(box, s.q.length, function (k) {
+        var q = s.q[k];
+        return { ask: q[0], right: q[1], yes: 'Well done!', head: h('p', { class: 'center kname' }, q[0]), opts: shuffle(q.slice(1)).map(function (o) { return [o, o]; }) };
+      }, function (n) { kidFinish(box, 'story:' + s.id, n + 1, function () { go('kidsStory', p); }, ['kids']); });
+    }
+    (function page() {
+      var g = s.pages[i];
+      function read() { say(g.en); }
+      clear(box);
+      add(box, [kidProg(i, s.pages.length),
+        h('div', { class: 'kscene ' + g.bg }, g.pics.map(function (x) {
+          return h('button', { class: 'kactor', 'aria-label': x[0], style: 'left:' + x[1] + '%;top:' + x[2] + '%;font-size:' + x[3] + 'em', onclick: function (e) { var b = e.currentTarget; blip('flip'); b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); } }, h('span', {}, x[0]));
+        })),
+        h('button', { class: 'btn secondary ksay', onclick: read }, '🔊 ' + g.en), S.lang === 'en' ? null : h('p', { class: 'muted center' }, g.tr),
+        h('div', { class: 'row' }, h('button', { class: 'btn secondary', 'aria-label': t('back'), disabled: i === 0, onclick: function () { i--; page(); } }, '←'),
+          h('button', { class: 'btn knext', 'aria-label': t('next'), onclick: function () { if (++i < s.pages.length) page(); else quiz(); } }, i < s.pages.length - 1 ? '→' : '❓'))]);
+      autoSay(g.en);
+    })();
   };
 
   /* ================= online / offline indicator ================= */
@@ -1499,6 +1830,6 @@
     registerSw();
   }
   window.EC = { mergePack: mergePack, state: function () { return S; }, go: go, snapshot: snapshotText, check: checkAnswer, similarity: similarity, norm: norm, t: t, autoSay: autoSay, store: Store, ls: LS, profileId: function () { return PID; }, recUrl: recUrl,
-    audioState: function () { return player ? { src: player.currentSrc || player.src, text: player.dataset.text || '', paused: player.paused, error: player.error ? player.error.code : 0, time: player.currentTime } : null; }, kidDelay: function (ms) { KID_NEXT_MS = ms; } };
+    audioState: function () { return player ? { src: player.currentSrc || player.src, text: player.dataset.text || '', paused: player.paused, error: player.error ? player.error.code : 0, time: player.currentTime } : null; }, kidDelay: function (ms) { KID_NEXT_MS = ms; PH_GAP_MS = Math.min(PH_GAP_MS, ms); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

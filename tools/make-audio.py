@@ -48,13 +48,34 @@ def clock(m):
     return ONES[int(m.group(1))] + ' ' + MINUTES[m.group(2)]
 
 
+# Alphabet lines ("A is for apple."): A would be the weak article, and Z the American zee.
+LETTERS = {'A': '/ˈA/', 'Z': '/zˈɛd/'}
+
+
 def spoken(text):
+    text = re.sub(r'^([AZ])(?= is for )', lambda m: '[%s](%s)' % (m.group(1), LETTERS[m.group(1)]), text)
     for a, b in RESPELL.items():
         text = text.replace(a, b)
     text = re.sub(r'\s*→\s*', ' ', text)   # "What do you want? → Whaddya wanna?" would say "right arrow"
     text = text.replace(' / ', ', ')       # "go / went" would run together with no pause
     text = re.sub(r'(?<=\d) (am|pm)\b', lambda m: ' ' + ' '.join(m.group(1).upper()), text)  # only after a time: never "I am"
     return re.sub(r'(?<![£\d.])\b(\d{1,2})[.:](\d{2})\b', clock, text)
+
+
+# Voices that put a stray vowel before short words ("uh-sheep") in the model's short-text style: say them in its long-text style.
+LONG_STYLE = {'george': 100}
+
+
+def speak(pipe, voice, text):
+    """The samples of one text. Short means up to about three words (20 phonemes)."""
+    name = VOICES[voice][0]
+    if voice in LONG_STYLE:
+        ph = pipe.g2p(text)[0]
+        if len(ph) <= 20:
+            ph = ph if ph[-1:] in '.!?' else ph + '.'
+            return pipe.model(ph, pipe.load_voice(name)[LONG_STYLE[voice]], 1.0, return_output=True).audio.numpy()
+    parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(text, voice=name, speed=1.0) if a is not None]
+    return np.concatenate(parts) if parts else None
 
 
 def trim(samples, pad=0.08, floor=0.01):
@@ -108,11 +129,11 @@ def main():
             todo = todo[:a.limit]
         t0, secs = time.time(), 0.0
         for i, it in enumerate(todo, 1):
-            parts = [np.asarray(audio, dtype=np.float32) for _, _, audio in pipe(spoken(it['text']), voice=VOICES[v][0], speed=1.0) if audio is not None]
-            if not parts:
+            samples = speak(pipe, v, spoken(it['text']))
+            if samples is None:
                 print('WARNING: no audio for ' + it['key'] + ' ' + it['text'][:60], flush=True)
                 continue
-            samples = trim(np.concatenate(parts))
+            samples = trim(samples)
             secs += len(samples) / RATE
             encode(samples, os.path.join(d, it['key'] + '.mp3'))
             if i % 50 == 0 or i == len(todo):

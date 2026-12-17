@@ -73,6 +73,10 @@ async function openFirst(page) { await page.locator('.pmain').first().click(); }
       await page.evaluate(function () { window.EC.go('kids'); }); await shot('7-kids');
       await page.evaluate(function () { window.EC.go('kidsTopic', { id: 'animals' }); }); await shot('8-kids-topic');
       await page.evaluate(function () { window.EC.go('kidsGame', { id: 'fruit' }); }); await shot('9-kids-game');
+      for (const k of [['13-kids-pop', 'kidsGame', { id: 'wild', game: 'pop' }], ['14-kids-memory', 'kidsGame', { id: 'sea', game: 'memory' }], ['15-kids-missing', 'kidsGame', { id: 'toys', game: 'missing' }], ['16-kids-spell', 'kidsGame', { id: 'body', game: 'spell' }],
+        ['17-kids-learn', 'kidsLearn', { id: 'wild' }], ['18-kids-abc', 'kidsAbc'], ['19-kids-count', 'kidsCount'], ['20-kids-story', 'kidsStory', { id: 'cat' }], ['21-kids-stickers', 'kidsStickers'], ['22-phonics', 'kidsPhonics'], ['23-phonics-set', 'kidsSet', { id: '4' }], ['24-phonics-sound', 'kidsSetGame', { id: '5', game: 'sound' }], ['25-phonics-blend', 'kidsSetGame', { id: '5', game: 'blend' }], ['26-phonics-spell', 'kidsSetGame', { id: '5', game: 'spell' }], ['27-tricky', 'kidsTrickyGame']]) {
+        await page.evaluate(function (x) { window.EC.go(x[1], x[2]); }, k); await shot(k[0]);
+      }
       check(vp.tag + ': no page errors', errors.length === 0, errors.join('; '));
       await ctx.close();
     }
@@ -92,8 +96,8 @@ async function openFirst(page) { await page.locator('.pmain').first().click(); }
       }
       await page.evaluate(function () { window.EC.go('profileEdit', { id: window.EC.profileId() }); });
       m = await noHScroll(page); views.push('profileEdit'); if (m.sw > m.cw) wide.push('profileEdit ' + m.sw);
-      for (const k of [['kidsTopic', 'transport'], ['kidsGame', 'family']]) {
-        await page.evaluate(function (x) { window.EC.go(x[0], { id: x[1] }); }, k);
+      for (const k of [['kidsTopic', 'transport'], ['kidsTopic', 'jobs'], ['kidsGame', 'family'], ['kidsGame', 'jobs', 'pop'], ['kidsGame', 'jobs', 'memory'], ['kidsGame', 'jobs', 'missing'], ['kidsGame', 'jobs', 'spell'], ['kidsLearn', 'jobs'], ['kidsAbc'], ['kidsAbcGame'], ['kidsCount'], ['kidsStory', 'moon'], ['kidsStickers'], ['kidsPhonics'], ['kidsSet', '6'], ['kidsSetGame', '5', 'sound'], ['kidsSetGame', '5', 'blend'], ['kidsSetGame', '5', 'spell'], ['kidsTricky'], ['kidsTrickyGame']]) {
+        await page.evaluate(function (x) { window.EC.go(x[0], { id: x[1], game: x[2] }); }, k);
         m = await noHScroll(page); views.push(k[0]); if (m.sw > m.cw) wide.push(k[0] + ' ' + m.sw);
       }
       /* every question of the 0.1 practice, listening, speaking and reading sets, plus the writing editor */
